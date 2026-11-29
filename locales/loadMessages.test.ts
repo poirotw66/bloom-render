@@ -14,6 +14,7 @@ afterEach(() => {
   vi.doUnmock('./en');
   vi.doUnmock('./zh-TW');
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
 });
 
 describe('loadMessages', () => {
@@ -82,5 +83,27 @@ describe('loadMessages', () => {
     });
     const loader = await import('./loadMessages');
     await expect(loader.loadMessages('en')).resolves.toEqual({ hello: 'Hello' });
+  });
+});
+
+describe('production dictionary data transport', () => {
+  it('loads the complete active dictionary as JSON without evaluating the fallback module', async () => {
+    vi.stubEnv('PROD', true);
+    const moduleFallback = vi.fn(() => ({ enMessages }));
+    vi.doMock('./en', moduleFallback);
+    const fetch = vi.fn().mockResolvedValue(new Response(JSON.stringify(enMessages)));
+    vi.stubGlobal('fetch', fetch);
+    const loader = await import('./loadMessages');
+    await expect(loader.loadMessages('en')).resolves.toEqual(enMessages);
+    expect(String(fetch.mock.calls[0][0])).toMatch(/locale-messages-en-.*\.json$/);
+    expect(moduleFallback).not.toHaveBeenCalled();
+  });
+  it('rejects incomplete or non-string dictionary data', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(new Response(JSON.stringify({ 'app.title': 42 }))),
+    );
+    const loader = await import('./loadMessages');
+    await expect(loader.fetchLocaleMessages('en')).rejects.toThrow('Invalid locale JSON');
   });
 });

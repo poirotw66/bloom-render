@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@import './home.css';
 
 .ambient-layer {
   position: fixed;

@@ -7,11 +7,9 @@ import React, { useCallback, Suspense, lazy, useState } from 'react';
 import { Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import SiteFooter from './components/SiteFooter';
-import HomeFooter from './components/HomeFooter';
 import StarNudge from './components/StarNudge';
 import Spinner from './components/Spinner';
 import { ErrorDisplay } from './components/ErrorDisplay';
-import StartScreen from './components/StartScreen';
 import HistoryStorageNotice from './components/HistoryStorageNotice';
 import type { EditorLocationState } from './features/editor/EditorPage';
 import { ROUTES, isEditRoutePath } from './constants/routes';
@@ -25,6 +23,8 @@ import { MaterialBasketProvider, useMaterialBasket } from './contexts/MaterialBa
 import { ToolCommandsProvider } from './contexts/ToolCommandsContext';
 import { CommandPaletteProvider } from './contexts/CommandPaletteContext';
 
+const HomeFooter = lazy(() => import('./components/HomeFooter'));
+const StartScreen = lazy(() => import('./components/StartScreen'));
 const HistoryPage = lazy(() => import('./features/history/HistoryPage'));
 const IdPhotoPage = lazy(() => import('./features/idphoto/IdPhotoPage'));
 const IdPhotoBatchPage = lazy(() => import('./features/idphoto/IdPhotoBatchPage'));
@@ -203,7 +203,9 @@ const App: React.FC = () => {
               </Suspense>
             </main>
             {isHomeRoute ? (
-              <HomeFooter onImageSelected={handleImageUpload} />
+              <Suspense fallback={null}>
+                <HomeFooter onImageSelected={handleImageUpload} />
+              </Suspense>
             ) : (
               !isTryOnRoute && <SiteFooter />
             )}

@@ -1,3 +1,4 @@
+import '../home.css';
 /** @license SPDX-License-Identifier: MIT */
 import { lazy, Suspense, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';

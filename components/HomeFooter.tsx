@@ -1,3 +1,4 @@
+import '../home.css';
 /** @license SPDX-License-Identifier: MIT */
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';

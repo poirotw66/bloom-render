@@ -1,3 +1,5 @@
+import { ErrorBoundary } from '../../components/ErrorBoundary';
+import { posePreview, stylePreview, styleGalleryPreview } from '../../constants/twoPersonPreviews';
 /**
  * @license
  * SPDX-License-Identifier: MIT
@@ -5,13 +7,12 @@
  * Multi-person viral synthesis UI (2–4 uploads + multi-person templates).
  */
 
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import ApiKeyNotice from '../../components/ApiKeyNotice';
 import CostEstimateBadge from '../../components/CostEstimateBadge';
 import DemoModeBanner from '../../components/DemoModeBanner';
 import ProgressIndicator from '../../components/ProgressIndicator';
-import ResultActions from '../../components/ResultActions';
 import VersionSwitcher from '../../components/VersionSwitcher';
 import { ROUTES } from '../../constants/routes';
 import { useLanguage } from '../../contexts/LanguageContext';
@@ -32,6 +33,8 @@ import TwoPersonPoseBrowser from './TwoPersonPoseBrowser';
 import { useMultiPerson } from './useMultiPerson';
 import '../../styles/tool-controls.css';
 import './multi-person-workflow.css';
+
+const ResultActions = lazy(() => import('../../components/ResultActions'));
 
 const MultiPersonPage: React.FC = () => {
   const { t, language } = useLanguage();
@@ -229,7 +232,7 @@ const MultiPersonPage: React.FC = () => {
             {mp.selectedPose && (
               <div className="multi-pose-selection">
                 <img
-                  src={publicAssetUrl(mp.selectedPose.image)}
+                  src={publicAssetUrl(posePreview(mp.selectedPose.id))}
                   alt={zh ? mp.selectedPose.titleZh : mp.selectedPose.title}
                   className="multi-pose-preview"
                   width={128}
@@ -298,7 +301,7 @@ const MultiPersonPage: React.FC = () => {
           {mp.selectedTemplate && (
             <div className="multi-selected-style theme-raised theme-border">
               <img
-                src={publicAssetUrl(mp.selectedTemplate.thumbnail)}
+                src={publicAssetUrl(stylePreview(mp.selectedTemplate.id))}
                 alt=""
                 width={64}
                 height={64}
@@ -326,7 +329,7 @@ const MultiPersonPage: React.FC = () => {
                       className="min-w-0 theme-raised border theme-border rounded-xl overflow-hidden flex flex-col"
                     >
                       <img
-                        src={publicAssetUrl(entry.thumbnail)}
+                        src={publicAssetUrl(styleGalleryPreview(entry.id))}
                         alt={t(entry.thumbnailAltKey)}
                         className="w-full aspect-[4/3] object-cover"
                       />
@@ -470,11 +473,35 @@ const MultiPersonPage: React.FC = () => {
                 {t('multi_person.regenerate')}
               </button>
             </div>
-            <ResultActions
-              result={mp.resultUrl}
-              fileBaseName="bloomrender-multi-person"
-              originalUrl={mp.previewUrls[0] ?? null}
-            />
+            <ErrorBoundary
+              fallback={
+                <a
+                  href={mp.resultUrl}
+                  download="bloomrender-multi-person"
+                  className={UI_BTN_SECONDARY}
+                >
+                  {zh ? '下載原圖' : 'Download original'}
+                </a>
+              }
+            >
+              <Suspense
+                fallback={
+                  <a
+                    href={mp.resultUrl}
+                    download="bloomrender-multi-person"
+                    className={UI_BTN_SECONDARY}
+                  >
+                    {zh ? '下載原圖' : 'Download original'}
+                  </a>
+                }
+              >
+                <ResultActions
+                  result={mp.resultUrl}
+                  fileBaseName="bloomrender-multi-person"
+                  originalUrl={mp.previewUrls[0] ?? null}
+                />
+              </Suspense>
+            </ErrorBoundary>
           </section>
         )}
       </div>

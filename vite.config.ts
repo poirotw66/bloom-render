@@ -8,6 +8,8 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { visualizer } from 'rollup-plugin-visualizer';
+import { enMessages } from './locales/en';
+import { zhTWMessages } from './locales/zh-TW';
 import { NETWORK_ONLY_PATTERN } from './constants/networkSources.mjs';
 
 export default defineConfig(({ mode }) => {
@@ -47,6 +49,24 @@ export default defineConfig(({ mode }) => {
       {
         name: 'locale-retry-manifest',
         generateBundle(_options, bundle) {
+          this.emitFile({
+            type: 'asset',
+            fileName: 'locale-data-manifest.json',
+            source: JSON.stringify({
+              en: `locale-messages-en-${localeVersion}.json`,
+              'zh-TW': `locale-messages-zh-TW-${localeVersion}.json`,
+            }),
+          });
+          for (const [language, messages] of Object.entries({
+            en: enMessages,
+            'zh-TW': zhTWMessages,
+          })) {
+            this.emitFile({
+              type: 'asset',
+              fileName: `locale-messages-${language}-${localeVersion}.json`,
+              source: JSON.stringify(messages),
+            });
+          }
           const modules = Object.fromEntries(
             ['en', 'zh-TW'].map((language) => {
               const source = path.resolve(__dirname, `locales/${language}.ts`);

@@ -37,3 +37,5 @@ README showcase assets: [`docs/showcase/`](./showcase/). Older manual step photo
 - [Two-person workflow review](qa/two-person-workflow.md) — visual pose selection, portrait replacement, draft/result consistency and responsive validation.
 
 - [Two-person payload and workflow follow-up](qa/two-person-workflow-followup.md) — 55-row synchronized view, decoded JavaScript budget, workspace-specific validation and original design-check classification.
+
+- [Two-person performance closure](qa/two-person-performance.md) — all five remaining performance warnings resolved; deferred-flow recovery and original-reference integrity verified.

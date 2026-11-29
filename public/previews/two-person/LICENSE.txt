@@ -1,0 +1,6 @@
+These are display-only resized derivatives of existing BloomRender assets.
+The source image paths and SHA-256 values are listed in manifest.json.
+Each derivative retains the provenance and use terms of its corresponding
+source. This directory makes no new copyright or third-party rights grant.
+No new user photograph was provided and no generative API was called.
+Generation requests use the original references, not these thumbnails.

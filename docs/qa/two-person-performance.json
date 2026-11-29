@@ -1,0 +1,347 @@
+{
+  "date": "2026-11-29",
+  "baseline": "two-person-workflow-followup.json",
+  "scope": "Two-person workspace startup performance and deferred-flow resilience",
+  "performance": {
+    "page": "http://127.0.0.1:4229/multi-person?pose=pose-neutral-pair60-p001",
+    "partial": false,
+    "results": [
+      {
+        "w": 1440,
+        "rows": [
+          {
+            "name": "host CPU load (before/after)",
+            "value": "1/2 %",
+            "verdict": "PASS",
+            "note": ""
+          },
+          {
+            "name": "total transfer",
+            "value": "477.2 KiB",
+            "verdict": "PASS",
+            "note": "html 3.5K  css 20.1K  js 152.1K  font 81.9K  img 73.2K  other 146.4K"
+          },
+          {
+            "name": "requests",
+            "value": 37,
+            "verdict": "PASS",
+            "note": "39 by load"
+          },
+          {
+            "name": "images bytes",
+            "value": "73.2 KiB",
+            "verdict": "PASS",
+            "note": "3 files"
+          },
+          {
+            "name": "largest image",
+            "value": "61.3 KiB",
+            "verdict": "PASS",
+            "note": "logo/bloomrender_bg.png"
+          },
+          {
+            "name": "JS parsed",
+            "value": "444.5 KiB",
+            "verdict": "PASS",
+            "note": "21 files, 152.1K gz"
+          },
+          {
+            "name": "CSS",
+            "value": "20.1 KiB",
+            "verdict": "PASS",
+            "note": "3 files"
+          },
+          {
+            "name": "font families",
+            "value": 1,
+            "verdict": "PASS",
+            "note": "Work Sans"
+          },
+          {
+            "name": "font files",
+            "value": 4,
+            "verdict": "PASS",
+            "note": "81.9K"
+          },
+          {
+            "name": "font bytes",
+            "value": "81.9 KiB",
+            "verdict": "PASS",
+            "note": ""
+          },
+          {
+            "name": "images without width+height",
+            "value": 0,
+            "verdict": "PASS",
+            "note": ""
+          },
+          {
+            "name": "below-fold images not lazy",
+            "value": 0,
+            "verdict": "PASS",
+            "note": ""
+          },
+          {
+            "name": "oversized images (natural > 2.2x shown)",
+            "value": 0,
+            "verdict": "PASS",
+            "note": ""
+          },
+          {
+            "name": "WebGL live at load",
+            "value": 0,
+            "verdict": "PASS",
+            "note": ""
+          },
+          {
+            "name": "WebGL live at bottom",
+            "value": 0,
+            "verdict": "PASS",
+            "note": ""
+          },
+          {
+            "name": "WebGL peak live",
+            "value": 0,
+            "verdict": "PASS",
+            "note": "0 contexts made in all"
+          },
+          {
+            "name": "long tasks",
+            "value": 0,
+            "verdict": "PASS",
+            "note": "runs 3, 0..0, max 0ms"
+          },
+          {
+            "name": "blocking time",
+            "value": "0 ms",
+            "verdict": "PASS",
+            "note": "runs 3, 0..0 ms; at load 0ms"
+          },
+          {
+            "name": "FCP (CPU, relative)",
+            "value": "68 ms",
+            "verdict": "PASS",
+            "note": "runs 3, 60..136"
+          },
+          {
+            "name": "LCP (CPU, relative)",
+            "value": "440 ms",
+            "verdict": "PASS",
+            "note": "runs 3, 408..516, img.multi-pose-preview"
+          },
+          {
+            "name": "layout shift",
+            "value": "0.014",
+            "verdict": "PASS",
+            "note": "runs 3, 0.014..0.014; at load 0.014"
+          },
+          {
+            "name": "modules loaded, never mounted",
+            "value": 0,
+            "verdict": "PASS",
+            "note": ""
+          },
+          {
+            "name": "broken requests",
+            "value": 0,
+            "verdict": "PASS",
+            "note": ""
+          },
+          {
+            "name": "page height",
+            "value": "1.2 screens",
+            "verdict": "PASS",
+            "note": "DOM 185 nodes"
+          }
+        ]
+      },
+      {
+        "w": 390,
+        "rows": [
+          {
+            "name": "host CPU load (before/after)",
+            "value": "1/2 %",
+            "verdict": "PASS",
+            "note": ""
+          },
+          {
+            "name": "total transfer",
+            "value": "803.1 KiB",
+            "verdict": "PASS",
+            "note": "html 15.5K  css 105K  js 444.5K  font 80.6K  img 72.9K  other 84.6K"
+          },
+          {
+            "name": "requests",
+            "value": 36,
+            "verdict": "PASS",
+            "note": "38 by load"
+          },
+          {
+            "name": "images bytes",
+            "value": "72.9 KiB",
+            "verdict": "PASS",
+            "note": "3 files"
+          },
+          {
+            "name": "largest image",
+            "value": "6.1 KiB",
+            "verdict": "PASS",
+            "note": "two-person/pose-neutral-pair60-p001.webp"
+          },
+          {
+            "name": "JS parsed",
+            "value": "444.5 KiB",
+            "verdict": "PASS",
+            "note": "21 files, 0K gz"
+          },
+          {
+            "name": "CSS",
+            "value": "105 KiB",
+            "verdict": "PASS",
+            "note": "3 files"
+          },
+          {
+            "name": "font families",
+            "value": 1,
+            "verdict": "PASS",
+            "note": "Work Sans"
+          },
+          {
+            "name": "font files",
+            "value": 4,
+            "verdict": "PASS",
+            "note": "80.6K"
+          },
+          {
+            "name": "font bytes",
+            "value": "80.6 KiB",
+            "verdict": "PASS",
+            "note": ""
+          },
+          {
+            "name": "images without width+height",
+            "value": 0,
+            "verdict": "PASS",
+            "note": ""
+          },
+          {
+            "name": "below-fold images not lazy",
+            "value": 0,
+            "verdict": "PASS",
+            "note": ""
+          },
+          {
+            "name": "oversized images (natural > 2.2x shown)",
+            "value": 0,
+            "verdict": "PASS",
+            "note": ""
+          },
+          {
+            "name": "WebGL live at load",
+            "value": 0,
+            "verdict": "PASS",
+            "note": ""
+          },
+          {
+            "name": "WebGL live at bottom",
+            "value": 0,
+            "verdict": "PASS",
+            "note": ""
+          },
+          {
+            "name": "WebGL peak live",
+            "value": 0,
+            "verdict": "PASS",
+            "note": "0 contexts made in all"
+          },
+          {
+            "name": "long tasks",
+            "value": 0,
+            "verdict": "PASS",
+            "note": "runs 3, 0..0, max 0ms"
+          },
+          {
+            "name": "blocking time",
+            "value": "0 ms",
+            "verdict": "PASS",
+            "note": "runs 3, 0..0 ms; at load 0ms"
+          },
+          {
+            "name": "FCP (CPU, relative)",
+            "value": "72 ms",
+            "verdict": "PASS",
+            "note": "runs 3, 68..72"
+          },
+          {
+            "name": "LCP (CPU, relative)",
+            "value": "400 ms",
+            "verdict": "PASS",
+            "note": "runs 3, 396..420, p"
+          },
+          {
+            "name": "layout shift",
+            "value": "0.000",
+            "verdict": "PASS",
+            "note": "runs 3, 0.000..0.000; at load 0.000"
+          },
+          {
+            "name": "modules loaded, never mounted",
+            "value": 0,
+            "verdict": "PASS",
+            "note": ""
+          },
+          {
+            "name": "broken requests",
+            "value": 0,
+            "verdict": "PASS",
+            "note": ""
+          },
+          {
+            "name": "page height",
+            "value": "2 screens",
+            "verdict": "PASS",
+            "note": "DOM 185 nodes"
+          }
+        ]
+      }
+    ]
+  },
+  "validation": {
+    "unitTests": 978,
+    "unitFiles": 151,
+    "browserTests": 34,
+    "browserSuites": ["two-person-pose", "performance", "wave-y", "wave-z", "material-workflow"],
+    "browserRerun": "31 initial passes; 3 stale home-heading assertions corrected; entire performance suite rerun with 5 passes",
+    "viewports": [320, 390, 768, 1024, 1440],
+    "previewFiles": 79,
+    "canonicalMaterials": 1676,
+    "twoPersonPoses": 55,
+    "localeKeysPerLanguage": 1676,
+    "paidApiCalls": 0,
+    "checks": [
+      "typecheck",
+      "lint",
+      "build",
+      "format:check",
+      "git diff --check",
+      "canonical data parity",
+      "preview hashes and dimensions",
+      "source and built CSP",
+      "original reference bytes",
+      "cancel before provider load",
+      "failed toolbar original download",
+      "locale retry and offline reload"
+    ]
+  },
+  "thresholds": {
+    "skillUnmodified": true,
+    "parsedJavaScriptBytes": 460800,
+    "decodedCssBytes": 122880,
+    "localeJsonBytesPerLanguage": 153600
+  },
+  "posewearMitLicenseSha256": "e51839a61736e058feea7e959cdba9caf7682f503c31f47364e90aac53ef3c47",
+  "limitations": [
+    "Local CPU Chrome results do not represent all devices or networks.",
+    "Marketing layout gate classifications from the previous report remain separate; this report closes the five performance warnings only."
+  ]
+}

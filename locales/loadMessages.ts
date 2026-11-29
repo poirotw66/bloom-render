@@ -16,7 +16,38 @@ const pending = new Map<Language, Promise<Messages>>();
 const failedImports = new Set<Language>();
 let retrySequence = 0;
 
+export async function fetchLocaleMessages(language: Language): Promise<Messages> {
+  const base = new URL(import.meta.env.BASE_URL, window.location.origin);
+  const response = await fetch(new URL(`locale-messages-${language}-${cacheVersion}.json`, base));
+  if (!response.ok) throw new Error('Unable to load locale JSON');
+  const messages: unknown = await response.json();
+  const expected =
+    typeof __LOCALE_MESSAGE_COUNTS__ === 'undefined'
+      ? undefined
+      : __LOCALE_MESSAGE_COUNTS__[language];
+  if (
+    !messages ||
+    typeof messages !== 'object' ||
+    Array.isArray(messages) ||
+    !('app.title' in messages) ||
+    !('start.title_part1' in messages) ||
+    (expected !== undefined && Object.keys(messages).length !== expected) ||
+    !Object.values(messages).every((value) => typeof value === 'string' && value.trim())
+  )
+    throw new Error('Invalid locale JSON');
+  return messages as Messages;
+}
+
 async function importMessages(language: Language): Promise<Messages> {
+  // Production dictionaries are data, not executable modules. Retain the module
+  // path as a resilient fallback and the existing exact-build offline cache.
+  if (import.meta.env.PROD) {
+    try {
+      return await fetchLocaleMessages(language);
+    } catch {
+      /* fallback module below */
+    }
+  }
   // Browsers retain failed module imports. A fresh URL lets Retry download the
   // same build's chunk again without reloading the app or losing user input.
   if (failedImports.has(language) && import.meta.env.PROD) {

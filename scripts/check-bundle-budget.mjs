@@ -25,6 +25,8 @@ export function checkBundleBudget(manifest, readAsset) {
   }
   const entry = graph('index.html');
   const deferred = [
+    'components/StartScreen.tsx',
+    'components/HomeFooter.tsx',
     'components/GenerateStartScreen.tsx',
     'components/SettingsModal.tsx',
     'components/HistoryPanel.tsx',
@@ -44,6 +46,8 @@ export function checkBundleBudget(manifest, readAsset) {
     throw new Error(`Async-only code entered the initial graph: ${forbidden.join(', ')}`);
 
   const home = graph('components/ViralTemplatesSection.tsx', new Set(entry));
+  graph('components/StartScreen.tsx', home);
+  graph('components/HomeFooter.tsx', home);
   const gzipBytes = (keys) =>
     [...keys].reduce((total, key) => total + gzipSync(readAsset(manifest[key].file)).length, 0);
   const locales = Object.fromEntries(
@@ -65,12 +69,32 @@ export function checkBundleBudget(manifest, readAsset) {
   };
 }
 
-/** Enforce the decoded JavaScript limit for the paired workflow, including its locale.
- * @param {Record<string, {file: string, name?: string, imports?: string[]}>} manifest
+/** Account for dictionaries as data as well as enforcing executable-JS limits.
+ * @param {(file: string) => Uint8Array} readAsset
+ */
+export function checkLocaleDataBudget(readAsset) {
+  const files = JSON.parse(new TextDecoder().decode(readAsset('locale-data-manifest.json')));
+  return Object.fromEntries(
+    ['en', 'zh-TW'].map((language) => {
+      const file = files[language];
+      if (
+        typeof file !== 'string' ||
+        !/^locale-messages-(?:en|zh-TW)-[a-f0-9]{16}\.json$/.test(file)
+      )
+        throw new Error('Invalid locale data manifest');
+      const bytes = readAsset(file);
+      if (bytes.byteLength > 150 * 1024) throw new Error('Locale data transfer budget exceeded');
+      return [language, { bytes: bytes.byteLength, gzipBytes: gzipSync(bytes).length }];
+    }),
+  );
+}
+
+/** Enforce the decoded JavaScript limit for the paired workflow, with locale dictionaries checked separately as data.
+ * @param {Record<string, {file: string, name?: string, imports?: string[], css?: string[]}>} manifest
  * @param {(file: string) => Uint8Array} readAsset
  */
 export function checkMultiPersonBundle(manifest, readAsset) {
-  const budgetBytes = 900 * 1024;
+  const budgetBytes = 450 * 1024;
   const parsedBytesByLanguage = Object.fromEntries(
     ['en', 'zh-TW'].map((language) => {
       const seen = new Set();
@@ -81,12 +105,13 @@ export function checkMultiPersonBundle(manifest, readAsset) {
         seen.add(key);
         for (const imported of chunk.imports ?? []) visit(imported);
       }
-      for (const key of [
-        'index.html',
-        'features/multi-person/MultiPersonPage.tsx',
-        `locales/${language}.ts`,
-      ])
-        visit(key);
+      for (const key of ['index.html', 'features/multi-person/MultiPersonPage.tsx']) visit(key);
+      // The service-worker client is dynamically imported on window load.
+      for (const [key, chunk] of Object.entries(manifest))
+        if (chunk.name?.startsWith('workbox-window')) visit(key);
+      const css = new Set([...seen].flatMap((key) => manifest[key].css ?? []));
+      const cssBytes = [...css].reduce((total, file) => total + readAsset(file).byteLength, 0);
+      if (cssBytes > 120 * 1024) throw new Error('Multi-person CSS budget exceeded');
       if ([...seen].some((key) => manifest[key].name === 'tryOnMaterials'))
         throw new Error(
           'The full material catalog must remain deferred from multi-person composition.',
@@ -109,6 +134,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   try {
     const directory = resolve(process.argv[2] ?? 'dist');
     const manifest = JSON.parse(readFileSync(resolve(directory, '.vite/manifest.json'), 'utf8'));
+    console.log(
+      `Locale data budget passed: ${JSON.stringify(checkLocaleDataBudget((file) => readFileSync(resolve(directory, file))))}`,
+    );
     console.log(
       `Multi-person bundle budget passed: ${JSON.stringify(checkMultiPersonBundle(manifest, (file) => readFileSync(resolve(directory, file))))}`,
     );

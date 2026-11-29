@@ -68,7 +68,7 @@ for (const width of [390, 1440]) {
     await page.getByTestId('multi-person-file').setInputFiles(uploads.slice(0, 1));
     await expect(page.getByTestId('multi-person-generate')).toBeDisabled();
     await page.getByTestId('multi-person-file').setInputFiles(uploads.slice(1));
-    await expect(page.locator('.multi-pose-preview')).toHaveJSProperty('naturalWidth', 1024);
+    await expect(page.locator('.multi-pose-preview')).toHaveJSProperty('naturalWidth', 256);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
@@ -253,4 +253,67 @@ test('missing key blocks paid generation and explains the setup action', async (
     .include('[data-testid=multi-person-page]')
     .analyze();
   expect(accessibility.violations).toEqual([]);
+});
+
+test('a failed deferred result toolbar preserves the generated image and original download', async ({
+  page,
+}) => {
+  await page.route('**/ResultActions-*.js', (route) => route.abort());
+  await page.goto(`/multi-person?pose=${pair!.id}`);
+  await page.getByTestId('multi-person-file').setInputFiles([
+    { name: 'one.png', mimeType: 'image/png', buffer: sample },
+    { name: 'two.png', mimeType: 'image/png', buffer: sample },
+  ]);
+  await page.route('https://openrouter.ai/api/v1/images', (route) =>
+    route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify({
+        data: [{ b64_json: sample.toString('base64'), media_type: 'image/png' }],
+      }),
+    }),
+  );
+  await page.getByTestId('multi-person-generate').click();
+  await expect(page.getByTestId('multi-person-result-img')).toBeVisible();
+  const fallback = page.getByRole('link', { name: 'Download original', exact: true });
+  await expect(fallback).toBeVisible();
+  await expect(fallback).toHaveAttribute(
+    'href',
+    `data:image/png;base64,${sample.toString('base64')}`,
+  );
+  await expect(page.locator('[data-testid=multi-person-upload] img')).toHaveCount(2);
+});
+
+test('cancelling while deferred generation code loads sends no provider request', async ({
+  page,
+}) => {
+  let release!: () => void;
+  let moduleUrl = '';
+  let providerCalls = 0;
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route('**/runImageGeneration-*.js', async (route) => {
+    moduleUrl = route.request().url();
+    await held;
+    await route.continue();
+  });
+  await page.route('https://openrouter.ai/api/v1/images', (route) => {
+    providerCalls++;
+    return route.abort();
+  });
+  await page.goto(`/multi-person?pose=${pair!.id}`);
+  await page.getByTestId('multi-person-file').setInputFiles([
+    { name: 'one.png', mimeType: 'image/png', buffer: sample },
+    { name: 'two.png', mimeType: 'image/png', buffer: sample },
+  ]);
+  await page.getByTestId('multi-person-generate').click();
+  await expect.poll(() => moduleUrl).not.toBe('');
+  await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+  release();
+  await page.evaluate(async (url) => {
+    await import(/* @vite-ignore */ url);
+  }, moduleUrl);
+  expect(providerCalls).toBe(0);
+  await expect(page.getByText('Generation cancelled.', { exact: true })).toBeVisible();
+  await expect(page.locator('[data-testid=multi-person-upload] img')).toHaveCount(2);
 });

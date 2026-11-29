@@ -19,7 +19,6 @@ import { loadViralTemplate } from '../../utils/applyViralTemplate';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useSettings } from '../../contexts/SettingsContext';
 import { useDemoSampleFiles } from '../../hooks/useDemoSampleInput';
-import { runImageGeneration } from '../../services/gemini/runImageGeneration';
 import { formatApiErrorMessage } from '../../services/gemini/shared';
 import {
   multiReferenceLimit,
@@ -283,6 +282,8 @@ export function useMultiPerson() {
             ? `\nVariation ${versionIndex + 1}: adjust lighting only; preserve both identities and the selected pose unchanged.`
             : `\nVariation ${versionIndex + 1}: adjust seating and lighting slightly while keeping every identity unchanged.`;
         }
+        const { runImageGeneration } = await import('../../services/gemini/runImageGeneration');
+        if (activeRun.current !== run || run.controller.signal.aborted) return;
         const url = await runImageGeneration({
           prompt,
           images,

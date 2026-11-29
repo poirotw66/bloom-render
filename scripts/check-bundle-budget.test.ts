@@ -4,13 +4,19 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { checkBundleBudget, checkMultiPersonBundle } from './check-bundle-budget.mjs';
+import {
+  checkBundleBudget,
+  checkMultiPersonBundle,
+  checkLocaleDataBudget,
+} from './check-bundle-budget.mjs';
 
 function manifest() {
   return Object.fromEntries([
     ['index.html', { file: 'entry.js', imports: ['vendor'] }],
     ['vendor', { file: 'vendor.js', name: 'vendor', imports: ['index.html'] }],
     ...[
+      'components/StartScreen.tsx',
+      'components/HomeFooter.tsx',
       'components/GenerateStartScreen.tsx',
       'components/SettingsModal.tsx',
       'components/HistoryPanel.tsx',
@@ -54,6 +60,24 @@ describe('production bundle budget', () => {
 });
 
 describe('multi-person parsed JavaScript boundary', () => {
+  it('accounts for startup worker-client imports and associated CSS', () => {
+    const build = pairedManifest();
+    build.worker = { file: 'worker.js', name: 'workbox-window.prod', css: ['worker.css'] };
+    const sizes = { 'worker.js': new Uint8Array(500_000), 'worker.css': new Uint8Array(1) };
+    expect(() =>
+      checkMultiPersonBundle(
+        build,
+        (file) => sizes[file as keyof typeof sizes] ?? new Uint8Array(1),
+      ),
+    ).toThrow('parsed JavaScript budget exceeded');
+    expect(() =>
+      checkMultiPersonBundle(
+        build,
+        (file) => new Uint8Array(file === 'worker.css' ? 125 * 1024 : 1),
+      ),
+    ).toThrow('CSS budget exceeded');
+  });
+
   function pairedManifest(): Parameters<typeof checkMultiPersonBundle>[0] {
     return {
       ...manifest(),
@@ -62,7 +86,7 @@ describe('multi-person parsed JavaScript boundary', () => {
   }
   it('includes the active locale and deduplicates shared transitive imports', () => {
     const result = checkMultiPersonBundle(pairedManifest(), () => new Uint8Array(10));
-    expect(result.parsedBytesByLanguage).toEqual({ en: 40, 'zh-TW': 40 });
+    expect(result.parsedBytesByLanguage).toEqual({ en: 30, 'zh-TW': 30 });
   });
   it('rejects a full-catalog dependency even if compressed bytes would fit', () => {
     const build = pairedManifest();
@@ -71,12 +95,34 @@ describe('multi-person parsed JavaScript boundary', () => {
       'full material catalog',
     );
   });
-  it('rejects a large locale in the decoded graph', () => {
+  it('rejects an oversized deferred workflow in the decoded graph', () => {
     expect(() =>
       checkMultiPersonBundle(
         pairedManifest(),
-        (file) => new Uint8Array(file === 'locales/zh-TW.ts' ? 950_000 : 1),
+        (file) => new Uint8Array(file === 'paired.js' ? 500_000 : 1),
       ),
-    ).toThrow('Multi-person parsed JavaScript budget exceeded (zh-TW)');
+    ).toThrow('Multi-person parsed JavaScript budget exceeded (en)');
+  });
+});
+
+describe('locale JSON transfer budget', () => {
+  it('does not hide dictionary transfer when moving data out of executable code', () => {
+    const assets = {
+      'locale-data-manifest.json': JSON.stringify({
+        en: 'locale-messages-en-0123456789abcdef.json',
+        'zh-TW': 'locale-messages-zh-TW-0123456789abcdef.json',
+      }),
+    };
+    const result = checkLocaleDataBudget((file) =>
+      new TextEncoder().encode(assets[file as keyof typeof assets] ?? '{}'),
+    );
+    expect(result.en.bytes).toBe(2);
+    expect(() =>
+      checkLocaleDataBudget((file) =>
+        file === 'locale-data-manifest.json'
+          ? new TextEncoder().encode(assets[file])
+          : new Uint8Array(160 * 1024),
+      ),
+    ).toThrow('Locale data transfer budget exceeded');
   });
 });

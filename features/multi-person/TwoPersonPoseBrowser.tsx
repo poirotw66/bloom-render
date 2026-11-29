@@ -1,3 +1,4 @@
+import { posePreview } from '../../constants/twoPersonPreviews';
 import { useRef, useState } from 'react';
 import type { TryOnMaterial } from '../../constants/tryOnMaterials';
 import { getPoseMetadataLabel, getPoseSearchText } from '../../constants/poseMetadata.mjs';
@@ -95,7 +96,7 @@ export default function TwoPersonPoseBrowser({
                   }}
                   aria-label={zh ? `使用姿勢：${pose.titleZh}` : `Use pose: ${pose.title}`}
                 >
-                  <img src={publicAssetUrl(pose.image)} alt="" />
+                  <img src={publicAssetUrl(posePreview(pose.id))} alt="" />
                   <span>{zh ? pose.titleZh : pose.title.replace(/^Two-person pose: /, '')}</span>
                 </button>
               </li>

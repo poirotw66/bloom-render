@@ -16,12 +16,15 @@ test('home loads only the active locale and defers generation and closed dialogs
   page,
 }) => {
   const scripts: string[] = [];
+  const requests: string[] = [];
   page.on('request', (request) => {
+    requests.push(request.url());
     if (request.resourceType() === 'script') scripts.push(request.url());
   });
   await page.goto('/');
   await expect(page.getByTestId('viral-templates')).toBeVisible();
-  expect(scripts.some((url) => /locale-en-/.test(url))).toBe(true);
+  expect(requests.some((url) => /locale-messages-en-.*\.json/.test(url))).toBe(true);
+  expect(scripts.some((url) => /locale-(en|zh-TW)-/.test(url))).toBe(false);
   expect(
     scripts.some((url) =>
       /locale-zh-TW-|GenerateStartScreen-|SettingsModal-|HistoryPanel-|gemini-sdk-|transformers-|image-archive-|image-crop-|share-qr-/.test(
@@ -40,7 +43,8 @@ test('home loads only the active locale and defers generation and closed dialogs
 
 test('repeated failed initial locale downloads recover on retry', async ({ page }) => {
   let attempts = 0;
-  await page.route(/\/locale-en-[^/]+\.js(?:\?.*)?$/, async (route) => {
+  await page.route(/\/locale-en-[^/]+\.js(?:\?.*)?$/, (route) => route.abort());
+  await page.route('**/locale-messages-en-*.json', async (route) => {
     if (++attempts <= 2) await route.abort();
     else await route.continue();
   });
@@ -50,7 +54,9 @@ test('repeated failed initial locale downloads recover on retry', async ({ page 
   await expect.poll(() => attempts).toBe(2);
   await expect(page.getByRole('alert')).toContainText('Unable to load language');
   await page.getByRole('button', { name: 'Retry', exact: true }).click();
-  await expect(page.getByText(/AI photo studio/i)).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: /AI photo studio for your portraits/i }),
+  ).toBeVisible();
   expect(attempts).toBe(3);
 });
 
@@ -58,14 +64,17 @@ test('a failed locale switch leaves the active UI usable and recovers on retry',
   page,
 }) => {
   let attempts = 0;
-  await page.route('**/locale-zh-TW-*.js', async (route) => {
+  await page.route('**/locale-zh-TW-*.js', (route) => route.abort());
+  await page.route('**/locale-messages-zh-TW-*.json', async (route) => {
     if (++attempts === 1) await route.abort();
     else await route.continue();
   });
   await page.goto('/');
   await page.getByTestId('lang-toggle-zh').click();
   await expect(page.getByRole('alert')).toContainText('Unable to load language');
-  await expect(page.getByText(/AI photo studio/i)).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: /AI photo studio for your portraits/i }),
+  ).toBeVisible();
   await page.getByRole('button', { name: 'Retry', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-TW');
 });
@@ -74,7 +83,9 @@ test('the visited locale remains usable when its module is unavailable on reload
   page,
 }) => {
   await page.goto('/');
-  await expect(page.getByText(/AI photo studio/i)).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: /AI photo studio for your portraits/i }),
+  ).toBeVisible();
   await expect
     .poll(() =>
       page.evaluate(async () => {
@@ -85,12 +96,15 @@ test('the visited locale remains usable when its module is unavailable on reload
     )
     .toBeGreaterThan(0);
   let blocked = 0;
-  await page.route('**/locale-en-*.js', async (route) => {
+  await page.route('**/locale-en-*.js', (route) => route.abort());
+  await page.route('**/locale-messages-en-*.json', async (route) => {
     blocked++;
     await route.abort();
   });
   await page.reload();
-  await expect(page.getByText(/AI photo studio/i)).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: /AI photo studio for your portraits/i }),
+  ).toBeVisible();
   expect(blocked).toBeGreaterThan(0);
   await expect(page.getByRole('alert')).toHaveCount(0);
 });
