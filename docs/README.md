@@ -33,3 +33,5 @@ Wave Y/Z feature routes (also in root README):
 README showcase assets: [`docs/showcase/`](./showcase/). Older manual step photos still live under [`images/`](../images/) at the repo root.
 
 - [Neutral 128 checkpoint](generation/neutral-128-checkpoint.json) and [review](qa/neutral-128-review.json) — 73 single-person and 55 two-person references, checked and integrated within the cumulative US$25 limit.
+
+- [Two-person workflow review](qa/two-person-workflow.md) — visual pose selection, portrait replacement, draft/result consistency and responsive validation.

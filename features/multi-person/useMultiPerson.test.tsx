@@ -83,6 +83,46 @@ afterEach(() => {
 });
 
 describe('multi-person generation lifecycle', () => {
+  it.each(['replace', 'move', 'remove', 'add', 'style'] as const)(
+    'invalidates prior output and all versions when the draft changes: %s',
+    async (edit) => {
+      vi.mocked(runImageGeneration).mockResolvedValueOnce('old-output');
+      const { result } = mount();
+      await act(async () => result.current.generate());
+      expect(result.current.versions).toEqual(['old-output']);
+      const first = result.current.files[0];
+      const replacement = new File(['replacement'], 'replacement.png', { type: 'image/png' });
+      act(() => {
+        if (edit === 'replace') result.current.replaceAt(1, replacement);
+        if (edit === 'move') result.current.move(1, -1);
+        if (edit === 'remove') result.current.removeAt(1);
+        if (edit === 'add') result.current.addFiles([replacement]);
+        if (edit === 'style') result.current.setTemplateId('graduation-group');
+      });
+      expect(result.current.resultUrl).toBeNull();
+      expect(result.current.versions).toEqual([]);
+      expect(result.current.canRegenerate).toBe(false);
+      act(() => result.current.selectVersion(0));
+      expect(result.current.resultUrl).toBeNull();
+      if (edit === 'replace') expect(result.current.files).toEqual([first, replacement]);
+    },
+  );
+
+  it('keeps results for no-op changes and rejects non-image replacements without changing portraits', async () => {
+    vi.mocked(runImageGeneration).mockResolvedValueOnce('kept');
+    const { result } = mount();
+    await act(async () => result.current.generate());
+    const files = result.current.files;
+    act(() => {
+      result.current.setTemplateId(result.current.templateId);
+      result.current.move(0, -1);
+      result.current.replaceAt(1, new File(['text'], 'notes.txt', { type: 'text/plain' }));
+    });
+    expect(result.current.files).toBe(files);
+    expect(result.current.resultUrl).toBe('kept');
+    expect(result.current.versions).toEqual(['kept']);
+  });
+
   it('preserves existing extra portraits when a paired pose is selected and blocks generation until extras are removed', async () => {
     const { result } = mount();
     act(() => result.current.addFiles([new File(['third'], 'third.png', { type: 'image/png' })]));

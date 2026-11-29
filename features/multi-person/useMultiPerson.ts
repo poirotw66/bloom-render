@@ -51,7 +51,7 @@ export function useMultiPerson() {
   const poseInvalid = Boolean(poseId && !selectedPose);
   const setPoseId = useCallback(
     (id: string) => {
-      if (activeRun.current) return;
+      if (activeRun.current || id === poseId) return;
       setSearchParams((current) => {
         const next = new URLSearchParams(current);
         if (id) next.set('pose', id);
@@ -61,7 +61,7 @@ export function useMultiPerson() {
       setResultUrl(null);
       setError(null);
     },
-    [setSearchParams],
+    [setSearchParams, poseId],
   );
   const templates = useMemo(() => getMultiPersonViralTemplateCards(), []);
   const locationState = location.state as MultiPersonLocationState | null;
@@ -126,7 +126,19 @@ export function useMultiPerson() {
     cancel();
     setResultUrl(null);
     setVersions([]);
+    setActiveVersion(0);
+    setError(null);
+    setCancelled(false);
   }, [poseId, cancel]);
+
+  const clearResults = useCallback(() => {
+    setResultUrl(null);
+    setVersions([]);
+    setActiveVersion(0);
+    setError(null);
+    setCancelled(false);
+    setProgress(0);
+  }, []);
 
   useDemoSampleFiles('multi-person', setFiles, 2);
 
@@ -144,35 +156,63 @@ export function useMultiPerson() {
   const addFiles = useCallback(
     (incoming: File[]) => {
       if (activeRun.current) return;
-      setError(null);
-      setResultUrl(null);
-      setFiles((prev) => [...prev, ...incoming].slice(0, selectedPose ? 2 : MULTI_PERSON_MAX));
+      const capacity = Math.max(0, (selectedPose ? 2 : MULTI_PERSON_MAX) - files.length);
+      const accepted = incoming.filter((file) => file.type.startsWith('image/')).slice(0, capacity);
+      if (!accepted.length) return;
+      clearResults();
+      setFiles((prev) => [...prev, ...accepted]);
     },
-    [selectedPose],
+    [selectedPose, files.length, clearResults],
   );
 
-  const removeAt = useCallback((index: number) => {
-    if (activeRun.current) return;
-    setFiles((prev) => prev.filter((_, i) => i !== index));
-    setResultUrl(null);
-  }, []);
+  const replaceAt = useCallback(
+    (index: number, file: File) => {
+      if (activeRun.current || !files[index] || !file.type.startsWith('image/')) return;
+      clearResults();
+      setFiles((prev) => prev.map((current, i) => (i === index ? file : current)));
+    },
+    [files, clearResults],
+  );
 
-  const move = useCallback((index: number, dir: -1 | 1) => {
-    if (activeRun.current) return;
-    setFiles((prev) => {
-      const next = [...prev];
+  const removeAt = useCallback(
+    (index: number) => {
+      if (activeRun.current || !files[index]) return;
+      clearResults();
+      setFiles((prev) => prev.filter((_, i) => i !== index));
+    },
+    [files, clearResults],
+  );
+
+  const move = useCallback(
+    (index: number, dir: -1 | 1) => {
       const target = index + dir;
-      if (target < 0 || target >= next.length) return prev;
-      const tmp = next[index];
-      next[index] = next[target];
-      next[target] = tmp;
-      return next;
-    });
-  }, []);
+      if (activeRun.current || !files[index] || target < 0 || target >= files.length) return;
+      clearResults();
+      setFiles((prev) => {
+        const next = [...prev];
+        [next[index], next[target]] = [next[target], next[index]];
+        return next;
+      });
+    },
+    [files, clearResults],
+  );
 
-  const setTemplateId = useCallback((id: string) => {
-    if (!activeRun.current) setTemplateIdState(id);
-  }, []);
+  const setTemplateId = useCallback(
+    (id: string) => {
+      if (
+        activeRun.current ||
+        id === templateId ||
+        !templates.some((template) => template.id === id)
+      )
+        return;
+      clearResults();
+      setTemplateIdState(id);
+    },
+    [templateId, templates, clearResults],
+  );
+
+  const providerLimitExceeded =
+    providerMax != null && files.length + (selectedPose ? 1 : 0) > providerMax;
 
   const generate = useCallback(
     async (versionIndex = 0) => {
@@ -318,9 +358,11 @@ export function useMultiPerson() {
     cancelled,
     cancel,
     providerOk,
+    providerLimitExceeded,
     min: MULTI_PERSON_MIN,
     max: selectedPose ? 2 : MULTI_PERSON_MAX,
     addFiles,
+    replaceAt,
     removeAt,
     move,
     generate: () => void generate(0),
@@ -328,6 +370,7 @@ export function useMultiPerson() {
     selectVersion,
     canGenerate:
       providerOk &&
+      !providerLimitExceeded &&
       files.length >= MULTI_PERSON_MIN &&
       files.length <= MULTI_PERSON_MAX &&
       Boolean(selectedTemplate) &&
@@ -336,6 +379,7 @@ export function useMultiPerson() {
       !loading,
     canRegenerate:
       providerOk &&
+      !providerLimitExceeded &&
       !poseInvalid &&
       (!selectedPose || files.length === 2) &&
       Boolean(resultUrl) &&

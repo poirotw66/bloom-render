@@ -5,7 +5,7 @@
  * Multi-person viral synthesis UI (2–4 uploads + multi-person templates).
  */
 
-import React, { useEffect, useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import ApiKeyNotice from '../../components/ApiKeyNotice';
 import CostEstimateBadge from '../../components/CostEstimateBadge';
@@ -30,8 +30,10 @@ import {
   getPageSurface,
   getTitleAccent,
 } from '../../utils/uiClasses';
+import TwoPersonPoseBrowser from './TwoPersonPoseBrowser';
 import { useMultiPerson } from './useMultiPerson';
 import '../../styles/tool-controls.css';
+import './multi-person-workflow.css';
 
 const MultiPersonPage: React.FC = () => {
   const { t, language } = useLanguage();
@@ -39,19 +41,11 @@ const MultiPersonPage: React.FC = () => {
   const { theme } = useTheme();
   const { isDemoMode } = useSettings();
   const mp = useMultiPerson();
+  const [styleExpanded, setStyleExpanded] = useState(!mp.selectedPose);
   const inputRef = useRef<HTMLInputElement>(null);
-  const templateListRef = useRef<HTMLUListElement>(null);
-
-  useEffect(() => {
-    const list = templateListRef.current;
-    if (!list || list.scrollWidth <= list.clientWidth) return;
-    const selected = list.querySelector('button[aria-pressed="true"]')?.closest('li');
-    if (!selected) return;
-    const bounds = list.getBoundingClientRect();
-    const itemBounds = selected.getBoundingClientRect();
-    list.scrollLeft += itemBounds.left - bounds.left - (list.clientWidth - itemBounds.width) / 2;
-  }, [mp.templateId]);
-
+  const replacementRef = useRef<HTMLInputElement>(null);
+  const styleBrowserRef = useRef<HTMLDetailsElement>(null);
+  const [replaceIndex, setReplaceIndex] = useState<number | null>(null);
   return (
     <div className={`${UI_PAGE} ${getPageSurface(theme)}`} data-testid="multi-person-page">
       <div className="flex flex-col items-center gap-6 animate-fade-in w-full max-w-4xl mx-auto">
@@ -78,11 +72,146 @@ const MultiPersonPage: React.FC = () => {
         <ApiKeyNotice />
         <DemoModeBanner />
 
+        <section
+          className="w-full theme-raised border theme-border rounded-2xl p-4 sm:p-5 flex flex-col gap-3"
+          data-testid="multi-person-upload"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-base font-semibold theme-ink">
+              1.
+              {mp.selectedPose
+                ? zh
+                  ? '人物照（2 張）'
+                  : 'Portraits (2 required)'
+                : t('multi_person.upload_title', { min: String(mp.min), max: String(mp.max) })}
+            </h2>
+            <p className="text-sm theme-ink-muted">
+              {t('multi_person.upload_count', { count: String(mp.files.length) })}
+            </p>
+          </div>
+
+          <ul
+            className={`grid grid-cols-2 ${mp.max === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-4'} gap-3 list-none p-0 m-0`}
+          >
+            {Array.from({
+              length: Math.max(
+                mp.files.length,
+                Math.min(mp.max, Math.max(mp.min, mp.files.length + 1)),
+              ),
+            }).map((_, index) => {
+              const url = mp.previewUrls[index];
+              return (
+                <li
+                  key={index}
+                  className="multi-person-portrait-slot rounded-xl border theme-border bg-black/20 overflow-hidden flex flex-col"
+                >
+                  {(mp.selectedPose || url) && (
+                    <p className="px-2 py-1 text-sm theme-ink-muted">
+                      {zh ? `照片 ${index + 1}` : `Photo ${index + 1}`}
+                    </p>
+                  )}
+                  {url ? (
+                    <>
+                      <img
+                        src={url}
+                        alt={t('multi_person.slot_alt', { n: String(index + 1) })}
+                        className="w-full flex-1 object-cover min-h-0"
+                      />
+                      <button
+                        type="button"
+                        className={`${UI_BTN_SECONDARY} multi-photo-replace`}
+                        aria-label={zh ? `更換照片 ${index + 1}` : `Replace photo ${index + 1}`}
+                        disabled={isDemoMode || mp.loading}
+                        onClick={() => {
+                          setReplaceIndex(index);
+                          replacementRef.current?.click();
+                        }}
+                      >
+                        {zh ? '更換照片' : 'Replace photo'}
+                      </button>
+                      <div className="multi-person-photo-actions">
+                        <button
+                          type="button"
+                          className={`${UI_BTN_SECONDARY} text-sm`}
+                          disabled={index === 0 || isDemoMode || mp.loading}
+                          onClick={() => mp.move(index, -1)}
+                          aria-label={`${t('multi_person.move_left')} · ${index + 1}`}
+                        >
+                          ←
+                        </button>
+                        <button
+                          type="button"
+                          className={`${UI_BTN_SECONDARY} multi-person-photo-remove text-sm`}
+                          disabled={isDemoMode || mp.loading}
+                          onClick={() => mp.removeAt(index)}
+                          aria-label={`${t('multi_person.remove')} · ${index + 1}`}
+                        >
+                          ✕
+                        </button>
+                        <button
+                          type="button"
+                          className={`${UI_BTN_SECONDARY} text-sm`}
+                          disabled={index >= mp.files.length - 1 || isDemoMode || mp.loading}
+                          onClick={() => mp.move(index, 1)}
+                          aria-label={`${t('multi_person.move_right')} · ${index + 1}`}
+                        >
+                          →
+                        </button>
+                      </div>
+                    </>
+                  ) : (
+                    <button
+                      type="button"
+                      className="flex-1 text-sm theme-ink-muted hover:theme-ink"
+                      disabled={isDemoMode || mp.files.length >= mp.max || mp.loading}
+                      onClick={() => inputRef.current?.click()}
+                    >
+                      {t('multi_person.add_photos')}
+                    </button>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+
+          <input
+            ref={replacementRef}
+            type="file"
+            accept="image/*"
+            className="hidden"
+            data-testid="multi-person-replace-file"
+            disabled={mp.loading}
+            onChange={(event) => {
+              const file = event.target.files?.[0];
+              if (file && replaceIndex !== null) mp.replaceAt(replaceIndex, file);
+              setReplaceIndex(null);
+              event.target.value = '';
+            }}
+          />
+          <input
+            ref={inputRef}
+            type="file"
+            accept="image/*"
+            multiple
+            className="hidden"
+            data-testid="multi-person-file"
+            disabled={mp.loading}
+            onChange={(e) => {
+              const list = Array.from(e.target.files ?? []);
+              if (list.length) mp.addFiles(list);
+              e.target.value = '';
+            }}
+          />
+        </section>
+
         {(mp.poseOptions.length > 0 || mp.poseId) && (
           <section
             className="w-full theme-raised border theme-border rounded-2xl p-4 sm:p-5 flex flex-col gap-3"
             data-testid="multi-person-pose"
           >
+            <h2 className="text-base font-semibold theme-ink">
+              {zh ? '2. 姿勢參考' : '2. Pose reference'}
+            </h2>
             <label htmlFor="multi-person-pose-select" className="text-base font-semibold theme-ink">
               {zh ? '雙人姿勢（選填）' : 'Two-person pose (optional)'}
             </label>
@@ -103,19 +232,34 @@ const MultiPersonPage: React.FC = () => {
                 </option>
               ))}
             </select>
+            <TwoPersonPoseBrowser
+              poses={mp.poseOptions}
+              selectedId={mp.poseId}
+              onSelect={mp.setPoseId}
+              zh={zh}
+              disabled={mp.loading}
+            />
             {mp.selectedPose && (
-              <>
+              <div className="multi-pose-selection">
                 <img
                   src={publicAssetUrl(mp.selectedPose.image)}
                   alt={zh ? mp.selectedPose.titleZh : mp.selectedPose.title}
-                  className="w-full max-w-xs aspect-square object-contain self-center"
+                  className="multi-pose-preview"
                 />
                 <p className="text-sm theme-ink-muted">
                   {zh
-                    ? '上傳兩張人物照：照片 1 對應參考圖最左側人物，照片 2 對應最右側人物。人物前後重疊時，照片 1 對應前方人物，照片 2 對應後方人物。可用左右箭頭調整照片順序。'
-                    : 'Upload two portraits: photo 1 maps to the leftmost reference figure, photo 2 to the rightmost. If figures overlap, photo 1 maps to the front figure and photo 2 to the figure behind. Use the arrows to reorder portraits.'}
+                    ? '照片 1 對應左側人物、照片 2 對應右側；前後重疊時依前、後對應。用箭頭交換順序。'
+                    : 'Photo 1 maps left, photo 2 maps right. For overlapping figures, use front then back. Swap with the arrows.'}
                 </p>
-              </>
+                <button
+                  type="button"
+                  className={`${UI_BTN_SECONDARY} multi-pose-clear`}
+                  disabled={mp.loading}
+                  onClick={() => mp.setPoseId('')}
+                >
+                  {zh ? '清除姿勢' : 'Clear pose'}
+                </button>
+              </div>
             )}
             {mp.poseInvalid && (
               <p role="alert" className="text-sm text-red-300">
@@ -134,7 +278,7 @@ const MultiPersonPage: React.FC = () => {
           </section>
         )}
 
-        {mp.templateId && (
+        {mp.templateId && !mp.selectedPose && (
           <ViralTemplateBanner
             templateId={mp.templateId}
             hintKey="viral.upload_for_template"
@@ -148,157 +292,92 @@ const MultiPersonPage: React.FC = () => {
           </p>
         )}
 
-        <section
-          className="w-full theme-raised border theme-border rounded-2xl p-4 sm:p-5 flex flex-col gap-3"
-          data-testid="multi-person-upload"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-base font-semibold theme-ink">
-              {mp.selectedPose
-                ? zh
-                  ? '人物照（2 張）'
-                  : 'Portraits (2 required)'
-                : t('multi_person.upload_title', { min: String(mp.min), max: String(mp.max) })}
-            </h2>
-            <p className="text-sm theme-ink-muted">
-              {t('multi_person.upload_count', { count: String(mp.files.length) })}
-            </p>
-          </div>
-
-          <ul className="grid grid-cols-2 sm:grid-cols-4 gap-3 list-none p-0 m-0">
-            {Array.from({ length: Math.max(mp.max, mp.files.length) }).map((_, index) => {
-              const url = mp.previewUrls[index];
-              return (
-                <li
-                  key={index}
-                  className="aspect-[3/4] rounded-xl border theme-border bg-black/20 overflow-hidden flex flex-col"
-                >
-                  {mp.selectedPose && (
-                    <p className="px-2 py-1 text-sm theme-ink-muted">
-                      {zh ? `照片 ${index + 1}` : `Photo ${index + 1}`}
-                    </p>
-                  )}
-                  {url ? (
-                    <>
-                      <img
-                        src={url}
-                        alt={t('multi_person.slot_alt', { n: String(index + 1) })}
-                        className="w-full flex-1 object-cover min-h-0"
-                      />
-                      <div className="multi-person-photo-actions">
-                        <button
-                          type="button"
-                          className={`${UI_BTN_SECONDARY} text-sm`}
-                          disabled={index === 0 || isDemoMode || mp.loading}
-                          onClick={() => mp.move(index, -1)}
-                          aria-label={t('multi_person.move_left')}
-                        >
-                          ←
-                        </button>
-                        <button
-                          type="button"
-                          className={`${UI_BTN_SECONDARY} multi-person-photo-remove text-sm`}
-                          disabled={isDemoMode || mp.loading}
-                          onClick={() => mp.removeAt(index)}
-                          aria-label={t('multi_person.remove')}
-                        >
-                          ✕
-                        </button>
-                        <button
-                          type="button"
-                          className={`${UI_BTN_SECONDARY} text-sm`}
-                          disabled={index >= mp.files.length - 1 || isDemoMode || mp.loading}
-                          onClick={() => mp.move(index, 1)}
-                          aria-label={t('multi_person.move_right')}
-                        >
-                          →
-                        </button>
-                      </div>
-                    </>
-                  ) : (
-                    <button
-                      type="button"
-                      className="flex-1 text-sm theme-ink-muted hover:theme-ink"
-                      disabled={isDemoMode || mp.files.length >= mp.max || mp.loading}
-                      onClick={() => inputRef.current?.click()}
-                    >
-                      {t('multi_person.add_slot', { n: String(index + 1) })}
-                    </button>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-
-          {!isDemoMode && mp.files.length < mp.max && (
-            <button
-              type="button"
-              className={`${UI_BTN_SECONDARY} self-center`}
-              data-testid="multi-person-add"
-              disabled={mp.loading}
-              onClick={() => inputRef.current?.click()}
-            >
-              {t('multi_person.add_photos')}
-            </button>
-          )}
-          <input
-            ref={inputRef}
-            type="file"
-            accept="image/*"
-            multiple
-            className="hidden"
-            data-testid="multi-person-file"
-            disabled={mp.loading}
-            onChange={(e) => {
-              const list = Array.from(e.target.files ?? []);
-              if (list.length) mp.addFiles(list);
-              e.target.value = '';
-            }}
-          />
-        </section>
-
         <section className="w-full flex flex-col gap-3" data-testid="multi-person-templates">
           <h2 className="text-base font-semibold theme-ink text-center">
-            {t('multi_person.template_title')}
+            {zh ? '3. 合成風格' : '3. Composition style'}
           </h2>
-          <ul
-            ref={templateListRef}
-            className="flex gap-3 overflow-x-auto snap-x pb-2 sm:grid sm:grid-cols-3 list-none p-0 m-0"
+          {mp.selectedPose && mp.selectedTemplate && (
+            <div className="multi-selected-style theme-raised theme-border">
+              <img src={publicAssetUrl(mp.selectedTemplate.thumbnail)} alt="" />
+              <p className="theme-ink">{t(mp.selectedTemplate.titleKey)}</p>
+            </div>
+          )}
+          <details
+            ref={styleBrowserRef}
+            className="multi-style-browser"
+            open={styleExpanded}
+            onToggle={(event) => setStyleExpanded(event.currentTarget.open)}
           >
-            {mp.templates.map((entry) => {
-              const active = entry.id === mp.templateId;
-              return (
-                <li
-                  key={entry.id}
-                  className="min-w-[min(68vw,200px)] snap-start sm:min-w-0 theme-raised border theme-border rounded-xl overflow-hidden flex flex-col"
-                >
-                  <img
-                    src={publicAssetUrl(entry.thumbnail)}
-                    alt={t(entry.thumbnailAltKey)}
-                    className="w-full aspect-[4/3] object-cover"
-                    loading="lazy"
-                  />
-                  <div className="p-3 flex flex-col gap-2 flex-1">
-                    <p className="text-sm font-semibold theme-ink line-clamp-2">
-                      {t(entry.titleKey)}
-                    </p>
-                    <button
-                      type="button"
-                      data-testid={`multi-person-template-${entry.id}`}
-                      className={active ? UI_CHIP_ACTIVE : UI_CHIP_INACTIVE}
-                      aria-pressed={active}
-                      disabled={mp.loading}
-                      onClick={() => mp.setTemplateId(entry.id)}
+            <summary className="theme-ink">
+              {zh ? '選擇合成風格' : 'Choose composition style'}
+            </summary>
+            <ul className="grid grid-cols-2 sm:grid-cols-3 gap-3 list-none p-0 m-0">
+              {styleExpanded &&
+                mp.templates.map((entry) => {
+                  const active = entry.id === mp.templateId;
+                  return (
+                    <li
+                      key={entry.id}
+                      className="min-w-0 theme-raised border theme-border rounded-xl overflow-hidden flex flex-col"
                     >
-                      {active ? t('multi_person.selected') : t('multi_person.select')}
-                    </button>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+                      <img
+                        src={publicAssetUrl(entry.thumbnail)}
+                        alt={t(entry.thumbnailAltKey)}
+                        className="w-full aspect-[4/3] object-cover"
+                      />
+                      <div className="p-3 flex flex-col gap-2 flex-1">
+                        <p className="text-sm font-semibold theme-ink line-clamp-2">
+                          {t(entry.titleKey)}
+                        </p>
+                        <button
+                          type="button"
+                          data-testid={`multi-person-template-${entry.id}`}
+                          className={active ? UI_CHIP_ACTIVE : UI_CHIP_INACTIVE}
+                          aria-pressed={active}
+                          disabled={mp.loading}
+                          onClick={() => {
+                            mp.setTemplateId(entry.id);
+                            if (mp.selectedPose && styleBrowserRef.current) {
+                              setStyleExpanded(false);
+                              styleBrowserRef.current.querySelector('summary')?.focus();
+                            }
+                          }}
+                        >
+                          {active ? t('multi_person.selected') : t('multi_person.select')}
+                        </button>
+                      </div>
+                    </li>
+                  );
+                })}
+            </ul>
+          </details>
         </section>
 
+        <p className="text-sm theme-ink-muted" role="status" data-testid="multi-person-readiness">
+          {mp.loading
+            ? t('multi_person.generating')
+            : mp.poseInvalid
+              ? zh
+                ? '重新選擇或清除無法使用的姿勢。'
+                : 'Choose another pose or clear the unavailable selection.'
+              : mp.selectedPose && mp.files.length > 2
+                ? zh
+                  ? '請保留兩張人物照。'
+                  : 'Keep exactly two portraits.'
+                : mp.files.length < mp.min
+                  ? zh
+                    ? `再上傳 ${mp.min - mp.files.length} 張人物照。`
+                    : `Add ${mp.min - mp.files.length} more portrait${mp.min - mp.files.length === 1 ? '' : 's'}.`
+                  : mp.providerLimitExceeded
+                    ? zh
+                      ? '目前供應商無法同時處理這些參考圖，請更換供應商。'
+                      : 'Choose a provider that supports this number of references.'
+                    : !mp.providerOk
+                      ? t('multi_person.error_provider')
+                      : zh
+                        ? '人物照與風格已備妥，可以生成。'
+                        : 'Portraits and style are ready to generate.'}
+        </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <CostEstimateBadge quantity={1} />
           <button
