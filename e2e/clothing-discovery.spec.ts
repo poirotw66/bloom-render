@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { openWorkspace } from './helpers/workspace';
-import { MATERIAL_CLOTHING_COUNT } from './helpers/materials';
+import { MATERIAL_CLOTHING_COUNT, getClothingCategoryCount } from './helpers/materials';
 
 async function seed(page: Page, theme = 'bloom') {
   await page.addInitScript((theme) => {
@@ -24,12 +24,17 @@ test('catalog clothing categories and bilingual terms narrow results without cha
   await page.getByRole('combobox', { name: 'Material type', exact: true }).selectOption('clothing');
   const category = page.getByRole('combobox', { name: 'Clothing category', exact: true });
   await category.selectOption('skirt');
-  await expect(page.locator('article[data-material-group]')).toHaveCount(3);
+  const visibleSkirts = Math.min(24, getClothingCategoryCount('skirt'));
+  await expect(page.locator('article[data-material-group]')).toHaveCount(visibleSkirts);
   await page.getByRole('button', { name: 'Batch selection', exact: true }).click();
   await page.getByRole('button', { name: 'Select visible', exact: true }).click();
-  await expect(page.getByTestId('material-batch-toolbar')).toContainText('3 selected');
+  await expect(page.getByTestId('material-batch-toolbar')).toContainText(
+    `${visibleSkirts} selected`,
+  );
   await category.selectOption('top');
-  await expect(page.locator('article[data-material-group]')).toHaveCount(19);
+  await expect(page.locator('article[data-material-group]')).toHaveCount(
+    Math.min(24, getClothingCategoryCount('top')),
+  );
   await expect(page.getByTestId('material-batch-toolbar')).toContainText('0 selected');
   const search = page.getByRole('searchbox', { name: 'Search materials', exact: true });
   await search.fill('白色 上衣');
@@ -40,11 +45,21 @@ test('catalog clothing categories and bilingual terms narrow results without cha
   await expect(category).toHaveCount(0);
   await page.getByRole('combobox', { name: 'Material type', exact: true }).selectOption('clothing');
   await expect(category).toHaveValue('');
-  await expect(page.locator('article[data-material-group]')).toHaveCount(MATERIAL_CLOTHING_COUNT);
+  await expect(page.locator('article[data-material-group]')).toHaveCount(
+    Math.min(24, MATERIAL_CLOTHING_COUNT),
+  );
+  await expect(
+    page.getByText(new RegExp(`^${MATERIAL_CLOTHING_COUNT} references`)).first(),
+  ).toBeVisible();
   await search.fill('no-matching-garment-999');
   await expect(page.locator('article[data-material-group]')).toHaveCount(0);
   await page.getByRole('button', { name: 'Clear filters', exact: true }).click();
-  await expect(page.locator('article[data-material-group]')).toHaveCount(MATERIAL_CLOTHING_COUNT);
+  await expect(page.locator('article[data-material-group]')).toHaveCount(
+    Math.min(24, MATERIAL_CLOTHING_COUNT),
+  );
+  await expect(
+    page.getByText(new RegExp(`^${MATERIAL_CLOTHING_COUNT} references`)).first(),
+  ).toBeVisible();
   await category.selectOption('outerwear');
   await search.fill('white');
   const suggestions = page.getByTestId('material-search-suggestions');
@@ -76,7 +91,9 @@ test('try-on category and search filters preserve chosen garments and the exact 
   await library.getByRole('button', { name: 'Clothing', exact: true }).click();
   const category = library.getByRole('combobox', { name: 'Clothing category', exact: true });
   await category.selectOption('outerwear');
-  await expect(library.getByTestId(/^tryon-material-/)).toHaveCount(11);
+  await expect(library.getByTestId(/^tryon-material-/)).toHaveCount(
+    Math.min(24, getClothingCategoryCount('outerwear')),
+  );
   await library.getByTestId('tryon-material-navy-tailored-jacket').click();
   await expect(library.getByTestId('tryon-material-navy-tailored-jacket')).toHaveAttribute(
     'aria-pressed',
@@ -116,7 +133,9 @@ for (const theme of ['bloom', 'night', 'newyear']) {
         .selectOption('clothing');
       const category = page.getByRole('combobox', { name: 'Clothing category', exact: true });
       await category.selectOption('dress');
-      await expect(page.locator('article[data-material-group]')).toHaveCount(9);
+      await expect(page.locator('article[data-material-group]')).toHaveCount(
+        Math.min(24, getClothingCategoryCount('dress')),
+      );
       await expect
         .poll(() =>
           page

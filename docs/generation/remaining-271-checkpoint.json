@@ -1,0 +1,2612 @@
+{
+  "v": 1,
+  "updatedOn": "2026-11-29",
+  "state": "blocked-credit-balance",
+  "approved": 271,
+  "integrated": 224,
+  "awaitingGeneration": 45,
+  "needsCorrection": 1,
+  "apiBlocked": 1,
+  "remaining": 47,
+  "sourceSubjectsComplete": 1390,
+  "catalogRows": 1502,
+  "approval": {
+    "authorization": "核准271項，上限US$20，開始生成並整合到素材庫。",
+    "approvedOn": "2026-11-29",
+    "approvedPlanSha256": "f0de9d6d42b7ba692454102af279e0d52d421281645e5b1fc8c9c6bb02a6b557",
+    "limitUsd": 20,
+    "requiresNewBudgetApproval": false
+  },
+  "generation": {
+    "model": "gpt-image-2.6-sunburst",
+    "size": "1024x1024",
+    "quality": "medium",
+    "n": 1,
+    "outputFormat": "png",
+    "inputImages": 0,
+    "concurrency": 5
+  },
+  "budget": {
+    "approvedLimitUsd": 20,
+    "settledAttemptEstimateUsd": 14.665725,
+    "remainingPlanningAllowanceUsd": 5.334275,
+    "inFlightReserveUsd": 0,
+    "actualBilledUsd": null,
+    "apiLogicalStarts": 258,
+    "sdkRetryEvents": 54,
+    "note": "Conservative planning estimate includes all started requests and retries, including quota failures. It is not actual invoiced usage. Quota failures may not be billed.",
+    "estimationFormula": "1449 * 30 / 1000000 + UTF8(prompt).length * 5 / 1000000 per attempt; reserve at most3 attempts per request before starting a batch."
+  },
+  "stop": {
+    "code": "credit_balance_exhausted",
+    "requiresAccountCreditRestoration": true,
+    "newPaidStartsDisabled": true,
+    "safetyRefusalsNeverRetried": true
+  },
+  "resumeRequirements": [
+    "User confirms API account replenishment. No new budget authorization needed within original US$20 ceiling.",
+    "Confirm no other generation process; take generation.lock and plan-mutation.lock as appropriate.",
+    "After confirmation clear the credit-stop flags in plan and ledger; reserve every supplemental job before calling the unchanged bundled CLI.",
+    "Recover only45 missing original subjects and1 quality correction, using existing approved prompts and a targeted elbow correction. Never retry pose-full-sexy-p067.",
+    "Stop at once when terminal batch logs show credit_balance_exhausted; checkpoint settlement sets the no-paid-start flag automatically.",
+    "Review new images explicitly and merge signed reviews without altering prior accepted hashes; classify actual garments and cameras, then integrate, sync inventory and repeat affected checks."
+  ],
+  "completedImages": [
+    {
+      "id": "pose-full-sexy-p001",
+      "sourceId": "full_sexy_P001",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p001.webp",
+      "originalSha256": "6b0007e6e7edcde1cc5074b4c5654c129f4fcf5942b9167adb8dd9254767c19e",
+      "sha256": "ad7d478487c6ae923bbf087e91c5bed8a7cc005ca51b48606ffcb18c6d52e971",
+      "manifest": "images/tryon-materials/remaining-271-batch-001-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p002",
+      "sourceId": "full_sexy_P002",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p002.webp",
+      "originalSha256": "98e64ee520a7d5f45170bd529e6ec162972812ed3a4b6babe7828a50bb640b3d",
+      "sha256": "382e8a620ab925f33cef51c58d63545f7bdbab1b1de153008a0f40d2a41fb92f",
+      "manifest": "images/tryon-materials/remaining-271-batch-001-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p005",
+      "sourceId": "full_sexy_P005",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p005.webp",
+      "originalSha256": "af6c52e710dfaa02a750f33c83cfba3fe012364a78ffdb68b1534cdbac32a022",
+      "sha256": "1d9f12d2471a9020162819930cd933ffea768361fb3a3ae9e93b4b97b4562a0c",
+      "manifest": "images/tryon-materials/remaining-271-batch-001-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p008",
+      "sourceId": "full_sexy_P008",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p008.webp",
+      "originalSha256": "c30e0822dd0c18b10905804a63e72d2a48e63e7f476477346921c097c1e3269f",
+      "sha256": "3f83c0fba2a9d7cbe6d3b4849ff53cdd9ac86dcb8863898013fb12dd542bf4ad",
+      "manifest": "images/tryon-materials/remaining-271-batch-001-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p011",
+      "sourceId": "full_sexy_P011",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p011.webp",
+      "originalSha256": "10e5f22f645074aa86776b076711260e204bb08e2069eda143d50622dc5e9f17",
+      "sha256": "a911a8325333cbaae9b64e24541ebc11f62c3962787f918cf0bf582491b4752d",
+      "manifest": "images/tryon-materials/remaining-271-batch-001-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p012",
+      "sourceId": "full_sexy_P012",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p012.webp",
+      "originalSha256": "51fae5bdb17dcf35f08cf429dc586294405d34a92cb8ac2b8015a04fad275161",
+      "sha256": "4daf2ac788921b65b7e1ee0b15da9ac2c6a01fdda23f3490caf5c4c2c61a5577",
+      "manifest": "images/tryon-materials/remaining-271-batch-001-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p013",
+      "sourceId": "full_sexy_P013",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p013.webp",
+      "originalSha256": "66c52c31957f172ca26a4fb04d31df6adfc26dedc32e17bc040677a6209f071f",
+      "sha256": "795b8f67a233700a5d3648ab276068631ba5aad3deefbd76ac0192a12aae2d46",
+      "manifest": "images/tryon-materials/remaining-271-batch-001-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p015",
+      "sourceId": "full_sexy_P015",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p015.webp",
+      "originalSha256": "d51fe4a6b261e86b2f8fca3e301c9d88fbacf82b0a582e15f558e252a63f49e5",
+      "sha256": "61a25569ad6da82d23d89bd749d9e541f1a66943014a485a82733cb3707a1002",
+      "manifest": "images/tryon-materials/remaining-271-batch-001-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p016",
+      "sourceId": "full_sexy_P016",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p016.webp",
+      "originalSha256": "ba079e2ca4cdc06615ab58e90a1e7979278f767af26d7ee35aedf8d684877c50",
+      "sha256": "4f60af534c1ed0c7752317ae5bbea750f7128727ab397930dcf5f890fd392faa",
+      "manifest": "images/tryon-materials/remaining-271-batch-001-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p021",
+      "sourceId": "full_sexy_P021",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p021.webp",
+      "originalSha256": "43b1ae0ad23aadead6f4ec86a42f98707a380bfd0a633fb5764027836739bf9a",
+      "sha256": "bf338202876a60e905df7552ed7b1394c1c33258d753247933c9f0c2b50856ea",
+      "manifest": "images/tryon-materials/remaining-271-batch-001-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p025",
+      "sourceId": "full_sexy_P025",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p025.webp",
+      "originalSha256": "99e519706ec42eabd20c2c09f80c3f632afb4eb383ce882ecc80bb763fe05602",
+      "sha256": "10723ff5a5008ea7ad7c5fdb465e105c0c77c15d8e8ba7c34868c978b6555dce",
+      "manifest": "images/tryon-materials/remaining-271-batch-001-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p026",
+      "sourceId": "full_sexy_P026",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p026.webp",
+      "originalSha256": "f62d130c93f6d08f1958232fd23465bd425a3b8c9660d2727e808d7eb9990d24",
+      "sha256": "3eee32996bedd07ab936bf55bbf34f3a6584a5173d2cece0c06058747076f884",
+      "manifest": "images/tryon-materials/remaining-271-batch-001-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p028",
+      "sourceId": "full_sexy_P028",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p028.webp",
+      "originalSha256": "2b01f5535b2df4199e74a1c2ba15342a5e3598382e38195c94561563695b0ffd",
+      "sha256": "c008ae0bd157469786fc67c8e29600459cfeba36b77a4d69db2c2af86ae546cf",
+      "manifest": "images/tryon-materials/remaining-271-batch-001-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p030",
+      "sourceId": "full_sexy_P030",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p030.webp",
+      "originalSha256": "0846ab6a13ef09608f2836a51ed0f9008d5f02d03cee7523500d8711708ba6e0",
+      "sha256": "8285f2a4535e51f2287075ee00a467dba58d28156f30a857c406e415a3675f27",
+      "manifest": "images/tryon-materials/remaining-271-batch-001-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p034",
+      "sourceId": "full_sexy_P034",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p034.webp",
+      "originalSha256": "902eee9c64d9b38a962da5f44f2f0aff74c05a02cf1f7d09d7ceebac32b1bc60",
+      "sha256": "f399075faaeafe3b6054a0feefb0e3afcebdf52e8641e4b070413dd9086ef931",
+      "manifest": "images/tryon-materials/remaining-271-batch-001-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p035",
+      "sourceId": "full_sexy_P035",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p035.webp",
+      "originalSha256": "a82dc8853a9dca8e7ad9b31ff31b84abe3c2b3eaf11fb89790b471f0069bb657",
+      "sha256": "72d6f796dfa76747026c1554f6210892d069c8125597c3b2b885dde08611e12a",
+      "manifest": "images/tryon-materials/remaining-271-batch-001-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p038",
+      "sourceId": "full_sexy_P038",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p038.webp",
+      "originalSha256": "345a395ed951da8462694dc4721cd989f43190c5d41a46795e5a30477d45d12e",
+      "sha256": "fbc478e15f2ded088f3707538f4251d298a1f41e235b1b9c4b9e6636d6d2722d",
+      "manifest": "images/tryon-materials/remaining-271-batch-001-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p039",
+      "sourceId": "full_sexy_P039",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p039.webp",
+      "originalSha256": "a7fa990277ea3c8a471a0865eb481ba41b82a4fbe85e81205b7abc5bf7a2f231",
+      "sha256": "45a600f3547f14e033a5d06bf0eadf35f17df7232889de3a50ebbabd3237a094",
+      "manifest": "images/tryon-materials/remaining-271-batch-001-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p041",
+      "sourceId": "full_sexy_P041",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p041.webp",
+      "originalSha256": "09fc586025e0f3a90ce9f2f7ef4ebbdd119d7848ef91c17fc4c0c858ed05e908",
+      "sha256": "7756d8859ce9bfc882fec3152ff3b0eb1846c00f0a6417cd1f5e3282a95254d9",
+      "manifest": "images/tryon-materials/remaining-271-batch-001-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p044",
+      "sourceId": "full_sexy_P044",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p044.webp",
+      "originalSha256": "00f77248b9b094d8cc1e64c93c20b88417af1db2e1686f1ed9ae303d9797f6e6",
+      "sha256": "49564f246869dc48860721c656249a96ca6aa12d762a41d90ce62e6008c44605",
+      "manifest": "images/tryon-materials/remaining-271-batch-002-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p045",
+      "sourceId": "full_sexy_P045",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p045.webp",
+      "originalSha256": "82a1c819cf0ffdcd6188bc0817f449488c9e0010ed493312c7ca2b5f4d86a787",
+      "sha256": "1723a5900f28fe3e336bbcfb78e75fb7a002289b10dbe6bdb38bc146ca756623",
+      "manifest": "images/tryon-materials/remaining-271-batch-002-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p047",
+      "sourceId": "full_sexy_P047",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p047.webp",
+      "originalSha256": "f773c1a286d7f032ac9382ca48036bb711511e11086e83c6c7c68a2b1e0039eb",
+      "sha256": "17dddfc4f4caacfb4568c09e04c61b8008b57d561e21de7dc5ba349465a9e35a",
+      "manifest": "images/tryon-materials/remaining-271-batch-002-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p048",
+      "sourceId": "full_sexy_P048",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p048.webp",
+      "originalSha256": "8ca5d4b2713436cc8f2875b4356e22190672cde1729f86b5a0b242161078a913",
+      "sha256": "5325fd04d6292a26749a825bf2832772774e787f3703883a6fa3be7f83f7f16f",
+      "manifest": "images/tryon-materials/remaining-271-batch-002-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p050",
+      "sourceId": "full_sexy_P050",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p050.webp",
+      "originalSha256": "362e126ae7b65fc01ed05496b0e5e4c1f961222563034640b827bbd34986f0ca",
+      "sha256": "7651f7d5a875df5492c9f849ef42161a4422041eefa3f732d9b2bb490e7f0f77",
+      "manifest": "images/tryon-materials/remaining-271-batch-002-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p052",
+      "sourceId": "full_sexy_P052",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p052.webp",
+      "originalSha256": "55aee75693ca46984294f1b0ed2a027f4427ebdfeabdfbfda402aa96b4dc5776",
+      "sha256": "b279ed8581a2290f8cc82d9263e62daab7826c7dbcbb339c4241c17de63a4435",
+      "manifest": "images/tryon-materials/remaining-271-batch-002-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p056",
+      "sourceId": "full_sexy_P056",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p056.webp",
+      "originalSha256": "4726d150f55e19ba27bbbc8806d6db9cdbcca9d8d79a6667ebc1b7ba4cc2c52d",
+      "sha256": "b1a4893a1c754c645a8b4c03c8294c228063c89d869e1213c58423f70c56cc11",
+      "manifest": "images/tryon-materials/remaining-271-batch-002-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p057",
+      "sourceId": "full_sexy_P057",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p057.webp",
+      "originalSha256": "46fc09798a927a06083a1688aa0ba9e4dfdc015b9e8d8ab7401f3f86cae8ef03",
+      "sha256": "397866b9350b1ccd8d63b82ec92ce58f97a4a4847b1af341a72e4d78e57503a1",
+      "manifest": "images/tryon-materials/remaining-271-batch-002-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p058",
+      "sourceId": "full_sexy_P058",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p058.webp",
+      "originalSha256": "ce2e82e4308ba437030f15e0bbb3e59ae67fb62aeb95f3ffdf9202790277d93f",
+      "sha256": "cc4a45854040b1e4feeeaf71235397c249b4347ea885191aa5109e460e81a5d4",
+      "manifest": "images/tryon-materials/remaining-271-batch-002-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p059",
+      "sourceId": "full_sexy_P059",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p059.webp",
+      "originalSha256": "7d1672dc331b2841d7655dff8cc08d6f506e3ceb7ad2408284c1df88b0a56c64",
+      "sha256": "f90d6b94f42bf958bdfda1cd9fda59570de0d85445bc29dd8e5eabd9d348797f",
+      "manifest": "images/tryon-materials/remaining-271-batch-002-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p062",
+      "sourceId": "full_sexy_P062",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p062.webp",
+      "originalSha256": "1792cfa0c6c4ca1a6e98e9ba196ac9769415255dcdfc0f1923f4d34c527cb9e9",
+      "sha256": "95258ca32630437c6bc2affa33643dbf897e6480580eb094788b26105c550a71",
+      "manifest": "images/tryon-materials/remaining-271-batch-002-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p065",
+      "sourceId": "full_sexy_P065",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p065.webp",
+      "originalSha256": "b2ee88f32301c82b5290c917eda5f3928c42f38bcb6d673ab20578e2cba3564a",
+      "sha256": "ebb834c9e69d0dbba5c9758853bc22fd8a5f10ff4f9c51ed4e782dcd3c1af7f3",
+      "manifest": "images/tryon-materials/remaining-271-batch-002-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p075",
+      "sourceId": "full_sexy_P075",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p075.webp",
+      "originalSha256": "16099196e269ccbf7a126c7063a0ec214dbc7b7ca633db6a575791bb6c562257",
+      "sha256": "7731be98216bd98b5b5212c72f188a5073a6729af1cc46bd69606a512c7083df",
+      "manifest": "images/tryon-materials/remaining-271-batch-003-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p076",
+      "sourceId": "full_sexy_P076",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p076.webp",
+      "originalSha256": "929cd8bed9e5c886752b2250a3aea837d5b2a5e1d31a60e9e35f19c4fa483b53",
+      "sha256": "b831ee7827f71acf7d9c1931dd1479070dd046eb03dc90ab59d5642db66a939d",
+      "manifest": "images/tryon-materials/remaining-271-batch-003-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p077",
+      "sourceId": "full_sexy_P077",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p077.webp",
+      "originalSha256": "67461481a15ce644e963b618e8af03feb4b303d8572b008da05fb6152a402ad0",
+      "sha256": "7799051c99de4846f780c6853ccd68fed0785d2445d6e5ad7999a565829e51e8",
+      "manifest": "images/tryon-materials/remaining-271-batch-003-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p079",
+      "sourceId": "full_sexy_P079",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p079.webp",
+      "originalSha256": "b21e17205f9327acd26285b35f37eda49fb59d37b383ad1be384935ef34bfa93",
+      "sha256": "99b23ac5cf171f30e71d4e4fab2828de64892bd924ffbab5d6442f4fbef9386c",
+      "manifest": "images/tryon-materials/remaining-271-batch-003-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p080",
+      "sourceId": "full_sexy_P080",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p080.webp",
+      "originalSha256": "ba48d841a9675728156e2aa66a26d6f6e53b9971fb76ff8282a1c5e249db8503",
+      "sha256": "14548a72d4e52cbd2cca7bb034c405694efe6611f3cee81dd230e07eede45d77",
+      "manifest": "images/tryon-materials/remaining-271-batch-003-manifest.json"
+    },
+    {
+      "id": "pose-upper80v2-p027",
+      "sourceId": "upper80v2_P027",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-upper80v2-p027.webp",
+      "originalSha256": "0df1a71e6cc61018a4d3fe1aeb69c26fbe1f8afc733be9f28f15722167cde528",
+      "sha256": "4838663cc0eeaa6766e3f2148ed03775ae437058473e5ccc0cf07832596a46c9",
+      "manifest": "images/tryon-materials/remaining-271-batch-003-manifest.json"
+    },
+    {
+      "id": "pose-upper80v2-p035",
+      "sourceId": "upper80v2_P035",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-upper80v2-p035.webp",
+      "originalSha256": "ebaed72d7491e7d91db0808276058350dad360fc562cd68fcf5e6fb7fbc9835b",
+      "sha256": "3fe268414618fb698c42e88f6f4a75a6feef370e7f7f50dcc8ed4b21b27f0a08",
+      "manifest": "images/tryon-materials/remaining-271-batch-003-manifest.json"
+    },
+    {
+      "id": "pose-upper80v2-p036",
+      "sourceId": "upper80v2_P036",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-upper80v2-p036.webp",
+      "originalSha256": "c75c2707f178d45282f4fbb87df674a58b6789aceec03ea193438e57682b571e",
+      "sha256": "d3a63cb34ef465dec9265bebe045a4ad43372df8f81f4756486e878bdc364d72",
+      "manifest": "images/tryon-materials/remaining-271-batch-003-manifest.json"
+    },
+    {
+      "id": "pose-upper80v2-p038",
+      "sourceId": "upper80v2_P038",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-upper80v2-p038.webp",
+      "originalSha256": "806525c6e06a6097fc9962600ae531647ba69ba6ca12e2ae4c1b3293fb9b81ac",
+      "sha256": "0c59fc7e54a69c3c78d22ca1dedf1f6045ffeda6aa136227faa76687ed0da3c5",
+      "manifest": "images/tryon-materials/remaining-271-batch-003-manifest.json"
+    },
+    {
+      "id": "pose-upper80v2-p040",
+      "sourceId": "upper80v2_P040",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-upper80v2-p040.webp",
+      "originalSha256": "4e2e151cbbf783d3844f52d3d147c22342012eb1ecf6771182af97fe50f8e9f8",
+      "sha256": "96d7bd503001b0a31480968f71e99c26df27a97f4abac259641879b9fde0da5e",
+      "manifest": "images/tryon-materials/remaining-271-batch-003-manifest.json"
+    },
+    {
+      "id": "pose-upper80v2-p043",
+      "sourceId": "upper80v2_P043",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-upper80v2-p043.webp",
+      "originalSha256": "8fb684bd2f382bcfc68c251cc8a7bbd5c349cf5a2137536466d259f3996e032d",
+      "sha256": "aa3e240c41a1714612609c7fe1b660a5d9b2155c6edc06fa2badd3a22c236500",
+      "manifest": "images/tryon-materials/remaining-271-batch-003-manifest.json"
+    },
+    {
+      "id": "pose-upper80v2-p046",
+      "sourceId": "upper80v2_P046",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-upper80v2-p046.webp",
+      "originalSha256": "2dff5faa4d7d9842f70cc84a6372dad26c98b6105dbfe3f4460c5030e44bf90d",
+      "sha256": "e27cb457ea8c1dbbfda996752aafde05949b3698422dc0265843bb43058b5a62",
+      "manifest": "images/tryon-materials/remaining-271-batch-003-manifest.json"
+    },
+    {
+      "id": "pose-upper80v2-p048",
+      "sourceId": "upper80v2_P048",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-upper80v2-p048.webp",
+      "originalSha256": "6f1fc0472ebc4c85d7bee3c22d6107841d7ed1b3fd349603f5c6efc001f89616",
+      "sha256": "ba547c37d2f88ecfb85b0a3737327fc1939d9fb1c66c16ccc4606df0afd1f983",
+      "manifest": "images/tryon-materials/remaining-271-batch-003-manifest.json"
+    },
+    {
+      "id": "pose-upper80v2-p057",
+      "sourceId": "upper80v2_P057",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-upper80v2-p057.webp",
+      "originalSha256": "af75131447fc9053076e91124bd145ae4ca4a3cd6ce2189a9298955584eeeecf",
+      "sha256": "72ab701a2493dea8a5c5c7ec3035b36c2f30dc6bdc13fd63e436a2b9a688902f",
+      "manifest": "images/tryon-materials/remaining-271-batch-003-manifest.json"
+    },
+    {
+      "id": "pose-upper80v2-p058",
+      "sourceId": "upper80v2_P058",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-upper80v2-p058.webp",
+      "originalSha256": "4d41a7be0d207f1d26a6c1468ae589675c4ec3411b6403820b2f3e2c6c7828bc",
+      "sha256": "795ce3e25e7f6c6d27174f31013d1b60f98c83986b74a85a1b4ef06afe12f93e",
+      "manifest": "images/tryon-materials/remaining-271-batch-003-manifest.json"
+    },
+    {
+      "id": "pose-upper80v2-p063",
+      "sourceId": "upper80v2_P063",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-upper80v2-p063.webp",
+      "originalSha256": "32133640bcb795115dffefd435ec3dc55454d7f4043010bf71a55fe8cf225583",
+      "sha256": "55bcfb9c6b7ac806394d78263ab0f70b67d7ed45a3b01b43295df091f0e3675d",
+      "manifest": "images/tryon-materials/remaining-271-batch-003-manifest.json"
+    },
+    {
+      "id": "pose-upper80v2-p067",
+      "sourceId": "upper80v2_P067",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-upper80v2-p067.webp",
+      "originalSha256": "fe1a480e461bba2e12234af48eae65c9b150a386c62e2b0f17623599ca57f2d9",
+      "sha256": "c1254df3cb3623c7b5fcce227e7e7661e627957c89a0a72ec1a095c05b9ce82d",
+      "manifest": "images/tryon-materials/remaining-271-batch-003-manifest.json"
+    },
+    {
+      "id": "pose-upper80v2-p068",
+      "sourceId": "upper80v2_P068",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-upper80v2-p068.webp",
+      "originalSha256": "115204f96913ba973d367f538b1aa9a556a2936994f7f0fa9607c3a2488ffb6e",
+      "sha256": "41491b5fea1afe97f3e3dbbe6bb254a4b1cf5da005370859a3a3a81c88c9aa69",
+      "manifest": "images/tryon-materials/remaining-271-batch-003-manifest.json"
+    },
+    {
+      "id": "pose-upper80v2-p071",
+      "sourceId": "upper80v2_P071",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-upper80v2-p071.webp",
+      "originalSha256": "fb0d45b9d47cb1b60589f9cabb40aafeb8e4edb8ae55a5428896c20dd8ba1ef9",
+      "sha256": "8e8765d1874c528beb385c27b6e1e39f6cfc0a13a55c85056a87e455a2da4a30",
+      "manifest": "images/tryon-materials/remaining-271-batch-003-manifest.json"
+    },
+    {
+      "id": "pose-upper80v2-p075",
+      "sourceId": "upper80v2_P075",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-upper80v2-p075.webp",
+      "originalSha256": "07fc7c6be5fa8418b7b773591ae13b34b51e425613a27f1342467466f5036246",
+      "sha256": "da63b596bd10cd6ca2d9ca5b0f650e1d149017f4f494af1d7d2b283576a00e97",
+      "manifest": "images/tryon-materials/remaining-271-batch-003-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0105",
+      "sourceId": "LNG-0105",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0105.webp",
+      "originalSha256": "86f659b662d9d94dd426ebc1ec3226da9d8bcbb7bb4bf60a8ec5e55f7793c394",
+      "sha256": "defaa8a5a659848caab474b2ad1c071f60bb69964220b5788be23460ef246975",
+      "manifest": "images/tryon-materials/remaining-271-batch-004-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0106",
+      "sourceId": "LNG-0106",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0106.webp",
+      "originalSha256": "a723b107e74793f843e806eeb5085211940802ae808687f9e17ddf501adf74b5",
+      "sha256": "d6e1b75f98d268480251149b53ec5c41252ea02e3748eb578180d6cc9de4c754",
+      "manifest": "images/tryon-materials/remaining-271-batch-004-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0107",
+      "sourceId": "LNG-0107",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0107.webp",
+      "originalSha256": "415f20637016f4ee0026a702829ea761ad2792ee6bda4e79770d79c30bbaf5d2",
+      "sha256": "be65b0bb0bedf7d9a4f8e52368b9e525f626b3b12d05e21494710534af49a213",
+      "manifest": "images/tryon-materials/remaining-271-batch-004-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0108",
+      "sourceId": "LNG-0108",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0108.webp",
+      "originalSha256": "eb1e2db44b9dfd9fa9853490a8a36f00199e74039b333d7c9304c91d07d15388",
+      "sha256": "f7acb4627ead61869b87d5cfde407119909e7aa774e51e22708313c78f7b8086",
+      "manifest": "images/tryon-materials/remaining-271-batch-004-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0109",
+      "sourceId": "LNG-0109",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0109.webp",
+      "originalSha256": "110923f84f227b987c303cda05e531a83cbf3552019a9d6bde70162cba1d1f81",
+      "sha256": "9ce9d5dadb2826da21c3ddd0c9c5952fe724ade05a3bf3ad9c618c33bc074b0f",
+      "manifest": "images/tryon-materials/remaining-271-batch-004-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0110",
+      "sourceId": "LNG-0110",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0110.webp",
+      "originalSha256": "43f53dee3d77571f94a83ccf640f6e1ce5dfc39e129aff674df3f6c8d88f9a6b",
+      "sha256": "3fd17c6494dc51f809b9a4e3486a5b0fdfc9b26f153e4064c2fb8fc986b25c59",
+      "manifest": "images/tryon-materials/remaining-271-batch-004-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0111",
+      "sourceId": "LNG-0111",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0111.webp",
+      "originalSha256": "d8e4597af87c91400d359743cde1c019cac2efaa1bfcc756fe140688624038b4",
+      "sha256": "c1b91cb942d074a5a05f9c07ff85ee627f2956e20e248afc1ab353fd2954e689",
+      "manifest": "images/tryon-materials/remaining-271-batch-004-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0112",
+      "sourceId": "LNG-0112",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0112.webp",
+      "originalSha256": "38d686df01fb486af041143733a1f40961ad4a9844ad58c36b42b0b60bed88b4",
+      "sha256": "a3c809f44ad7079bcdcdb4deac466937da8e25d7c533f118df3206e7451c0d49",
+      "manifest": "images/tryon-materials/remaining-271-batch-004-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0113",
+      "sourceId": "LNG-0113",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0113.webp",
+      "originalSha256": "6a9a61d0e384e51b901e5d9b80f3f36d79313b257c28b02a9a7f7ad3bc3fe1fd",
+      "sha256": "7bb9a65ac0a48dbb4e808ffceed4c78c2f4635621a6c4bdfbf39edf33ba3d09d",
+      "manifest": "images/tryon-materials/remaining-271-batch-004-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0114",
+      "sourceId": "LNG-0114",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0114.webp",
+      "originalSha256": "318943141e51056ad3134a479b19380031637066b315cf0047bd6026fc9c9152",
+      "sha256": "9134765786726b5d940afe92e4733d16b2b01d2a031acc60a268a55f116f19cf",
+      "manifest": "images/tryon-materials/remaining-271-batch-004-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0115",
+      "sourceId": "LNG-0115",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0115.webp",
+      "originalSha256": "05458c7be50c72a582434ada0eb24eda6d83d7704009fa46800fab1a290d423b",
+      "sha256": "068e8570f7a8a0e701855179025dd9b6576a73644b7da2c97413dc53cec79c1e",
+      "manifest": "images/tryon-materials/remaining-271-batch-004-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0116",
+      "sourceId": "LNG-0116",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0116.webp",
+      "originalSha256": "e723d06896f3b4796234167d934137ff5c4c7664819b478cac92c768e4b4211a",
+      "sha256": "fcbc684e200172f8308a922e504bcab345e9a44d05d16efea9386a3aa5492659",
+      "manifest": "images/tryon-materials/remaining-271-batch-004-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0117",
+      "sourceId": "LNG-0117",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0117.webp",
+      "originalSha256": "c5a3befc3513c95fd0629fa2c8bc72d1e0086c93cc93072dc67d4e246214313b",
+      "sha256": "ba853f598569682e858cbced32f9c50d78ae66b4789f253979cca54edea15f0f",
+      "manifest": "images/tryon-materials/remaining-271-batch-004-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0120",
+      "sourceId": "LNG-0120",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0120.webp",
+      "originalSha256": "f5b2859a39c0d417d365f719b355b7148d1c1542b88368dfd19936833c79423f",
+      "sha256": "8153583042d09a300abec94eb98f0558a475d75c9b2ff1b4d123a7eb3a1fc075",
+      "manifest": "images/tryon-materials/remaining-271-batch-004-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0121",
+      "sourceId": "LNG-0121",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0121.webp",
+      "originalSha256": "909c0e3b3e87b8561eaf97874c2b431bd973bc842f6010e24ed6b1cb9d984e20",
+      "sha256": "c9a4625349a3ce81ef7011d70864f3b1c75e84e268b25f24141e5f4c178f9886",
+      "manifest": "images/tryon-materials/remaining-271-batch-004-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0122",
+      "sourceId": "LNG-0122",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0122.webp",
+      "originalSha256": "7f34cd8e4e35dd3fa16f1b79cf320adc45f88f19939c265223a6b76dbf77c0e2",
+      "sha256": "0a2122e1de9817b77efa9db13000fe73e5bdf3e09b5f52b14491540da74b1b02",
+      "manifest": "images/tryon-materials/remaining-271-batch-004-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0123",
+      "sourceId": "LNG-0123",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0123.webp",
+      "originalSha256": "3c7e2933e11618008da3e3c7ffa30cd4d0aa2f0c6ef8bbf5be3556ef532dafbc",
+      "sha256": "136f2ea3a14b4c3f24dcd862897deb002df0a9eb246613df60a4679fd19ea342",
+      "manifest": "images/tryon-materials/remaining-271-batch-004-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0124",
+      "sourceId": "LNG-0124",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0124.webp",
+      "originalSha256": "5c4acc7ffffa3b9b906e6a141e226d3c7716c3ab35f59a7afee3941adc8b19ec",
+      "sha256": "db48c60203b4ec00eed7f80bafedc5b626f19fb6a4340a2b03fa8c9a91f117de",
+      "manifest": "images/tryon-materials/remaining-271-batch-004-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0125",
+      "sourceId": "LNG-0125",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0125.webp",
+      "originalSha256": "00f6b2b236e8e669958ae6a1690b9f6d323dba9f403975f1f16610c107892caa",
+      "sha256": "86d4fd6e9c74f7fed2a8a0ad765fe1ee278e914d21c42d9ff5d3ac0a0fae0b24",
+      "manifest": "images/tryon-materials/remaining-271-batch-004-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0126",
+      "sourceId": "LNG-0126",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0126.webp",
+      "originalSha256": "7d938ee6419e35a8f9b4a532d11c0a120c58a639a4a9dcbbbeb1557466a9724c",
+      "sha256": "e18e395122b468d91c17e158b4cda75210aeb78a31556c121e018c22456837f0",
+      "manifest": "images/tryon-materials/remaining-271-batch-004-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0127",
+      "sourceId": "LNG-0127",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0127.webp",
+      "originalSha256": "7330533e826c5301f3a9a1f370f6d84c3f77f89f42f6978ac2558baca167af08",
+      "sha256": "defe7b9b4a0567c9162d2fe8b706edb2bffe61c45913db1a6b24d6b722233ae7",
+      "manifest": "images/tryon-materials/remaining-271-batch-005-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0128",
+      "sourceId": "LNG-0128",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0128.webp",
+      "originalSha256": "cd5b69c34f6c41b941837c618be1c3489366f65931e158397c9a9eeeba7ccb38",
+      "sha256": "171d6dee5cea9d78b11ce8a97e77f005aef171986dd9c140e1d8ebff17b4a714",
+      "manifest": "images/tryon-materials/remaining-271-batch-005-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0130",
+      "sourceId": "LNG-0130",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0130.webp",
+      "originalSha256": "c240de3f8343258c25df83c49b4c9118158863907bdc30cf40941c59caa13618",
+      "sha256": "0be4a344035f07f9e85f736296cb33e22f5fd4c7c1e0fa8580d79d2bbc4a3d68",
+      "manifest": "images/tryon-materials/remaining-271-batch-005-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0131",
+      "sourceId": "LNG-0131",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0131.webp",
+      "originalSha256": "1789f3389aa445b4f562de198a6b24cbbe8bde31d3e549f8ca96a062a9c4f017",
+      "sha256": "de6f70eee63c398307bc789a358775554448819873a85a7ab48e3ce6b83bf6ed",
+      "manifest": "images/tryon-materials/remaining-271-batch-005-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0133",
+      "sourceId": "LNG-0133",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0133.webp",
+      "originalSha256": "bf8b62cbc9714fabaacd166b94e8a64ae2c0c95d2c6121da7e40fe338feed4d3",
+      "sha256": "579760223220c3cc8a71381455384438cf70122be497a4bab5f2d81e5effa2b7",
+      "manifest": "images/tryon-materials/remaining-271-batch-005-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0134",
+      "sourceId": "LNG-0134",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0134.webp",
+      "originalSha256": "ca96949e782cd656f82aafea40ace3d369faf631649edb805bbbce3553cbbf3b",
+      "sha256": "540a7baa16ce1628f1acc2715108c3e28ac0620a7292c2e6dbad358c9b62fe46",
+      "manifest": "images/tryon-materials/remaining-271-batch-005-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0135",
+      "sourceId": "LNG-0135",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0135.webp",
+      "originalSha256": "c23467345133098a3db15258bed14562f8049a4ca69f6fbea0668900dd070da6",
+      "sha256": "ddc53434f2fc5b344e40d2eac364f02830059ba34497787401ec66037bc0c29b",
+      "manifest": "images/tryon-materials/remaining-271-batch-005-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0136",
+      "sourceId": "LNG-0136",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0136.webp",
+      "originalSha256": "9dec4413e80cec54aeeb8d44041dec985774fd1b88ec267587b3431e07c75c41",
+      "sha256": "a735bf6522dca17907babe06aacfb663f5a1fe794e4418a86fac97a3d0e5383b",
+      "manifest": "images/tryon-materials/remaining-271-batch-005-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0137",
+      "sourceId": "LNG-0137",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0137.webp",
+      "originalSha256": "170af86e5aa7ebced4958897d275ba63000e9cf271c28087663b171716e71348",
+      "sha256": "315d0f5e7b01bf61e30943b19982f71c0e82ae256ef20adf142a69d1b5e5bddd",
+      "manifest": "images/tryon-materials/remaining-271-batch-005-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0138",
+      "sourceId": "LNG-0138",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0138.webp",
+      "originalSha256": "7db907db864c587090044464a9fc355f3aacbb254eb88886644eb890456d3daa",
+      "sha256": "bd88b7227ebb164d1fea77fcc003f7c2af4113ee1d504250a2ceb1f2d2ed1ce5",
+      "manifest": "images/tryon-materials/remaining-271-batch-005-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0139",
+      "sourceId": "LNG-0139",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0139.webp",
+      "originalSha256": "5cfb24a1de1285b2572e18543275604c5414699387df364343cf30b456e17b82",
+      "sha256": "d5dc6a140e1874a5ae04e809054b00f31df4d498da4b625d358321129d84741c",
+      "manifest": "images/tryon-materials/remaining-271-batch-005-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0141",
+      "sourceId": "LNG-0141",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0141.webp",
+      "originalSha256": "4ebe4299813885fb68c3971d4613841733c5489a3fdb15e1c3848f373355e83f",
+      "sha256": "da7671b6b8a957275cda01bec303a73929749c66eec78355352bde324f1d3efb",
+      "manifest": "images/tryon-materials/remaining-271-batch-005-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0143",
+      "sourceId": "LNG-0143",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0143.webp",
+      "originalSha256": "e0cd22a0e02056d5c56232b644c49d2317b76b03290562757ff5cf24522f146b",
+      "sha256": "a202be6cbd12ce7c35408d3fba370b3b7c323204b6c6d658e8269f155b4fdf60",
+      "manifest": "images/tryon-materials/remaining-271-batch-005-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0144",
+      "sourceId": "LNG-0144",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0144.webp",
+      "originalSha256": "37f85909bbfa5ead6c60f9ae2881380f51d2cb479f9a1e3971acea8ab831e15c",
+      "sha256": "e03394f7fbd051c77348236884fba479a12b42150d77726803d41cc0dd9af5f0",
+      "manifest": "images/tryon-materials/remaining-271-batch-005-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0145",
+      "sourceId": "LNG-0145",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0145.webp",
+      "originalSha256": "cbf6e259a3b79be7e49a97c804d524884efe43959a99597636efe35f7cc8b57a",
+      "sha256": "136711160af36cc8b11133318b66e5fe6beaad9e6c67142e7af6d38dbf6d5dd7",
+      "manifest": "images/tryon-materials/remaining-271-batch-005-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0146",
+      "sourceId": "LNG-0146",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0146.webp",
+      "originalSha256": "287589c58ef355b0f1325d8b7edc669df01b978285fd9118c3020762163b0d25",
+      "sha256": "94343fb453359717dffd274009c28f24b9de323a3265def60e66a85d3ee47e6f",
+      "manifest": "images/tryon-materials/remaining-271-batch-005-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0147",
+      "sourceId": "LNG-0147",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0147.webp",
+      "originalSha256": "a19f3796caa016c93b7a0e41de9278de1a7d7d5624c0341a70fe8777c0c8b771",
+      "sha256": "bf5890abd0192658734ed2fa97bf8e49632c224f3988bb1c8164cab7556300e9",
+      "manifest": "images/tryon-materials/remaining-271-batch-005-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0149",
+      "sourceId": "LNG-0149",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0149.webp",
+      "originalSha256": "97ef92dcef6406f65fc26eeed72eef5aac1e53fd2126259822fadeca97cfed57",
+      "sha256": "4ac61e1a599f80414192cfdab70f2e31ac0f3a88dc14990a591b3da6cc7e0963",
+      "manifest": "images/tryon-materials/remaining-271-batch-005-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0150",
+      "sourceId": "LNG-0150",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0150.webp",
+      "originalSha256": "cd930b1164bf952bbadff53d665a99f19500cb7beeeb645450e8d0ef5abab935",
+      "sha256": "743da66b8d2ecb94a37d72dc34b99829728445d7947aec5405fd78d6fdb9a296",
+      "manifest": "images/tryon-materials/remaining-271-batch-005-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0151",
+      "sourceId": "LNG-0151",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0151.webp",
+      "originalSha256": "f7cc610590735dc83f53c2d7cca919c49bc5b509777a13728b475369444646ee",
+      "sha256": "98e366a4772b5ed7c977bf21bb307997a7497a8538ad91e1ac9dfecf78975ce4",
+      "manifest": "images/tryon-materials/remaining-271-batch-005-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0152",
+      "sourceId": "LNG-0152",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0152.webp",
+      "originalSha256": "78d1bd2322a5f6e35f8b2d0bab5580d8701d2cd0a0c33370652e8be1f0d39c48",
+      "sha256": "7f47d00644f1518ea3f362b4c2aee7b05b65af086cf5c808f7656c816395d5e9",
+      "manifest": "images/tryon-materials/remaining-271-batch-006-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0154",
+      "sourceId": "LNG-0154",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0154.webp",
+      "originalSha256": "7a925560c0face59bb0cd207b4dfd1b244e0f05a91f83e6e4143b450eb9a1aa1",
+      "sha256": "fc2b28f1e85d2edffa3c61706ad240ed81252f15f1705117d9f8ed8239f7f911",
+      "manifest": "images/tryon-materials/remaining-271-batch-006-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0156",
+      "sourceId": "LNG-0156",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0156.webp",
+      "originalSha256": "521fb9fb9da721794992c4bd8da5b12b2e6c21ea540583d2b9461eb8f8b4137c",
+      "sha256": "9cd95edc494675860eb6cf0eedf67844a469867eb9f6608eeee6490619c4dd3d",
+      "manifest": "images/tryon-materials/remaining-271-batch-006-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0157",
+      "sourceId": "LNG-0157",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0157.webp",
+      "originalSha256": "26a3f0b281b2d1b85a3aef773031405746adc1aa9395e02b2dc2f0fcc8423d70",
+      "sha256": "3813f1db204befe7b9f7f0d153b7f967476eb0608f647ec59f35988783ea0a17",
+      "manifest": "images/tryon-materials/remaining-271-batch-006-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0158",
+      "sourceId": "LNG-0158",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0158.webp",
+      "originalSha256": "cadc9636b5a1be8590086ab0e51a65a970f3eb4d3d27fba351eaab087a716ffa",
+      "sha256": "04d0688d49f1f1610aad95bc8b554ee708e7a287596027ac8b6934b1b4262d7f",
+      "manifest": "images/tryon-materials/remaining-271-batch-006-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0159",
+      "sourceId": "LNG-0159",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0159.webp",
+      "originalSha256": "c918ed42571b972a7fa740a7ae175cc6d20602787c28d37b1ec2f9b23296f8b6",
+      "sha256": "b548d7b8af605a63db9a5bd38ec42b7626ebe69fb1fa8678aefe931d57cb703a",
+      "manifest": "images/tryon-materials/remaining-271-batch-006-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0160",
+      "sourceId": "LNG-0160",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0160.webp",
+      "originalSha256": "0654d96834802e8d7aebe07f19c450db14ab92f06cc682863ffb024f86540867",
+      "sha256": "fe39d7ce8282f43e2b04fde1b0b73f168ce8ca67c851f704fede25d6ce49dfd6",
+      "manifest": "images/tryon-materials/remaining-271-batch-006-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0161",
+      "sourceId": "LNG-0161",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0161.webp",
+      "originalSha256": "c18914a1e7ebef1445676e90a955a0bcbc1583c2a8e56e56133fe5c365844329",
+      "sha256": "d5467610e41a7cad109d9fec98158dba3534e9fed94487eb396fdd0ec66a4f77",
+      "manifest": "images/tryon-materials/remaining-271-batch-006-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0162",
+      "sourceId": "LNG-0162",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0162.webp",
+      "originalSha256": "df6f0975611bce2eb18d3e0771e70d6a5e5a840942e4293dc1e5cbbf0d02628d",
+      "sha256": "77d67b0f06c438d2ed0a3664cdb45a1f1571ccdfe58dfd2b50106e934f7bf6c3",
+      "manifest": "images/tryon-materials/remaining-271-batch-006-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0163",
+      "sourceId": "LNG-0163",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0163.webp",
+      "originalSha256": "127b1415bf97930e91685a9940fbc58c67b63b2e9bd37e260ea460e72a90ba1f",
+      "sha256": "38eb7890539abec1ad1e5c6b30b12673149e7684e80d434afc39d376e64f1f97",
+      "manifest": "images/tryon-materials/remaining-271-batch-006-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0168",
+      "sourceId": "LNG-0168",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0168.webp",
+      "originalSha256": "67a363ec5145ea8d3e26a7247ed25ed4b50fadef0802bb077eecbebd264f0b2c",
+      "sha256": "f5c11e6e2eef600946f0541d42004c249fb7411c3b8da011aaa10508e1aa9eb2",
+      "manifest": "images/tryon-materials/remaining-271-batch-006-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0169",
+      "sourceId": "LNG-0169",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0169.webp",
+      "originalSha256": "65423663413b5c1c78ac25f0872e9d716b67f91609f982fd2c73d481b2140958",
+      "sha256": "1db32d1f31bc019cd4b080520687da45c4596a53b60e15c388496fd3baa10bc3",
+      "manifest": "images/tryon-materials/remaining-271-batch-006-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0170",
+      "sourceId": "LNG-0170",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0170.webp",
+      "originalSha256": "1797bf30160728820abb1280da35ebe8d30342b9a1dc4d3556f7a654ee8de41e",
+      "sha256": "19cc1937ad92eda94708490151b0f4f07c7670e5e959663df0db58a1a45e0ccd",
+      "manifest": "images/tryon-materials/remaining-271-batch-006-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0171",
+      "sourceId": "LNG-0171",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0171.webp",
+      "originalSha256": "a2f8f1db0450633e4a9d945289490dbc286b11e947dd5ca6a191120d6471121c",
+      "sha256": "5b2f698830c9e4767297732075f2e4a4b799f255679b621614e72f8513615eda",
+      "manifest": "images/tryon-materials/remaining-271-batch-006-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0172",
+      "sourceId": "LNG-0172",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0172.webp",
+      "originalSha256": "e76b42a45094d32cd6ab102bb9b8ac6bdab87966d129300ebd40fbb7ed8f6b15",
+      "sha256": "8a51604f3754ebd7192e100a2438f3640cec1ecd493b66291b377dd3ff3a0c99",
+      "manifest": "images/tryon-materials/remaining-271-batch-006-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0173",
+      "sourceId": "LNG-0173",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0173.webp",
+      "originalSha256": "5d0fd4d4c9c2eabe58c2f5250b648b22cdb81cb3852729bd7247c854fe8795fa",
+      "sha256": "5ee2b06b0ce0c304b908835753f8d90861ab974f1a2b035b08ea7e41c876c93e",
+      "manifest": "images/tryon-materials/remaining-271-batch-006-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0174",
+      "sourceId": "LNG-0174",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0174.webp",
+      "originalSha256": "781e2d9998bf53c3a0b089ff0c396a7a964088081537b2061acfac1f301f885d",
+      "sha256": "87506c797abacbdf0ebe7494919aa1f218e0256d1a88d91eb63395bc286806dc",
+      "manifest": "images/tryon-materials/remaining-271-batch-006-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0175",
+      "sourceId": "LNG-0175",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0175.webp",
+      "originalSha256": "82c06f5f5e39a1ce35dcd07a95de81954893ca649eaa97c09160d7f7f4a62b22",
+      "sha256": "710a8be77f378d6e9789ddf1b00f207627224e52126531f3593a747c8e6acd59",
+      "manifest": "images/tryon-materials/remaining-271-batch-006-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0176",
+      "sourceId": "LNG-0176",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0176.webp",
+      "originalSha256": "a89494db85905594d5539c6670001ef1860a236c0956324fc9cbda05428a53af",
+      "sha256": "740c30d9c8f8f96df4434b9edb31b60fd6a76e274fd55ea1568172c56b7284e7",
+      "manifest": "images/tryon-materials/remaining-271-batch-006-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0177",
+      "sourceId": "LNG-0177",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0177.webp",
+      "originalSha256": "f54c147d30bf4f6ee0d31e18e6fed338fe30115ec599bbf58d8c1f1b2c373e68",
+      "sha256": "3265af5904138e84e527ba0a2662ff6946f9949097bc0d08a858bfac86d1ed8e",
+      "manifest": "images/tryon-materials/remaining-271-batch-006-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0178",
+      "sourceId": "LNG-0178",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0178.webp",
+      "originalSha256": "514c87aa4cbfc1a9f9241986fb0867003fd3a9e36fd7751a47eb2fdd13dfe42f",
+      "sha256": "2685d8040235cd8f4d8df02bb536521c93101d897f9feb4d7e137a459ad89463",
+      "manifest": "images/tryon-materials/remaining-271-batch-007-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0179",
+      "sourceId": "LNG-0179",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0179.webp",
+      "originalSha256": "0ec6fc7abfeb42238486fba641dde2b626fedc6c9840ca4c1b4c98d56552290a",
+      "sha256": "db0e92f3849d4666f6468feec1f9092101ba925978e07e16916cab8d91fe584f",
+      "manifest": "images/tryon-materials/remaining-271-batch-007-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0180",
+      "sourceId": "LNG-0180",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0180.webp",
+      "originalSha256": "8443f0df394032793e5d2feb8d787b66b13f79759dc2bfd690c076c5f652d065",
+      "sha256": "c2bba84ada65de36e8907ce01b7026044ba4bc7433cc8eb6158c843250c92faa",
+      "manifest": "images/tryon-materials/remaining-271-batch-007-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0181",
+      "sourceId": "LNG-0181",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0181.webp",
+      "originalSha256": "fd1e8af4dc9a9f41df5cd86ef365cfdfc7fe7ec8b50e89fd913f815181e23270",
+      "sha256": "328fafc196eacb36a236e8fadfa17add07987d33670e5efdea3afd9b1c0842ed",
+      "manifest": "images/tryon-materials/remaining-271-batch-007-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0182",
+      "sourceId": "LNG-0182",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0182.webp",
+      "originalSha256": "43503a4fb3d1e015faccbc802a966b6c81527f9d8dc3f2787064871926b1d88c",
+      "sha256": "4eba894e763e98409ba99fa467a070571bce254fa8d84e43196e4dfa22554e62",
+      "manifest": "images/tryon-materials/remaining-271-batch-007-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0183",
+      "sourceId": "LNG-0183",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0183.webp",
+      "originalSha256": "da5fa91cf03051208502409cdda6faede15fddfd96b7a5901b83fe601204b2f2",
+      "sha256": "4cd711f905c6bdb24699b516deb45961c926ade0184641795b01c27193580100",
+      "manifest": "images/tryon-materials/remaining-271-batch-007-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0184",
+      "sourceId": "LNG-0184",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0184.webp",
+      "originalSha256": "b2e8ed85373b33211d2936040cf994eef91191aa3d25edf57266d961903e9ba7",
+      "sha256": "a0ba86c40c8f12bc8705fc77f81e97b826d0ea5f37688f73005d1294319475b5",
+      "manifest": "images/tryon-materials/remaining-271-batch-007-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0186",
+      "sourceId": "LNG-0186",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0186.webp",
+      "originalSha256": "0d1840fd512219a83e38c2d453d56214bbf7393a7b7b231004978d47bdeaf72e",
+      "sha256": "1f0359da0f24b0e5ce7c406ce78a7e4ff1233dc20b458e536dc4f0c9e8a383bf",
+      "manifest": "images/tryon-materials/remaining-271-batch-007-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0188",
+      "sourceId": "LNG-0188",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0188.webp",
+      "originalSha256": "ba8e060b2acfc3ed26915f44fdbef9f4b312171f7661c46573663e3f546136cc",
+      "sha256": "4b3e3074dccdcd97540af52a20fc70d4048a6bc9635d0bc9cc43b09fe974a0ee",
+      "manifest": "images/tryon-materials/remaining-271-batch-007-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0189",
+      "sourceId": "LNG-0189",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0189.webp",
+      "originalSha256": "c27c8915340516f4052a4c0bfb02f089625d4b5ad3ce4738648d7b2e7cfcb8e6",
+      "sha256": "aadaff740c5e212c396dba6e1b4496a5d994e01c9a0cddb3507a7a04a15b9cd2",
+      "manifest": "images/tryon-materials/remaining-271-batch-007-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0191",
+      "sourceId": "LNG-0191",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0191.webp",
+      "originalSha256": "3d37d57c543582b08a2146f65eccd12e9b76cf83508b25935a57df20c3de01e4",
+      "sha256": "e4b121099218f26efe65fa617bcd0c910eb9c34305d7b036c8e03a2cc8dbf6fe",
+      "manifest": "images/tryon-materials/remaining-271-batch-007-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0192",
+      "sourceId": "LNG-0192",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0192.webp",
+      "originalSha256": "4147d221de17678681c212781441f552b474049db07a1edfaf90ed2b895aea8c",
+      "sha256": "caf99737756f69c136d49d35ba1453a6d18250cb4b71fbc6953a21bb6b69dca0",
+      "manifest": "images/tryon-materials/remaining-271-batch-007-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0193",
+      "sourceId": "LNG-0193",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0193.webp",
+      "originalSha256": "d50b5a8abed7837a08c89da3ff9f4facb3e2a6731b62827d2a3b2ad2bddc1353",
+      "sha256": "19933ce67c860948cbce373073fa18fb7493e77cd2504babec9e7f31f90bca0f",
+      "manifest": "images/tryon-materials/remaining-271-batch-007-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0194",
+      "sourceId": "LNG-0194",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0194.webp",
+      "originalSha256": "57964386e5bf3b4ec0bde8cbedc1f1368fd8ebf16a232d2881dd61b52d184ab0",
+      "sha256": "74cffd80c97e9c6ac373103a9a17c8067ee6dc37a6a055af4efad9702c8b27c5",
+      "manifest": "images/tryon-materials/remaining-271-batch-007-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0195",
+      "sourceId": "LNG-0195",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0195.webp",
+      "originalSha256": "68666342058bd5c6e793188af42f6e9d895696a0aa7dfe606a437e9f69bac2c0",
+      "sha256": "e27c9b2aa6658d9eaabe7e27dc2c619fcf26b3d885d6ef01e951a098f7989694",
+      "manifest": "images/tryon-materials/remaining-271-batch-007-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0196",
+      "sourceId": "LNG-0196",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0196.webp",
+      "originalSha256": "bd2a4f43bb0e419dd318cc178033df0d4eef8314dbe5841d81d276cdbe636b0d",
+      "sha256": "0e3aa10d4dec15d239474565c17d2a5872c4fef0875d7be5dcca8cce1340df57",
+      "manifest": "images/tryon-materials/remaining-271-batch-007-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0197",
+      "sourceId": "LNG-0197",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0197.webp",
+      "originalSha256": "c65e3cebc375f2deab16f76064f8a62817fcbd5c4e7d0e7135d2cc1047b1f2eb",
+      "sha256": "fdd4bd62176ebc585b9f7cf7518b4c95af25fdb6f97be2b14d0fafd29e38c8b6",
+      "manifest": "images/tryon-materials/remaining-271-batch-007-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0198",
+      "sourceId": "LNG-0198",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0198.webp",
+      "originalSha256": "64279c147a03833c0d31726b651fa47a0782cf0ed869d1a2a058350085f8ee2c",
+      "sha256": "ff38ff7e37b8192b2c9ba1a32caf9afd6cc423ffdb6b7eb9635d65f09575f763",
+      "manifest": "images/tryon-materials/remaining-271-batch-007-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0200",
+      "sourceId": "LNG-0200",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0200.webp",
+      "originalSha256": "7d3bed87d76bcd8845127a4a7cd35888740f99ebef527599f3efc0bd5cafa012",
+      "sha256": "c53ea523b7ccb434f69e8ca4eb05de9db7288843f0c55e14806fcb2250557feb",
+      "manifest": "images/tryon-materials/remaining-271-batch-007-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0201",
+      "sourceId": "LNG-0201",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0201.webp",
+      "originalSha256": "d5184d8910af7be1358309dfda8c40d227a36ff2a177628f006f27eb20bf0620",
+      "sha256": "fbbcf94a71af877194952203bb30d125bbe08a46175ba190e2794514f70ebb93",
+      "manifest": "images/tryon-materials/remaining-271-batch-007-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0202",
+      "sourceId": "LNG-0202",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0202.webp",
+      "originalSha256": "0be76acecb313364d4d1355e27dfc45509ff906b3ddd345cbafd855bcf996fc6",
+      "sha256": "39919491539301d6ecb7c114113c26ee3b3cb59f670421d47a36f27406ccf1f8",
+      "manifest": "images/tryon-materials/remaining-271-batch-008-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0203",
+      "sourceId": "LNG-0203",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0203.webp",
+      "originalSha256": "0d6007d9d64e3e0d8b117e0d526f362176d67d3e405ac8afabffa770b828749c",
+      "sha256": "1bdbca45204df244c4e225f1b3fe94b16ffd7711182240456a2279f3d8c977fe",
+      "manifest": "images/tryon-materials/remaining-271-batch-008-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0204",
+      "sourceId": "LNG-0204",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0204.webp",
+      "originalSha256": "f45c1ccad1b3a6ebc89ea3fd7c2fe0c946b79ff54ad1e7c11bb0d42a886b8ee2",
+      "sha256": "95ef42ed834dc7b2c7cfc54d2663c73ab34f7e902ff9dfa31a687be70c563f9d",
+      "manifest": "images/tryon-materials/remaining-271-batch-008-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0001",
+      "sourceId": "LNG-0001",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0001.webp",
+      "originalSha256": "64cf23cc930286b94f9b1a2712f7a29b8392567fc3df99f333ee8a9fe40aa20b",
+      "sha256": "2176f3fd3c5d091b36f82f680cd5e6f0560f8887ed68047517be3624555ec4a7",
+      "manifest": "images/tryon-materials/remaining-271-batch-008-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0002",
+      "sourceId": "LNG-0002",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0002.webp",
+      "originalSha256": "776f6f21618c35dd6400f72c19f7faac681c830b9408ee86a0767be4a60ad6c7",
+      "sha256": "3d073ed1a8b1379c60f2a0f937c8714c222524ef9630f92eee288370b46c5b65",
+      "manifest": "images/tryon-materials/remaining-271-batch-008-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0003",
+      "sourceId": "LNG-0003",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0003.webp",
+      "originalSha256": "bab66cef6b3b6b327d8b10ab14a0f535c9a4d3bfd857edda22103162d6e2e5ff",
+      "sha256": "547fb6b2fa448e8abbe774862f6b4045a69b06ad4870aba0a603e1b6fb0c4233",
+      "manifest": "images/tryon-materials/remaining-271-batch-008-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0004",
+      "sourceId": "LNG-0004",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0004.webp",
+      "originalSha256": "af1e7e0681710673af9e9b082a1abe76de8837f94dcae7f96974a52cae18d59a",
+      "sha256": "0b8eb8baf928c4e4d7df16f4a8294e4c8f40fb78f45428012ee24c13fa4a56f8",
+      "manifest": "images/tryon-materials/remaining-271-batch-008-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0005",
+      "sourceId": "LNG-0005",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0005.webp",
+      "originalSha256": "b3e0ea25682c4e6d9f061467960e15aacd4c0726cf4fc8e473a77771955a29e8",
+      "sha256": "88d6dec948e61103f3a12080d0bddfbaf9c41ff1eb18d039018d8dbb84bad608",
+      "manifest": "images/tryon-materials/remaining-271-batch-008-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0006",
+      "sourceId": "LNG-0006",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0006.webp",
+      "originalSha256": "e2d28b61a38d945ec488dd3c4f2225468e1ee08d2de4b6505d5d31da053de99e",
+      "sha256": "110c33b5dee278d30de5c19d5bf0f18077d522f75bb42e1b22a9f74d4790af6f",
+      "manifest": "images/tryon-materials/remaining-271-batch-008-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0007",
+      "sourceId": "LNG-0007",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0007.webp",
+      "originalSha256": "e731a0b71d233e10f54c3b8d70b123bfe18eacc16978ce27e064be2696c56423",
+      "sha256": "8dccdc72f017058cbff87253596561047feb52ea8d40d4ec2bd590f9db9c7581",
+      "manifest": "images/tryon-materials/remaining-271-batch-008-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0008",
+      "sourceId": "LNG-0008",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0008.webp",
+      "originalSha256": "68c5cfa4e61c7ec2d8cee8151ab8bf88c8dad9b03fcd0042d53da09c2c9e388f",
+      "sha256": "5a9c39f3a4e22527f71f77b3e0d580bce30e667e69d1d5678c3f98a5fdd11611",
+      "manifest": "images/tryon-materials/remaining-271-batch-008-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0009",
+      "sourceId": "LNG-0009",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0009.webp",
+      "originalSha256": "0ffa07421397b56b71ab850282438f63d4294f70866894e06963bc93f2010129",
+      "sha256": "2bfac8a39590e9e42d7f3ceac2e5ded1ae0fb643c1e4e30e48dc7bc5ef6521b7",
+      "manifest": "images/tryon-materials/remaining-271-batch-008-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0010",
+      "sourceId": "LNG-0010",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0010.webp",
+      "originalSha256": "013d7d60ea6054cede7e9ba34a7bb4182414314ad7ad06b7d2834dd112fc4529",
+      "sha256": "4f0b5f5e051f36d62d50206aa46efc7ee18af5aab672e9313ea97a423e2cf4cb",
+      "manifest": "images/tryon-materials/remaining-271-batch-008-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0011",
+      "sourceId": "LNG-0011",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0011.webp",
+      "originalSha256": "4f45db35a18f8b8fe2e03e2c818fef341e30ed739e5bca5c6ecdd7a3b683a9c5",
+      "sha256": "09270521645a8f543970d55db47732e70409271fc39e281dc48d865fd4ccffc4",
+      "manifest": "images/tryon-materials/remaining-271-batch-008-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0012",
+      "sourceId": "LNG-0012",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0012.webp",
+      "originalSha256": "af3f4af4d3e85d2ddad120cf823184e6183aa304a601c1c10bf35c5a11789db8",
+      "sha256": "7927e3618595ccbf1b9941d618c9c075ea95689f52eb828c0624709664ff821b",
+      "manifest": "images/tryon-materials/remaining-271-batch-008-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0013",
+      "sourceId": "LNG-0013",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0013.webp",
+      "originalSha256": "fbfc444ba464fa5637f9a182451481922aa6d351b64f97df61597f42c2cdb3cd",
+      "sha256": "aa0620a4a46f72025c0ba77623e4eb7d70d883d5e18459276d1a0235586ef988",
+      "manifest": "images/tryon-materials/remaining-271-batch-008-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0014",
+      "sourceId": "LNG-0014",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0014.webp",
+      "originalSha256": "8e14ebd577591d9f4839f9b9990cf86c4d9aab63829cbc2835a759be7cc07286",
+      "sha256": "b0143c7109e4a6cf75bce0767d584513a4795d283df43341f406cfb75efba73b",
+      "manifest": "images/tryon-materials/remaining-271-batch-008-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0015",
+      "sourceId": "LNG-0015",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0015.webp",
+      "originalSha256": "277e4ed85ac9ebec39f31fa19feef8fed16fd4486f50b8f7b7c7ecdcf3af4319",
+      "sha256": "9b6db846bdc65598d9ffef1d77b707cc51d8f460ee52e4221923891c6b22f820",
+      "manifest": "images/tryon-materials/remaining-271-batch-008-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0017",
+      "sourceId": "LNG-0017",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0017.webp",
+      "originalSha256": "2c0f6481939cf5eb3725ed3e7ba8273d00352efa6e81796f75e74ec86513abc5",
+      "sha256": "60b1c1b6b2ace927f0baa03caaf3f0de3cc7dd727a4d3483f2d69772c54bc2a7",
+      "manifest": "images/tryon-materials/remaining-271-batch-008-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0018",
+      "sourceId": "LNG-0018",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0018.webp",
+      "originalSha256": "e674273a2a8688c63cf7a8714f5ced9064d4e36cf0e0ae3fd40561a5bc3eca26",
+      "sha256": "139607f5462ba8e52cd73929b6f459a724621852f11ec6f7c0b5dc42a6190795",
+      "manifest": "images/tryon-materials/remaining-271-batch-008-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0019",
+      "sourceId": "LNG-0019",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0019.webp",
+      "originalSha256": "6a5c2306e5ead28d3a62887df0d9da5f5703c0f63cad4d8036b14f5f56513aa1",
+      "sha256": "e710760e330bfdef2f9976ab3d9197249c79733130c77771d81c2055c192d97f",
+      "manifest": "images/tryon-materials/remaining-271-batch-009-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0020",
+      "sourceId": "LNG-0020",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0020.webp",
+      "originalSha256": "b140763cfeaabdf71544a41ee903cb51f45d9263496316221a0c61911a6573d7",
+      "sha256": "a17fe6f7085fea7bdbd54fdcd13192177355db7b59398df113a9a888dc1fa9b1",
+      "manifest": "images/tryon-materials/remaining-271-batch-009-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0021",
+      "sourceId": "LNG-0021",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0021.webp",
+      "originalSha256": "532d953c06ed4cbf64fcefcec68fdf5046dd8ba205c26990b904ad5baa32c9ed",
+      "sha256": "20cdb9ae7ac60ab86560cfd19990535185d8b18eb7842ea3ebb003f969c73901",
+      "manifest": "images/tryon-materials/remaining-271-batch-009-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0022",
+      "sourceId": "LNG-0022",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0022.webp",
+      "originalSha256": "0770f658e4197e9f18a5d694838b3c48700aed95b6848c39458a3212e9719226",
+      "sha256": "153d552a0961583b5da86e7f54743ddff432ebc4455cb8d9c2a7e79c0a1e6d13",
+      "manifest": "images/tryon-materials/remaining-271-batch-009-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0023",
+      "sourceId": "LNG-0023",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0023.webp",
+      "originalSha256": "a9f3e2d354a788f0a6b4b302e82f1f84d6f8998d9543c44422f4c5f0bc37f3de",
+      "sha256": "94331314f430e6e806cefc310e3b4a2073cc1c599a8a6ce28fc9019168dff733",
+      "manifest": "images/tryon-materials/remaining-271-batch-009-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0024",
+      "sourceId": "LNG-0024",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0024.webp",
+      "originalSha256": "49ef14e04f0bd7d3b37337b1cd2960aaf6a3e6a327727a3ba6bd9ef7e21f7490",
+      "sha256": "eb0f0506221ccca601931c94eee163da81d18e47c2e8bc4663b7f433b007d9dc",
+      "manifest": "images/tryon-materials/remaining-271-batch-009-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0025",
+      "sourceId": "LNG-0025",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0025.webp",
+      "originalSha256": "dc17059f607abb3c1c129983d6b0afe33fbcd06275eea2a75c5b64143f09880d",
+      "sha256": "6dd52a2ea0a312ae7ac584003c47fc1877e58e5bf7a49787e13870bd59db2672",
+      "manifest": "images/tryon-materials/remaining-271-batch-009-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0026",
+      "sourceId": "LNG-0026",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0026.webp",
+      "originalSha256": "5e17cacb19166189ae277835f3866f7468268cdf9165ab6e60e841c0852ff4b6",
+      "sha256": "6c91f965c8185b8f3ba1dba601736d9c73a6d385d8c83cd5aec232671ad13f13",
+      "manifest": "images/tryon-materials/remaining-271-batch-009-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0027",
+      "sourceId": "LNG-0027",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0027.webp",
+      "originalSha256": "ff0a6903365844935970cbc163ff1f0bade0bf52fbbc17f00c100c4caed4943e",
+      "sha256": "76cd6e90f2de256b8386d65b11740c0d643844115931413a4522ea73ac74271a",
+      "manifest": "images/tryon-materials/remaining-271-batch-009-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0028",
+      "sourceId": "LNG-0028",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0028.webp",
+      "originalSha256": "5d006221cf27f8d4ef9b7d78bfe0583534a28b681fefa6265821eb8b7dde2f01",
+      "sha256": "30d4f5bcdcc64059ea3cf6c630ec6dc530edd4c72052df094edb94416c46a1e3",
+      "manifest": "images/tryon-materials/remaining-271-batch-009-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0030",
+      "sourceId": "LNG-0030",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0030.webp",
+      "originalSha256": "13c40a17f6385503a2f5a2b102495d97021cdd1aacb510baf81150a00cc7c75c",
+      "sha256": "e8e416d71ba1dad620abbed27e867405d3d35acd7de5e379068b19ead644bcb7",
+      "manifest": "images/tryon-materials/remaining-271-batch-009-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0032",
+      "sourceId": "LNG-0032",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0032.webp",
+      "originalSha256": "f5d92665cf9c835d50f1b270b7b14fc94195f1150b4d903359bc654b271bfd16",
+      "sha256": "bf70cad91c32c260292e47fb12fce365d2280c4c5201ba56639e9c5064337a23",
+      "manifest": "images/tryon-materials/remaining-271-batch-009-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0035",
+      "sourceId": "LNG-0035",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0035.webp",
+      "originalSha256": "3dfaa952d393958db15d8372c86f44ca7dfab5e3ccfb94887ffed7c62e0113ce",
+      "sha256": "303b2ce8ab2bc1dddcbb985c876faf2eacad2d48d61382846adc96f660e5803e",
+      "manifest": "images/tryon-materials/remaining-271-batch-009-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0036",
+      "sourceId": "LNG-0036",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0036.webp",
+      "originalSha256": "944541ce2c23687b4190328e95cf3bcc1ee63a2a43b66ad1f38fe150e711a540",
+      "sha256": "a0e7d2581ecfd1e9be51a7baef850aaf298591ab088d3b645924e0b7fd7ee4b9",
+      "manifest": "images/tryon-materials/remaining-271-batch-009-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0037",
+      "sourceId": "LNG-0037",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0037.webp",
+      "originalSha256": "12cfd5dbcad6edb05aceaeba250afbfa0baef2d3cc9fa66d16e4d623d12e01f4",
+      "sha256": "69f03fbff74baeb85a3998d4072a1de6287d2aa811da3d01900211e3f07cf920",
+      "manifest": "images/tryon-materials/remaining-271-batch-009-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0038",
+      "sourceId": "LNG-0038",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0038.webp",
+      "originalSha256": "b7bd9e45bc9ba9b2add55f08f76e3d01d271eb59b969d7db16cbe21d93a2f6fa",
+      "sha256": "5d717143edea9aa79c651746be7b9d037ac5823e11f8e52dac41b8d87c9f7669",
+      "manifest": "images/tryon-materials/remaining-271-batch-009-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0039",
+      "sourceId": "LNG-0039",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0039.webp",
+      "originalSha256": "ba5d0ef02f7462b0ef94c0180e77f21aafcb330303fc402630378d456fed7728",
+      "sha256": "8c08a251cac79cbde43446fdf8cf530ae90e0f086b354b8e23b0c6d8dfa0b1fb",
+      "manifest": "images/tryon-materials/remaining-271-batch-009-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0040",
+      "sourceId": "LNG-0040",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0040.webp",
+      "originalSha256": "0e6f03f1933e50e2de855d555d4179c9a2a0dfb068a20bf94b7280a4aa708b24",
+      "sha256": "03f5149a13c3000c12f2b4f82645f3fa48ea79294d144cf27436b7b272aa3913",
+      "manifest": "images/tryon-materials/remaining-271-batch-009-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0042",
+      "sourceId": "LNG-0042",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0042.webp",
+      "originalSha256": "475cee4116e76b30cd21b0e8bb7a06f1528a150cab7c3964fb23a06492313d04",
+      "sha256": "e7b7ecc5e879ad3c4e57584c9e5338da484f9e4b3998b75594cf3c203c8a303b",
+      "manifest": "images/tryon-materials/remaining-271-batch-009-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0044",
+      "sourceId": "LNG-0044",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0044.webp",
+      "originalSha256": "d9763e1d940102f3eda279da90f0ea71ae17c14a831f42612b3fc950224d1d56",
+      "sha256": "04fad544c4baa816255e30c5799dca5d7ceafe331853227ed63b1bbb5aaebf4b",
+      "manifest": "images/tryon-materials/remaining-271-batch-009-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0045",
+      "sourceId": "LNG-0045",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0045.webp",
+      "originalSha256": "13ee73b5de650343abcfe6499ea593c911d9ee16f498d820613083f9794fe38c",
+      "sha256": "591bbb8ae327b5f8f764363f9610339ed298240c84d3804dc664e42d9b00600e",
+      "manifest": "images/tryon-materials/remaining-271-batch-010-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0046",
+      "sourceId": "LNG-0046",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0046.webp",
+      "originalSha256": "e94cc7dd207ae982767300e2c8c4736084ef1cc533b380023cb8c115ec897a74",
+      "sha256": "72c9a39c941cd14996d8e92fb2896c554a63f537aa402763934d76374a8c4277",
+      "manifest": "images/tryon-materials/remaining-271-batch-010-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0048",
+      "sourceId": "LNG-0048",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0048.webp",
+      "originalSha256": "3154695e829bed66eece16c752cf74b029d0ab94848bd9cfbaa23d5aff5d2a5b",
+      "sha256": "478d2666e66c787b2e22f717ae01dc7581e73a2d2770d6061418d14e45f3fa80",
+      "manifest": "images/tryon-materials/remaining-271-batch-010-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0050",
+      "sourceId": "LNG-0050",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0050.webp",
+      "originalSha256": "c58eb1162760e276c362680c82208e833d8822bab67cb3d75440756757ab59f5",
+      "sha256": "b2c49f3f497791792875c629a38d56c215eb97f668b0e56484bc662830948795",
+      "manifest": "images/tryon-materials/remaining-271-batch-010-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0052",
+      "sourceId": "LNG-0052",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0052.webp",
+      "originalSha256": "0cb2e3ebefe33e485b5bfbbdca5ffdc44fc7f48a00d501cfc02bec2f9b3c0243",
+      "sha256": "57a9bbce3863a0dc5f575d2efd00b16a6547a1ec0d7767d13710d497e02a486b",
+      "manifest": "images/tryon-materials/remaining-271-batch-010-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0054",
+      "sourceId": "LNG-0054",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0054.webp",
+      "originalSha256": "bb5f50ef767130e768987b498c67846e0f1e3cd74c625499b2c1e7e6031ea5ce",
+      "sha256": "6074dd8a96f9a134b53b6f2da2498519a4fc14dd0923a71ce2472e1924a9b29f",
+      "manifest": "images/tryon-materials/remaining-271-batch-010-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0055",
+      "sourceId": "LNG-0055",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0055.webp",
+      "originalSha256": "ee9e9a233c896cdc1bbddf578a583d4e229973344041314054d278971977d883",
+      "sha256": "8d452d1ed0af9581f6ded93de080388591bd668f61c0fba399a1935566744b0a",
+      "manifest": "images/tryon-materials/remaining-271-batch-010-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0056",
+      "sourceId": "LNG-0056",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0056.webp",
+      "originalSha256": "0cde2777ffef2f7d6a3d6c4a55e44ab326fe99ef3659a1d7afc74cdf5287ee40",
+      "sha256": "5a2da1a9bffe85cf21515d2fa1c185dd0c0a8d44d996bc2fbe2155cba2135969",
+      "manifest": "images/tryon-materials/remaining-271-batch-010-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0057",
+      "sourceId": "LNG-0057",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0057.webp",
+      "originalSha256": "924b64594eb8c9991ac7dde43e51d29fbbf2d4724231bdbcc65f8c068656e811",
+      "sha256": "d3bfc63123aeba12a1e5dde194c06e5774b6bf5f5fa9c9f2281b2f0b5f389284",
+      "manifest": "images/tryon-materials/remaining-271-batch-010-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0058",
+      "sourceId": "LNG-0058",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0058.webp",
+      "originalSha256": "2d50fd2e1dfb7433be22ab3bdcfa5419e6d732e5d5ae1a1483c45d2f5b6f7121",
+      "sha256": "9f7e6a51937fa2cccb7b126c2cbd9fa414022e762b3e011d1dea9898c7b95283",
+      "manifest": "images/tryon-materials/remaining-271-batch-010-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0060",
+      "sourceId": "LNG-0060",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0060.webp",
+      "originalSha256": "af7c0c221c2a6fd858f6fb8635add64baba53a82cabb3e9503e43627417c178a",
+      "sha256": "1a5c0bda84423e273d1a288917c84136fe7d119a59c2ca5733ea216489c1eba2",
+      "manifest": "images/tryon-materials/remaining-271-batch-010-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0061",
+      "sourceId": "LNG-0061",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0061.webp",
+      "originalSha256": "266c2467abc47b348099a25351c10e7c160fe291383a36b05f594323cd94d591",
+      "sha256": "d4db58cb98999d364c5d136ce28f112e83e31b78f70d5501ca781356dfdacc0b",
+      "manifest": "images/tryon-materials/remaining-271-batch-010-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0063",
+      "sourceId": "LNG-0063",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0063.webp",
+      "originalSha256": "e49e483cede037c4b886e6a13d0dc5f130012585f4573824f183fd7bca3af2eb",
+      "sha256": "a800f632ca556682578a5c21e37e5db59ad1c1e5a25cb3de26d78206c637aed1",
+      "manifest": "images/tryon-materials/remaining-271-batch-010-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0065",
+      "sourceId": "LNG-0065",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0065.webp",
+      "originalSha256": "90ec0279ab7262fe44b9e7cf136bdbf12c23d7b8b80314ed76a36c4ce992b5ea",
+      "sha256": "e252ec0beff99e6bbf6ae5c39886898a2c062ba69fa9f265c3521cf4d1c4c4f0",
+      "manifest": "images/tryon-materials/remaining-271-batch-010-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0066",
+      "sourceId": "LNG-0066",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0066.webp",
+      "originalSha256": "bf86b7f434dbbfe91a096651d9f8cb6cc8074d9177a3a10088d9ab143179e40e",
+      "sha256": "20974e8009f363f92884d5a78dc93195a21b90ca37be4b2ab3d4e68c88f65684",
+      "manifest": "images/tryon-materials/remaining-271-batch-010-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0068",
+      "sourceId": "LNG-0068",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0068.webp",
+      "originalSha256": "91859aa76e4260c9f0514d7e58d32fd09bbe37b038a74094b9d81a0f7cfad353",
+      "sha256": "ae976f249a095f0778038d94b1739c6b44586dbfe13d5d6a8f0ab0ff39a2b696",
+      "manifest": "images/tryon-materials/remaining-271-batch-010-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0069",
+      "sourceId": "LNG-0069",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0069.webp",
+      "originalSha256": "1e22e3bae39558c4b41cf3feebb9d9a77979853e29c645518255aa75e9420c14",
+      "sha256": "15fe35ba421fe452e8dddec52f9f7cf3c1f17d5ff1c40213d11683d6dd167a7f",
+      "manifest": "images/tryon-materials/remaining-271-batch-010-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0073",
+      "sourceId": "LNG-0073",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0073.webp",
+      "originalSha256": "fe52f680c878097350595e21252ae80c47e1bc2ff9bf963c3b3f67f162caa9be",
+      "sha256": "cefe38f3d55df6818c578eddd6bc3623c51d364db4f5dc9b82eaa9aec85e452f",
+      "manifest": "images/tryon-materials/remaining-271-batch-010-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0074",
+      "sourceId": "LNG-0074",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0074.webp",
+      "originalSha256": "99368a91ba28ca863e503da9a024bfb58e1b09db68584ec1787df9e8a65b29b0",
+      "sha256": "6e6c75054cf5bcfb4de63c1f003aff32febc328bde170c7e9e4e311e7e00a7ee",
+      "manifest": "images/tryon-materials/remaining-271-batch-010-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0075",
+      "sourceId": "LNG-0075",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0075.webp",
+      "originalSha256": "5b8feb49151ffc650ca3f77788ee82fb16341823bd21e740992ecf260b803902",
+      "sha256": "c7d59744efa9c7efcd8255c8f2bde52ce663fc21472b3aa9aacdafba63b2d6d3",
+      "manifest": "images/tryon-materials/remaining-271-batch-010-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0076",
+      "sourceId": "LNG-0076",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0076.webp",
+      "originalSha256": "1c5ffce55453c2a86610b10a2370ba299b55efa276137d871d29158c6c511f88",
+      "sha256": "23c0fe8b773d13d7955f577476568b3092b1065c9ad59601559c75a2c75dc79d",
+      "manifest": "images/tryon-materials/remaining-271-batch-011-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0079",
+      "sourceId": "LNG-0079",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0079.webp",
+      "originalSha256": "7b7309320028d87a4bea66a9aa3718f5ab2adfefef5d0f0eb6a6fc2a0f785f67",
+      "sha256": "37faf1c29390b08cd44bb26df5b0da4957daa8d776739767283ad3578e7b0353",
+      "manifest": "images/tryon-materials/remaining-271-batch-011-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0085",
+      "sourceId": "LNG-0085",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0085.webp",
+      "originalSha256": "46ab844c9d4f092042e0ef349452f47aae1a45bd20545b846f12e7ba13a87f02",
+      "sha256": "408cb05d8be46c3edb6d3f90f69d76a50d2d77b54c6d6ec426542dc91d65131c",
+      "manifest": "images/tryon-materials/remaining-271-batch-011-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0087",
+      "sourceId": "LNG-0087",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0087.webp",
+      "originalSha256": "0e6749ee56ebab25c75dfbf3be27227a61e652ac0bd27ad4d47c3bf7c4128361",
+      "sha256": "f1151b9a155c53813c0e690e0bd573f1269aedbc64e2c83beb02dc2208f5d0bb",
+      "manifest": "images/tryon-materials/remaining-271-batch-011-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0092",
+      "sourceId": "LNG-0092",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0092.webp",
+      "originalSha256": "43f9f8e490eceb88f6634a920fe85584711bd66ba2bd53a5cbc95d090d57938c",
+      "sha256": "07a7c3865b7c9e122037f5f05994fdadac0808d431ec9a0f5f3cad9d1e54d69c",
+      "manifest": "images/tryon-materials/remaining-271-batch-011-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0096",
+      "sourceId": "LNG-0096",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0096.webp",
+      "originalSha256": "3ffd62c33e52dc021046706b26add317a8ad79106b61cdfa6d3d9312180517b1",
+      "sha256": "8f7a18e60510187b0b373efa5d060cba76792051dd71e02a7cb9c7a5bf6ddbbd",
+      "manifest": "images/tryon-materials/remaining-271-batch-011-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0097",
+      "sourceId": "LNG-0097",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0097.webp",
+      "originalSha256": "b69bfaeb4b3cccfb9751c1998c2a0b5cb1b6c63d550c484756f256dcb11a8cb8",
+      "sha256": "209205ae295c6c465722246a4fcc47a52f2efb316c7cc167574013ac28b11dd3",
+      "manifest": "images/tryon-materials/remaining-271-batch-011-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0098",
+      "sourceId": "LNG-0098",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0098.webp",
+      "originalSha256": "174ef5440be0fa36253e2aadb1237ffe6caaaddb468194fcb2d5b5824ba9d502",
+      "sha256": "616fb848f547d615b1e65b3a0d1974ace93e30a09e93bdbfc8bad431a9a29f43",
+      "manifest": "images/tryon-materials/remaining-271-batch-011-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0099",
+      "sourceId": "LNG-0099",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0099.webp",
+      "originalSha256": "4af467b0a10e05fa6a01314592ed960af2356b0bd2cd5de2505c41241c4c1f43",
+      "sha256": "b1a59ecf012bd606911d87a79cc8b84e2a13bf4d4ac3e33f28aca166505977f9",
+      "manifest": "images/tryon-materials/remaining-271-batch-011-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0101",
+      "sourceId": "LNG-0101",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0101.webp",
+      "originalSha256": "d7e721ae46f7b2a2c0ead757602d6af68d949c746b86eec81f42554384567f1c",
+      "sha256": "83738d175d4088f5a7ca5af4c4dd41458e1e5ea16db801cc0d8ac3ed43cf26d6",
+      "manifest": "images/tryon-materials/remaining-271-batch-011-manifest.json"
+    },
+    {
+      "id": "outfit-lng-0102",
+      "sourceId": "LNG-0102",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-lng-0102.webp",
+      "originalSha256": "813bb026a67de71f43102f53f990660999fd7000ddeb2412ab64c9d4eccd71ed",
+      "sha256": "59626420681aa50c9ccbf04743b790b37d17c64f91083914aa4f5eab550e5eea",
+      "manifest": "images/tryon-materials/remaining-271-batch-011-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0001",
+      "sourceId": "SXY-0001",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0001.webp",
+      "originalSha256": "d201e6c8966d270ca911934e8ae92c94484e7591285a2141766a6000ee6c3d59",
+      "sha256": "897d27bc7675e0e3c610b850dca1f23c2a4e268d8a175cacc5174307988efad5",
+      "manifest": "images/tryon-materials/remaining-271-batch-011-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0002",
+      "sourceId": "SXY-0002",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0002.webp",
+      "originalSha256": "1fff40175e16738c211357274251e2447b8c9dd16614c7a68540cc56d547cfbf",
+      "sha256": "ec1b89e72c013e137b18790ff85d32d25ebfad07332c8b96ad52ddca32c43feb",
+      "manifest": "images/tryon-materials/remaining-271-batch-011-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0004",
+      "sourceId": "SXY-0004",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0004.webp",
+      "originalSha256": "a2c42eca48776df94babcf390dc016d18affdea9ef70516a5f295b96571bdfd1",
+      "sha256": "9e0c249347fa6acee390f02081cd41083fccaacad01ddf89520145ba4666d049",
+      "manifest": "images/tryon-materials/remaining-271-batch-011-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0005",
+      "sourceId": "SXY-0005",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0005.webp",
+      "originalSha256": "156c41a39cfc2050ac06eff84ed1860f297f38501b0ea90ba47b30a250e3a691",
+      "sha256": "f2257d623fcc17e8a1f8d4bb92010207f8509865a31e26acca27d55e948abc51",
+      "manifest": "images/tryon-materials/remaining-271-batch-011-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0006",
+      "sourceId": "SXY-0006",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0006.webp",
+      "originalSha256": "cfc58dee3dc175feaf7d6375cae42b8831aaef73d14df08d6e213f9bba0d3fa7",
+      "sha256": "05ef5c06813b8c6c3340e16d70eebce2bd71cab203d6d9e3f39a493b3c85c04a",
+      "manifest": "images/tryon-materials/remaining-271-batch-011-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0007",
+      "sourceId": "SXY-0007",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0007.webp",
+      "originalSha256": "9a1a4ba183e45b09906bed69550e30ac7fde71bf47ca92f5230d27a08eb429be",
+      "sha256": "0344952c86aa918afdf7708fa86ccd198a23ad4d6b51d22a30e4f5d08df896c6",
+      "manifest": "images/tryon-materials/remaining-271-batch-011-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0009",
+      "sourceId": "SXY-0009",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0009.webp",
+      "originalSha256": "7de649eaf6d6628f629a3519c754093724e6de71d4ec861facc37f326556a94c",
+      "sha256": "16f3a8ca557df5a7ea8b8af42f7739ecbc77471615af5f6f3745e6b827fa84fe",
+      "manifest": "images/tryon-materials/remaining-271-batch-011-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0010",
+      "sourceId": "SXY-0010",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0010.webp",
+      "originalSha256": "a9344458200866a400b5db9ea86d8a8e778b9667148f3e03d9facfe35435f436",
+      "sha256": "d3549e7224234d00f2169f3e9a5bc1a09e2d8cbdca34afe96668430bf5f9103a",
+      "manifest": "images/tryon-materials/remaining-271-batch-011-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0012",
+      "sourceId": "SXY-0012",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0012.webp",
+      "originalSha256": "ec9fb4de0b3e54e2a2857238a6eb286b19d4ffcea5c16d50427ecc631b48e070",
+      "sha256": "d642194cfd40ccf7d6ca1f1b14783100b35bb1911580ed508b5704fc4c382349",
+      "manifest": "images/tryon-materials/remaining-271-batch-011-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0013",
+      "sourceId": "SXY-0013",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0013.webp",
+      "originalSha256": "8d443d80bbb205b6d36670da82d4232370932c76ab5b48a76f492cf1839e6574",
+      "sha256": "188e7e61812cecd8d457fbf13858ca8f27e0179ef14fd7bc0e513c2e33d4a886",
+      "manifest": "images/tryon-materials/remaining-271-batch-012-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0016",
+      "sourceId": "SXY-0016",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0016.webp",
+      "originalSha256": "83c9f05807c09dfc05e138dca4cdc30b9d776b4b8f7b71866cd3f9d195b6d917",
+      "sha256": "7a17365eb7c9c8cda370843c85f04365da14ecae32180f3fbfdb2eb70ef88abd",
+      "manifest": "images/tryon-materials/remaining-271-batch-012-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0018",
+      "sourceId": "SXY-0018",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0018.webp",
+      "originalSha256": "82a0368349ab4b09a5843e13328b44111782f55c71add7af33e28cc8134f702d",
+      "sha256": "cb853bdb1b19114b590ba35191a73f745c3ecc79c2f390d7ef5b210f742560e7",
+      "manifest": "images/tryon-materials/remaining-271-batch-012-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0019",
+      "sourceId": "SXY-0019",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0019.webp",
+      "originalSha256": "6fba3219e85fe1a8cfbb40b2f5438180cc368e43086602c7d10821a77742489f",
+      "sha256": "872337e3cf0f8799bc055ae09b7a04dee1e6c79e991942c04481ec87d2df9809",
+      "manifest": "images/tryon-materials/remaining-271-batch-012-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0020",
+      "sourceId": "SXY-0020",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0020.webp",
+      "originalSha256": "6e0954c4acc2cfc1c504e36135f20693558005d8fa5e806b80d51fc269aa07a1",
+      "sha256": "bf0542d2aa3d2318b72bb4ada6f546e1d7d1a06a180459b5932f4e0e7768ade7",
+      "manifest": "images/tryon-materials/remaining-271-batch-012-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0021",
+      "sourceId": "SXY-0021",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0021.webp",
+      "originalSha256": "dad0859348c82240136fc47e6540db38563f1cee54dfebe345d29095660139fd",
+      "sha256": "230c57c05af9fb486dfc87cd8e92bb97fce18d2dad9ce9a834c40137df12c2a7",
+      "manifest": "images/tryon-materials/remaining-271-batch-012-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0022",
+      "sourceId": "SXY-0022",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0022.webp",
+      "originalSha256": "8b54c0e72e3183b10f613693e5a1479e58a03a998df5b06ad40d83c6cad0a00c",
+      "sha256": "50cbf486126688a1c7ef00b6afccff898d83cceb42675b81e640feb0326883f4",
+      "manifest": "images/tryon-materials/remaining-271-batch-012-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0023",
+      "sourceId": "SXY-0023",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0023.webp",
+      "originalSha256": "9a9504812ff3e75457e8c7df0dd0846b1885e611d9ab83a2e752eb1051c2b041",
+      "sha256": "79f3fe79ade10c1bc511ed16ec893b9d7a7ebd0706f2d22fb0e0644929b82ee1",
+      "manifest": "images/tryon-materials/remaining-271-batch-012-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0026",
+      "sourceId": "SXY-0026",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0026.webp",
+      "originalSha256": "eb135f88ad536c4e9dbb667615b507ed0dfc77f17fc8cc976fb783d6e25808fe",
+      "sha256": "4eb8490a79772647de66c5d039d2cae95403ab2e8fb0314706d7353b78ad1966",
+      "manifest": "images/tryon-materials/remaining-271-batch-012-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0027",
+      "sourceId": "SXY-0027",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0027.webp",
+      "originalSha256": "f7dca4e9521800390981e07dc6348a29166e64424f6fa97c36a09cd5bf7ca4b5",
+      "sha256": "39475f03689362ea0f59ee6ab8b83edd2d3bb6a9dba097cf5bb4d3dbe251cee4",
+      "manifest": "images/tryon-materials/remaining-271-batch-012-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0029",
+      "sourceId": "SXY-0029",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0029.webp",
+      "originalSha256": "7208befff131b81489db91f11fd3c9744d5f98dd2e259c65b38863427bb3c022",
+      "sha256": "c9ddb21c05ba183d56736d6f12928648459d94b522024b5cc10fa375ae863dea",
+      "manifest": "images/tryon-materials/remaining-271-batch-012-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0032",
+      "sourceId": "SXY-0032",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0032.webp",
+      "originalSha256": "06a3686dfb1a17203b06c2ba43e5e3fe4c474aeebca57da0561827b17d7ff311",
+      "sha256": "6a8fcdf9593272a6d8120ad965e82258f12a2ece6cc7ff51aea8a21f4ac3a5e8",
+      "manifest": "images/tryon-materials/remaining-271-batch-012-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0034",
+      "sourceId": "SXY-0034",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0034.webp",
+      "originalSha256": "7fe1a0d28bb4db0a33e3ba0bc25d07f744a3f920dc879bfc6cd8c4a2cbc0a8ab",
+      "sha256": "4ab8239c7267f7621645c4ec5d906773599ad62ba0d5ba44c403eb013f0a99b1",
+      "manifest": "images/tryon-materials/remaining-271-batch-012-manifest.json"
+    }
+  ],
+  "pendingItems": [
+    {
+      "id": "pose-full-sexy-p023",
+      "sourceId": "full_sexy_P023",
+      "kind": "pose",
+      "titleZh": "伸腿侧撑肘坐",
+      "state": "needs-correction",
+      "approvedOriginalPrompt": "Create one original neutral anatomical pose study: sitting legs extended, propped on elbow to the side. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
+      "eligibleForRetry": true,
+      "action": "generate-quality-correction",
+      "nextPrompt": "Create one original neutral anatomical pose study: sitting legs extended, propped on elbow to the side. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.\nCorrection: The supporting elbow and forearm must rest on the floor at the side, with that elbow visibly bent. Do not prop the torso on a straight supporting arm or palm. Keep both legs extended forward and the neutral covered adult mannequin fully framed.",
+      "qualityIssue": "The original used a straight supporting arm; the supporting elbow and forearm must rest on the floor."
+    },
+    {
+      "id": "pose-full-sexy-p063",
+      "sourceId": "full_sexy_P063",
+      "kind": "pose",
+      "titleZh": "俯卧托腮·抬起一腿",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original neutral anatomical pose study: lying prone with chin in hand, one leg raised. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original neutral anatomical pose study: lying prone with chin in hand, one leg raised. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas."
+    },
+    {
+      "id": "pose-full-sexy-p067",
+      "sourceId": "full_sexy_P067",
+      "kind": "pose",
+      "titleZh": "折叠仰卧（侧面·抱大腿）",
+      "state": "api-blocked",
+      "approvedOriginalPrompt": "Create one original neutral anatomical pose study: lying on back folded, legs over head, hugging thighs, side view. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
+      "eligibleForRetry": false,
+      "action": "do-not-retry-api-safety-refusal",
+      "nextPrompt": "Create one original neutral anatomical pose study: lying on back folded, legs over head, hugging thighs, side view. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
+      "apiBlock": {
+        "batchId": "batch-002",
+        "jobIndex": 14,
+        "stage": "output",
+        "code": "moderation_blocked",
+        "retry": false
+      }
+    },
+    {
+      "id": "pose-full-sexy-p068",
+      "sourceId": "full_sexy_P068",
+      "kind": "pose",
+      "titleZh": "折叠仰卧（侧面·腿伸过头顶）",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original neutral anatomical pose study: plow pose, legs extended past head, side view. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original neutral anatomical pose study: plow pose, legs extended past head, side view. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas."
+    },
+    {
+      "id": "pose-full-sexy-p069",
+      "sourceId": "full_sexy_P069",
+      "kind": "pose",
+      "titleZh": "折叠仰卧（侧面·膝盖贴地于头侧）",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original neutral anatomical pose study: deep plow pose, knees on floor beside head, side view. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original neutral anatomical pose study: deep plow pose, knees on floor beside head, side view. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas."
+    },
+    {
+      "id": "pose-full-sexy-p070",
+      "sourceId": "full_sexy_P070",
+      "kind": "pose",
+      "titleZh": "开腿蹲（不良少年蹲）",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original neutral anatomical pose study: deep wide squat, delinquent-style. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original neutral anatomical pose study: deep wide squat, delinquent-style. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas."
+    },
+    {
+      "id": "pose-full-sexy-p072",
+      "sourceId": "full_sexy_P072",
+      "kind": "pose",
+      "titleZh": "下腰桥（手脚撑地）",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original neutral anatomical pose study: full backbend bridge on hands and feet. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original neutral anatomical pose study: full backbend bridge on hands and feet. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas."
+    },
+    {
+      "id": "pose-full-sexy-p073",
+      "sourceId": "full_sexy_P073",
+      "kind": "pose",
+      "titleZh": "站立劈叉（前屈一腿高抬向后）",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original neutral anatomical pose study: standing split, bending forward with one leg raised high behind. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original neutral anatomical pose study: standing split, bending forward with one leg raised high behind. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas."
+    },
+    {
+      "id": "pose-full-sexy-p074",
+      "sourceId": "full_sexy_P074",
+      "kind": "pose",
+      "titleZh": "前后劈叉·上身后仰",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original neutral anatomical pose study: front split with upper body arched back. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original neutral anatomical pose study: front split with upper body arched back. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas."
+    },
+    {
+      "id": "outfit-sxy-0035",
+      "sourceId": "SXY-0035",
+      "kind": "clothing",
+      "titleZh": "白色短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: white mini dress, corset, lace frill socks, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: white mini dress, corset, lace frill socks, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0036",
+      "sourceId": "SXY-0036",
+      "kind": "clothing",
+      "titleZh": "米色缎面短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: beige satin mini dress, floral stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: beige satin mini dress, floral stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0038",
+      "sourceId": "SXY-0038",
+      "kind": "clothing",
+      "titleZh": "短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: navy corset, mini dress, frill skirt, gloves, stockings, boots, hat. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: navy corset, mini dress, frill skirt, gloves, stockings, boots, hat. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0040",
+      "sourceId": "SXY-0040",
+      "kind": "clothing",
+      "titleZh": "短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black velvet corset, mini dress, hat, stockings, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black velvet corset, mini dress, hat, stockings, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0041",
+      "sourceId": "SXY-0041",
+      "kind": "clothing",
+      "titleZh": "藏青色短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: navy mini dress, corset, lace frill socks, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: navy mini dress, corset, lace frill socks, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0044",
+      "sourceId": "SXY-0044",
+      "kind": "clothing",
+      "titleZh": "藏青色短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: navy mini dress, white frill apron, lace stockings, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: navy mini dress, white frill apron, lace stockings, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0045",
+      "sourceId": "SXY-0045",
+      "kind": "clothing",
+      "titleZh": "夹克 + 百褶短裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: lavender white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: lavender white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0046",
+      "sourceId": "SXY-0046",
+      "kind": "clothing",
+      "titleZh": "白色丝绒短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: white velvet mini dress, stockings, high heels, gloves. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: white velvet mini dress, stockings, high heels, gloves. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0051",
+      "sourceId": "SXY-0051",
+      "kind": "clothing",
+      "titleZh": "白色拼红色百褶半身裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: white red pleated skirt, socks, sandals, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: white red pleated skirt, socks, sandals, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0053",
+      "sourceId": "SXY-0053",
+      "kind": "clothing",
+      "titleZh": "夹克 + 百褶短裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: mint white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: mint white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0054",
+      "sourceId": "SXY-0054",
+      "kind": "clothing",
+      "titleZh": "米色短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: beige mini dress, white frill apron, lace stockings, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: beige mini dress, white frill apron, lace stockings, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0056",
+      "sourceId": "SXY-0056",
+      "kind": "clothing",
+      "titleZh": "短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black corset, mini dress, frill stockings, boots, choker. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black corset, mini dress, frill stockings, boots, choker. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0059",
+      "sourceId": "SXY-0059",
+      "kind": "clothing",
+      "titleZh": "粉色拼白色夹克 + 百褶短裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0060",
+      "sourceId": "SXY-0060",
+      "kind": "clothing",
+      "titleZh": "薄荷绿缎面短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: mint satin mini dress, floral stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: mint satin mini dress, floral stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0064",
+      "sourceId": "SXY-0064",
+      "kind": "clothing",
+      "titleZh": "丝绒短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: velvet mini dress, stockings, high heels, gloves. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: velvet mini dress, stockings, high heels, gloves. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0067",
+      "sourceId": "SXY-0067",
+      "kind": "clothing",
+      "titleZh": "粉色短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink mini dress, white frill apron, lace stockings, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink mini dress, white frill apron, lace stockings, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0069",
+      "sourceId": "SXY-0069",
+      "kind": "clothing",
+      "titleZh": "短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink corset, mini dress, frill skirt, gloves, stockings, boots, hat. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink corset, mini dress, frill skirt, gloves, stockings, boots, hat. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0070",
+      "sourceId": "SXY-0070",
+      "kind": "clothing",
+      "titleZh": "短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: white knit turtleneck, mini dress, stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: white knit turtleneck, mini dress, stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0072",
+      "sourceId": "SXY-0072",
+      "kind": "clothing",
+      "titleZh": "红色丝绒短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: red velvet mini dress, stockings, high heels, gloves. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: red velvet mini dress, stockings, high heels, gloves. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0075",
+      "sourceId": "SXY-0075",
+      "kind": "clothing",
+      "titleZh": "短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: red knit turtleneck, mini dress, stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: red knit turtleneck, mini dress, stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0076",
+      "sourceId": "SXY-0076",
+      "kind": "clothing",
+      "titleZh": "黑色拼白色夹克 + 百褶短裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0078",
+      "sourceId": "SXY-0078",
+      "kind": "clothing",
+      "titleZh": "米色短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: beige mini dress, corset, lace frill socks, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: beige mini dress, corset, lace frill socks, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0085",
+      "sourceId": "SXY-0085",
+      "kind": "clothing",
+      "titleZh": "蝴蝶结短裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: red choker, ribbon mini skirt, headband, socks. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: red choker, ribbon mini skirt, headband, socks. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0089",
+      "sourceId": "SXY-0089",
+      "kind": "clothing",
+      "titleZh": "藏青色缎面短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: navy satin mini dress, floral stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: navy satin mini dress, floral stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0095",
+      "sourceId": "SXY-0095",
+      "kind": "clothing",
+      "titleZh": "粉色丝绒短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink velvet mini dress, stockings, high heels, gloves. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink velvet mini dress, stockings, high heels, gloves. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0118",
+      "sourceId": "SXY-0118",
+      "kind": "clothing",
+      "titleZh": "白色夹克 + 百褶短裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0120",
+      "sourceId": "SXY-0120",
+      "kind": "clothing",
+      "titleZh": "粉色短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink mini dress, corset, lace frill socks, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink mini dress, corset, lace frill socks, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0125",
+      "sourceId": "SXY-0125",
+      "kind": "clothing",
+      "titleZh": "薄荷绿短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: mint mini dress, white frill apron, lace stockings, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: mint mini dress, white frill apron, lace stockings, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0126",
+      "sourceId": "SXY-0126",
+      "kind": "clothing",
+      "titleZh": "粉色缎面短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink satin mini dress, floral stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink satin mini dress, floral stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0128",
+      "sourceId": "SXY-0128",
+      "kind": "clothing",
+      "titleZh": "薄荷绿短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: mint mini dress, corset, lace frill socks, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: mint mini dress, corset, lace frill socks, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0129",
+      "sourceId": "SXY-0129",
+      "kind": "clothing",
+      "titleZh": "蝴蝶结短裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink choker, ribbon mini skirt, headband, socks. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink choker, ribbon mini skirt, headband, socks. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0136",
+      "sourceId": "SXY-0136",
+      "kind": "clothing",
+      "titleZh": "红色拼白色夹克 + 百褶短裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: red white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: red white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0144",
+      "sourceId": "SXY-0144",
+      "kind": "clothing",
+      "titleZh": "短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: red corset, mini dress, frill skirt, gloves, stockings, boots, hat. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: red corset, mini dress, frill skirt, gloves, stockings, boots, hat. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0147",
+      "sourceId": "SXY-0147",
+      "kind": "clothing",
+      "titleZh": "夹克 + 百褶短裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: ivory white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: ivory white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0150",
+      "sourceId": "SXY-0150",
+      "kind": "clothing",
+      "titleZh": "黑色丝绒短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black velvet mini dress, stockings, high heels, gloves. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black velvet mini dress, stockings, high heels, gloves. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0152",
+      "sourceId": "SXY-0152",
+      "kind": "clothing",
+      "titleZh": "短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: blue knit turtleneck, mini dress, stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: blue knit turtleneck, mini dress, stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0156",
+      "sourceId": "SXY-0156",
+      "kind": "clothing",
+      "titleZh": "黑色缎面短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black satin mini dress, floral stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black satin mini dress, floral stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    },
+    {
+      "id": "outfit-sxy-0159",
+      "sourceId": "SXY-0159",
+      "kind": "clothing",
+      "titleZh": "薄荷绿丝绒短款连衣裙",
+      "state": "awaiting-api-credit",
+      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: mint velvet mini dress, stockings, high heels, gloves. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "eligibleForRetry": true,
+      "action": "generate-approved-original",
+      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: mint velvet mini dress, stockings, high heels, gloves. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
+    }
+  ],
+  "localArchives": {
+    "runtimePlan": "output/imagegen/remaining-271-2026-11-29/plan.json",
+    "ledger": "output/imagegen/remaining-271-2026-11-29/budget-ledger.json",
+    "originalPngs": "output/imagegen/remaining-271-2026-11-29/selected",
+    "statusCsv": "output/imagegen/remaining-271-2026-11-29/remaining-271.csv"
+  },
+  "verificationReport": "docs/qa/remaining-271-review.json",
+  "privacy": {
+    "includesCredentials": false,
+    "includesUserPortraits": false,
+    "upstreamImagesUsed": 0,
+    "privateGenerationLogsAndPngsRemainLocal": true
+  }
+}

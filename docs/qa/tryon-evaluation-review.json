@@ -1,0 +1,163 @@
+{
+  "goal": "Validate six real synthetic-person try-on combinations and publish only inspected passes.",
+  "updatedAt": "2026-11-28T16:38:19.389785+00:00",
+  "status": "completed-reviewed-and-browser-verified",
+  "model": "gpt-image-2.6-sunburst",
+  "settings": {
+    "size": "1024x1024",
+    "quality": "auto",
+    "n": 1,
+    "outputFormat": "png"
+  },
+  "syntheticInputs": 1,
+  "completedResults": 6,
+  "passed": 3,
+  "failedLocalOnly": 3,
+  "logicalCalls": 7,
+  "sdkRetries": 0,
+  "planningAllowanceUsd": 1.75,
+  "approvedCeilingUsd": 3,
+  "actualBilledUsd": null,
+  "billingNote": "Planning allowance at US$0.25 per attempt, not actual billed usage. API invoice is authoritative.",
+  "publicManifest": "public/examples/tryon-evaluation-2026-11-29/manifest.json",
+  "privateArchives": "output/tryon-evaluation/2026-11-28/ (ignored; includes every first-attempt result, prompts, ledger and review reports)",
+  "privacy": {
+    "newFictionalAdult": true,
+    "userPortraitsUsed": 0,
+    "posewearImagesUsed": 0,
+    "oldExamplesUsed": 0
+  },
+  "cases": [
+    {
+      "id": "spring-layers",
+      "status": "passed",
+      "publication": "approved",
+      "scores": {
+        "personConsistency": 2,
+        "garmentFidelity": 2,
+        "poseCompliance": 2,
+        "artifacts": 2
+      },
+      "observations": {
+        "personConsistency": "Recognizable face, skin tone and short curly hair match the newly generated synthetic adult.",
+        "garmentFidelity": "Ivory ruffled knit, open long coat, denim mini skirt, ivory socks and white sneakers are present with coherent layering.",
+        "poseCompliance": "Both hands rest on hips; standing weight distribution, limb positions and three-quarter framing follow the pose reference.",
+        "artifacts": "Full figure, hands and shoes are inside the frame; no obvious anatomy, fabric or compositing defect."
+      }
+    },
+    {
+      "id": "summer-walking",
+      "status": "passed",
+      "publication": "approved",
+      "scores": {
+        "personConsistency": 2,
+        "garmentFidelity": 2,
+        "poseCompliance": 2,
+        "artifacts": 2
+      },
+      "observations": {
+        "personConsistency": "The same synthetic adult face, curly hair and skin tone are recognizable after the turn.",
+        "garmentFidelity": "White shirt, golden-yellow wide trousers, white sneakers, woven shoulder bag and gold necklace are retained.",
+        "poseCompliance": "Three-quarter walking stride, forward leg, rear support and arm placement follow the line-art reference.",
+        "artifacts": "Both shoes and hands are complete, with plausible ground contact and fabric drape."
+      }
+    },
+    {
+      "id": "autumn-seated",
+      "status": "failed",
+      "publication": "local-only",
+      "scores": {
+        "personConsistency": 2,
+        "garmentFidelity": 1,
+        "poseCompliance": 2,
+        "artifacts": 2
+      },
+      "observations": {
+        "personConsistency": "Recognizable synthetic person, hair and skin tone are maintained.",
+        "garmentFidelity": "Burgundy blouse, brown trousers, boots and necklace transfer, but the brown shoulder bag from the reference is absent.",
+        "poseCompliance": "Floor seating with both legs extending diagonally, one supporting hand and one hand on hip follows the reference.",
+        "artifacts": "Complete seated figure and boots remain within frame, without an obvious anatomy or compositing defect."
+      }
+    },
+    {
+      "id": "winter-layers",
+      "status": "passed",
+      "publication": "approved",
+      "scores": {
+        "personConsistency": 2,
+        "garmentFidelity": 2,
+        "poseCompliance": 2,
+        "artifacts": 2
+      },
+      "observations": {
+        "personConsistency": "Visible face, curly hair, skin tone and adult proportions remain consistent in the over-shoulder view.",
+        "garmentFidelity": "Fur jacket, visible knit collar/cuffs, green corduroy skirt and beret, brown boots and buckle bag are present. Back/side framing occludes sweater and skirt fronts; this case does not establish their front-detail fidelity.",
+        "poseCompliance": "Back-facing three-quarter stance and head turned over the shoulder follow the reference.",
+        "artifacts": "Arms, hands and feet are complete, with plausible layering and ground contact."
+      }
+    },
+    {
+      "id": "floral-walking",
+      "status": "failed",
+      "publication": "local-only",
+      "scores": {
+        "personConsistency": 2,
+        "garmentFidelity": 2,
+        "poseCompliance": 1,
+        "artifacts": 2
+      },
+      "observations": {
+        "personConsistency": "Face, short curly hair and skin tone remain recognizable as the synthetic input.",
+        "garmentFidelity": "Mint floral dress, ivory cardigan, bow bag, necklace, socks and sandals are retained.",
+        "poseCompliance": "Walking is present, but one hand is raised to the chest to grip the bag instead of hanging beside the hips; the near/far forward leg relationship also differs from the front-depth reference.",
+        "artifacts": "No obvious anatomy, garment compositing or framing failure is visible."
+      }
+    },
+    {
+      "id": "frill-squatting",
+      "status": "failed",
+      "publication": "local-only",
+      "scores": {
+        "personConsistency": 2,
+        "garmentFidelity": 1,
+        "poseCompliance": 2,
+        "artifacts": 2
+      },
+      "observations": {
+        "personConsistency": "Recognizable facial structure, short curly hair and skin tone match the synthetic input.",
+        "garmentFidelity": "Black bow/frill dress, lace socks, sandals and necklace appear, but the black bow bag is missing.",
+        "poseCompliance": "Open-knee squat with both hands on knees and supported feet follows the reference structure.",
+        "artifacts": "Hands, knees and shoes remain fully framed and anatomically plausible; fabric bunching follows the squat."
+      }
+    }
+  ],
+  "verification": {
+    "independentVisualInspection": "All six outputs viewed at full size with synthetic input and corresponding clothing/pose references.",
+    "browser": {
+      "passed": 3,
+      "log": "/tmp/bloom-eval-live-browser.log",
+      "viewports": [390, 1440],
+      "checks": [
+        "Every published manifest, person, output and reference is served with the exact reviewed bytes and SHA-256.",
+        "Every actual published case can be selected and its output decodes.",
+        "Case action retains the uploaded person and selects the exact clothing/pose IDs.",
+        "No provider request occurs while browsing or applying cases.",
+        "No horizontal document overflow at 390px or 1440px."
+      ],
+      "screenshots": [
+        "output/qa/tryon-evaluation/cases-1440.png",
+        "output/qa/tryon-evaluation/cases-1440-output.png",
+        "output/qa/tryon-evaluation/cases-390.png",
+        "output/qa/tryon-evaluation/cases-390-output.png"
+      ]
+    },
+    "scopeLimitation": "One synthetic adult and six selected combinations do not establish general try-on accuracy.",
+    "visualUiReview": "Viewed fresh 1440px overview and 390px actual-output screenshots; synthetic input, clothing, pose and output render with whole image framing. Mobile has one-column input/output with side-by-side reference thumbnails.",
+    "fullUnit": {
+      "files": 150,
+      "passed": 953
+    },
+    "workflowRegressionsPassed": 17,
+    "sourceAndBuiltCaseGuards": "passed: one reviewed manifest, three cases"
+  }
+}

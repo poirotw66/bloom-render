@@ -5,6 +5,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { TRYON_MATERIALS } from '../../constants/tryOnMaterials';
 import { groupMaterials } from '../../constants/materialGroups';
+import { recordMaterialUse, clearRecentMaterials } from '../../utils/materialPreferences';
 import TryOnMaterialPicker from './TryOnMaterialPicker';
 
 vi.mock('../../constants/tryOnMaterials', async (importOriginal) => {
@@ -41,7 +42,10 @@ describe('TryOnMaterialPicker', () => {
     mount();
     fireEvent.click(screen.getByRole('button', { name: 'Pose' }));
     expect(screen.getAllByRole('button', { name: /^Select / })).toHaveLength(
-      groupMaterials(TRYON_MATERIALS.filter((material) => material.role === 'pose')).length,
+      Math.min(
+        24,
+        groupMaterials(TRYON_MATERIALS.filter((material) => material.role === 'pose')).length,
+      ),
     );
     expect(screen.queryByRole('button', { name: 'Select Oxford shirt' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'All' }));
@@ -56,7 +60,7 @@ describe('TryOnMaterialPicker', () => {
       'true',
     );
     expect(screen.getAllByRole('button', { name: /^Select / })).toHaveLength(
-      TRYON_MATERIALS.filter((material) => material.role === 'clothing').length,
+      Math.min(24, TRYON_MATERIALS.filter((material) => material.role === 'clothing').length),
     );
     expect(screen.queryByRole('button', { name: 'Select Relaxed front' })).toBeNull();
   });
@@ -178,4 +182,15 @@ describe('TryOnMaterialPicker', () => {
       screen.getByTestId('tryon-material-seated-study-back-depth').getAttribute('aria-pressed'),
     ).toBe('true');
   });
+});
+
+it('keeps recent references newest first while an older reference is selected', () => {
+  clearRecentMaterials();
+  recordMaterialUse('white-oxford-shirt');
+  recordMaterialUse('navy-tailored-jacket');
+  mount({ selectedIds: ['white-oxford-shirt'] });
+  fireEvent.click(screen.getByTestId('materials-recent-filter'));
+  expect(
+    screen.getAllByTestId(/^tryon-material-/).map((button) => button.getAttribute('data-testid')),
+  ).toEqual(['tryon-material-navy-tailored-jacket', 'tryon-material-white-oxford-shirt']);
 });

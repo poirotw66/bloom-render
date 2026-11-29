@@ -6,9 +6,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/check-material-sources.mjs && vite build && node scripts/emit-route-html.mjs && node scripts/check-material-sources.mjs --built && node scripts/check-bundle-budget.mjs && node scripts/check-static-asset-budget.mjs",
+    "build": "npm run check:facets && node scripts/check-tryon-evaluation.mjs && node scripts/check-material-sources.mjs && vite build && node scripts/emit-route-html.mjs && node scripts/check-tryon-evaluation.mjs --built && node scripts/check-material-sources.mjs --built && node scripts/check-bundle-budget.mjs && node scripts/check-static-asset-budget.mjs",
     "check:bundle": "node scripts/check-bundle-budget.mjs && node scripts/check-bundle-size.mjs",
-    "build:analyze": "node scripts/check-material-sources.mjs && ANALYZE=true vite build && node scripts/emit-route-html.mjs && node scripts/check-material-sources.mjs --built && node scripts/check-bundle-budget.mjs",
+    "build:analyze": "npm run check:facets && node scripts/check-tryon-evaluation.mjs && node scripts/check-material-sources.mjs && ANALYZE=true vite build && node scripts/emit-route-html.mjs && node scripts/check-tryon-evaluation.mjs --built && node scripts/check-material-sources.mjs --built && node scripts/check-bundle-budget.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "test": "vitest run",
@@ -21,7 +21,10 @@
     "typecheck": "tsc --noEmit",
     "mcp": "node mcp/server.mjs",
     "check:csp": "node scripts/check-material-sources.mjs",
-    "check:csp:built": "node scripts/check-material-sources.mjs --built"
+    "check:csp:built": "node scripts/check-material-sources.mjs --built",
+    "materials:facets": "node scripts/generate-clothing-discovery.mjs",
+    "check:facets": "node scripts/generate-clothing-discovery.mjs --check",
+    "check:tryon-evaluation": "node scripts/check-tryon-evaluation.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.10.0",

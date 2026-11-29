@@ -1,29 +1,48 @@
-# Generated clothing references
+# Clothing references
 
-The first batch contains twelve AI-generated flat lays: six tops, three pairs
-of trousers, one skirt and two outerwear pieces. The 2026-11-28 reference batch
-adds 36 garments; see [the batch record](GENERATED_REFERENCES.md). Each is an unbranded single garment
-on a neutral background, generated from text without input photographs.
+The catalog contains 1,292 clothing references: three original SVG
+illustrations, 75 AI-generated main-garment references and 1,214 AI-generated
+coordinated garment sets. Main-garment references may include accessories.
+Coordinated sets include complete outfits as well as underwear and loungewear
+sets; these are not interchangeable single garments.
 
-The public source record is
+The first twelve generated garments are recorded in
 [`clothing-generation-manifest.json`](../public/images/tryon-materials/clothing-generation-manifest.json).
-It preserves the exact generation prompts, requested OpenAI model
-`gpt-image-2.6-sunburst`, 1024×1024 medium-quality PNG settings, and SHA-256 values
-of the shipped files. Generation used the imagegen skill's bundled API CLI.
-The original outputs are retained locally in `output/imagegen/clothing-final/`;
-that folder and the private budget ledger are ignored by Git.
+The earlier 60-image batch adds 36 garments and 24 poses. The completed
+1,000-subject target adds 902 outfits and 74 new poses; its other 24 poses came
+from that earlier batch. See [the complete generation record](GENERATED_REFERENCES.md)
+and [progress data](reference-generation-progress.json).
 
-The catalog's `prompt` describes the garment for try-on. It deliberately omits
-the flat-lay generation instructions, so applying the reference does not ask the
-try-on provider to generate another product photograph.
+The approved 166-subject continuation adds 166 complete outfits. Its nine
+`remaining-166-batch-*-manifest.json` files preserve the same prompt, settings,
+reviewed image and original PNG provenance as the first target.
 
-These entries use `LicenseRef-AI-Generated` and link to their manifest. They are
-distinct from the original CC0 SVG illustrations and deterministic 3D mannequin
-references. See the directory's [use statement](../public/images/tryon-materials/LICENSE.txt).
-No PoseWear images, user portraits or prior private try-on results are included.
+Each generated clothing image came from original generic text without input
+photographs, real models or PoseWear gallery images. The public manifests
+preserve the requested `gpt-image-2.6-sunburst` model, generation settings, exact
+prompt and image hashes. Existing single garments ship as their original PNGs.
+New target outfits ship as reviewed WebPs with an original PNG parent hash.
+All original PNGs and private billing ledgers remain in ignored local archives.
 
-`npm run check:csp` checks both batches against their reviewed ID/metadata registries, generation settings,
-manifest identity, image dimensions and hashes. The complete build repeats these
-checks against `dist/`. Removing a registered garment, dropping its AI label,
-changing image bytes or omitting the manifest fails validation. These checks
-verify provenance and shipped files; they do not claim deterministic AI output.
+Catalog try-on prompts describe the intended cut, fabric, color and layering.
+They omit the flat-lay generation instructions, so applying a reference asks for
+an outfit on the uploaded person rather than another product photograph.
+
+Generated images use `LicenseRef-AI-Generated`, distinct from the original CC0
+SVG and deterministic 3D studies. The directory's
+[use statement](../public/images/tryon-materials/LICENSE.txt) describes the scope.
+No user portraits or prior private try-on results are included.
+
+`npm run check:csp` checks every reviewed generation batch against its trusted
+ID/role registry, settings, dimensions and hashes. The production build repeats
+those checks against `dist/`. Removing registered items, dropping AI provenance,
+changing bytes or omitting a manifest fails validation. Asset checks do not
+establish actual try-on quality; the [evaluation procedure](TRYON_EVALUATION.md)
+records that separately.
+
+The approved 271-image continuation has integrated 173 clothing references and
+51 poses. Its clothing references add 146 coordinated sets and 27 main garments
+(11 shorts, six robes, seven dresses and three skirts). Accessories alone do not
+make a complete outfit, so these main garments use their corresponding catalog
+categories. Remaining generation is stopped by the API account's exhausted
+credit balance; see [the continuation record](qa/remaining-271-review.json).

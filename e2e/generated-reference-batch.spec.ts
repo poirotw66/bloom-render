@@ -52,7 +52,7 @@ for (const [posture, , id] of [
     await page.getByRole('combobox', { name: 'Material type', exact: true }).selectOption('pose');
     await page.getByRole('combobox', { name: 'Posture', exact: true }).selectOption(posture);
     const count = catalog.filter((item) => item.pose?.posture === posture).length;
-    await expect(page.locator('article[data-material-group]')).toHaveCount(count);
+    await expect(page.locator('article[data-material-group]')).toHaveCount(Math.min(count, 24));
     await page.goto(`/materials/${id}`);
     await expect(page.getByTestId('pose-view-select')).toHaveCount(0);
     await expect(page.getByTestId('pose-representation-select')).toHaveCount(0);
@@ -74,6 +74,8 @@ for (const [posture, , id] of [
 for (const [label, ids] of [
   ['original PNG', ['navy-wrap-dress', 'pose-full-single-p061']],
   ['WebP outfit and pose', ['outfit-spr-0032', 'pose-full-single-p018']],
+  ['166-item continuation outfit and pose', ['outfit-win-0260', 'pose-full-single-p018']],
+  ['271-item continuation garment and pose', ['outfit-sxy-0016', 'pose-full-sexy-p001']],
 ] as const) {
   test(`${label} references preserve exact input bytes through try-on and replay`, async ({
     page,

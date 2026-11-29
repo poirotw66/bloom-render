@@ -1,7 +1,7 @@
 {
   "v": 1,
-  "updatedOn": "2026-11-28",
-  "status": "target-1000-complete",
+  "updatedOn": "2026-11-29",
+  "status": "remaining-271-blocked-credit-balance",
   "procedure": [
     "盤點與去重",
     "列出項目、來源與費用",
@@ -18,10 +18,13 @@
     "poseViews": 1439,
     "localCsv": "output/imagegen/asset-plan-2026-11-28/complete-source-inventory.csv",
     "coverageCounts": {
-      "本輪單一機位已完成": 98,
-      "未排程，需另行審核": 529,
-      "整套原創服裝已完成": 902,
-      "待排程": 166
+      "本輪單一機位已完成": 149,
+      "未排程，需另行審核": 258,
+      "271續補：待修正": 1,
+      "271續補：待補充API餘額": 45,
+      "271續補：API拒絕，未重試": 1,
+      "整套原創服裝已完成": 1068,
+      "原創服裝參考已完成": 173
     },
     "note": "來源整套服裝與我們生成的單件服裝不是一對一關係。不得用1695減60宣稱剩餘1635項。"
   },
@@ -575,5 +578,45 @@
       "legacyPublicImages": "unchanged"
     },
     "apiLogicalAttempts": 1000
+  },
+  "continuation": {
+    "subjects": 166,
+    "kind": "clothing",
+    "state": "complete",
+    "paidApiCalls": 166,
+    "proposedBudgetLimitUsd": 15,
+    "localReviewCsv": "output/imagegen/remaining-166-2026-11-29/remaining-166.csv",
+    "localPlan": "output/imagegen/remaining-166-2026-11-29/plan.json",
+    "afterCompletionSourceSubjects": 1166,
+    "separateTopicReview": 529,
+    "alreadyIntegrated": 166,
+    "pendingGeneration": 0,
+    "approvedBudgetLimitUsd": 15,
+    "originalArchive": "output/imagegen/remaining-166-2026-11-29/selected",
+    "websiteFormat": "1024px WebP quality95, lossless fallback if fidelity below38dB",
+    "approvedBudgetUsd": 15
+  },
+  "continuation271": {
+    "subjects": 271,
+    "kind": "mixed",
+    "state": "blocked-credit-balance",
+    "alreadyIntegrated": 224,
+    "pendingGeneration": 45,
+    "approvedBudgetUsd": 20,
+    "poseSubjects": 60,
+    "clothingSubjects": 211,
+    "localPlan": "output/imagegen/remaining-271-2026-11-29/plan.json",
+    "originalArchive": "output/imagegen/remaining-271-2026-11-29/selected",
+    "separateReuseReview": 130,
+    "separateScopeReview": 128,
+    "approvedBudgetLimitUsd": 20,
+    "localReviewCsv": "output/imagegen/remaining-271-2026-11-29/remaining-271.csv",
+    "websiteFormat": "1024px WebP quality95, lossless fallback if fidelity below38dB",
+    "remaining": 47,
+    "needsCorrection": 1,
+    "apiBlocked": 1,
+    "apiLogicalAttempts": 258,
+    "sdkRetryEvents": 54,
+    "actualBilledUsd": null
   }
 }

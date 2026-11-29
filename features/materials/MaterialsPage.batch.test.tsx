@@ -18,13 +18,16 @@ vi.mock('../../constants/tryOnMaterials', async (importOriginal) => {
 
 beforeEach(() => {
   localStorage.clear();
+  sessionStorage.removeItem('bloom_material_browser');
   localStorage.setItem('bloom_language', 'en');
 });
 afterEach(cleanup);
-const visibleCount = groupMaterials(TRYON_MATERIALS).length;
-const clothingIds = TRYON_MATERIALS.filter((material) => material.role === 'clothing').map(
-  (material) => material.id,
-);
+const pageGroups = groupMaterials(TRYON_MATERIALS).slice(0, 24);
+const visibleCount = pageGroups.length;
+const clothingIds = pageGroups
+  .map((group) => group.materials[0])
+  .filter((material) => material.role === 'clothing')
+  .map((material) => material.id);
 function openBatch() {
   const view = render(
     <MemoryRouter>
@@ -97,5 +100,25 @@ describe('material catalog batch operations', () => {
     fireEvent.click(bar().getByRole('button', { name: 'Add selected to basket' }));
     expect(bar().getByText('2 selected')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Material basket (0)' })).toBeTruthy();
+  });
+});
+
+describe('batch selection across pages', () => {
+  it('retains earlier page selections and select visible adds only the current page', () => {
+    openBatch();
+    fireEvent.click(screen.getByTestId('material-batch-toggle-white-oxford-shirt'));
+    fireEvent.click(screen.getAllByRole('button', { name: 'Next page' })[0]);
+    const next = screen.getAllByTestId(/^material-batch-toggle-/)[0];
+    const id = next.getAttribute('data-testid')!;
+    fireEvent.click(next);
+    expect(bar().getByText('2 selected')).toBeTruthy();
+    fireEvent.click(screen.getAllByRole('button', { name: 'Previous page' })[0]);
+    expect(
+      screen.getByTestId('material-batch-toggle-white-oxford-shirt').getAttribute('aria-pressed'),
+    ).toBe('true');
+    fireEvent.click(screen.getAllByRole('button', { name: 'Next page' })[0]);
+    expect(screen.getByTestId(id).getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(bar().getByRole('button', { name: 'Select visible' }));
+    expect(bar().getByText('25 selected')).toBeTruthy();
   });
 });

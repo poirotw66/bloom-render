@@ -1,0 +1,178 @@
+{
+  "v": 1,
+  "kind": "synthetic-tryon-evaluation",
+  "model": "gpt-image-2.6-sunburst",
+  "settings": {
+    "size": "1024x1024",
+    "quality": "auto",
+    "n": 1,
+    "outputFormat": "png"
+  },
+  "person": {
+    "image": "examples/tryon-evaluation-2026-11-29/synthetic-person.png",
+    "sha256": "76cac4febd56fc8f32328a7c24688b96afbf6c4ff1c44b22c20581be533909a4",
+    "synthetic": true,
+    "prompt": "Create one original photorealistic full-body studio photograph of a fictional adult woman aged about 30, with medium brown skin, an oval face, dark brown eyes and short curly dark hair. She is wearing a plain opaque neutral gray crew-neck long-sleeve shirt, straight gray trousers and plain gray flat shoes. Relaxed front-facing standing posture, arms slightly away from torso, hands and both feet fully visible, entire figure well inside the frame with generous margin. Warm off-white seamless studio background, soft even lighting, clear recognizable face and natural adult body proportions. Square composition. Entirely invented person, do not resemble any real individual or celebrity. No text, watermark, brand marks, jewelry, collage or other people."
+  },
+  "cases": [
+    {
+      "id": "spring-layers",
+      "title": "Spring layers",
+      "titleZh": "春季外套與短裙",
+      "materialIds": ["outfit-spr-0001", "pose-full-single-p018"],
+      "references": [
+        {
+          "id": "outfit-spr-0001",
+          "role": "clothing",
+          "image": "images/tryon-materials/outfit-spr-0001.webp",
+          "sha256": "12ccd8afd1b816ef45c283cd5c0a337f6cbd93d37502ca62d18d59ca0572a534",
+          "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/target-1000-batch-005-manifest.json",
+          "license": "LicenseRef-AI-Generated"
+        },
+        {
+          "id": "pose-full-single-p018",
+          "role": "pose",
+          "image": "images/tryon-materials/pose-full-single-p018.webp",
+          "sha256": "8768357c186567f9add8bb71f2aa069ca65196af25dab5174536fc522c496ff0",
+          "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/target-1000-batch-001-manifest.json",
+          "license": "LicenseRef-AI-Generated"
+        }
+      ],
+      "output": {
+        "image": "examples/tryon-evaluation-2026-11-29/spring-layers.png",
+        "sha256": "4b08990a2235b1e8fd0439c316c594821454aaf3aca682f12e2efd72b3011e9e"
+      },
+      "review": {
+        "id": "spring-layers",
+        "status": "passed",
+        "publication": "approved",
+        "outputSha256": "4b08990a2235b1e8fd0439c316c594821454aaf3aca682f12e2efd72b3011e9e",
+        "personConsistency": {
+          "score": 2,
+          "notes": "Recognizable face, skin tone and short curly hair match the newly generated synthetic adult."
+        },
+        "garmentFidelity": {
+          "score": 2,
+          "notes": "Ivory ruffled knit, open long coat, denim mini skirt, ivory socks and white sneakers are present with coherent layering."
+        },
+        "poseCompliance": {
+          "score": 2,
+          "notes": "Both hands rest on hips; standing weight distribution, limb positions and three-quarter framing follow the pose reference."
+        },
+        "artifacts": {
+          "score": 2,
+          "notes": "Full figure, hands and shoes are inside the frame; no obvious anatomy, fabric or compositing defect."
+        },
+        "reviewer": "Codex visual inspection; independently cross-checked by tryon_case_integration",
+        "reviewedAt": "2026-11-28T16:35:44.406633+00:00"
+      },
+      "prompt": "Create one photorealistic virtual try-on photograph using the supplied reference images.\n\nRequirements (MUST follow):\nImage 1 is the person. Preserve their recognizable face, identity, skin tone, age and body proportions.\nImages 2 through 2 are clothing references. Transfer their cut, color, fabric, pattern and layering to the person. Combine the garments into one outfit; do not copy mannequins or reference backgrounds.\nImage 3 is the pose reference. Use this image only for body posture, weight distribution, limb placement and camera angle. Do not copy its identity, clothing, guide lines or background. Reference description: Follow this pose: standing, hands on hips. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.\nPose and camera: posture=standing; view=three-quarter; cameraHeight=eye-level; framing=full-body. Follow the reference perspective and framing; do not invent a different camera angle.\nKeep the original background, framing and environmental lighting from image 1.\nFollow the pose reference; it takes precedence over the original body posture.\nrealistic, photorealistic, looks like a real photo, not stylized, not artistic, not a painting, not an illustration; high quality, sharp focus, detailed, professional photography. Keep fabric folds, fit, shadows and anatomy natural.\n\nGuidelines:\n- preserve identity, same face, same person, same facial structure, no face change, no age change, no gender change\n- Each reference controls only its declared role. Identity always comes from image 1.\n- Output one image only, without text, watermarks, guide lines or borders.\n\nReturn ONLY the final image."
+    },
+    {
+      "id": "summer-walking",
+      "title": "Summer trousers in motion",
+      "titleZh": "夏季褲裝與走姿",
+      "materialIds": ["outfit-sum-0001", "walking-study-three-quarter-lineart"],
+      "references": [
+        {
+          "id": "outfit-sum-0001",
+          "role": "clothing",
+          "image": "images/tryon-materials/outfit-sum-0001.webp",
+          "sha256": "9fc3638c949bb08d1cb65144a2007bde831065d410fd34931de523bcf365ccd1",
+          "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/target-1000-batch-028-manifest.json",
+          "license": "LicenseRef-AI-Generated"
+        },
+        {
+          "id": "walking-study-three-quarter-lineart",
+          "role": "pose",
+          "image": "images/tryon-materials/walking-study-three-quarter-lineart.png",
+          "sha256": "7277632b68f34239c26c953b01267c249ca21692a4037b1eb75f62fcbef7eba2",
+          "source": "https://github.com/poirotw66/bloom-render/tree/main/public/images/tryon-materials",
+          "license": "CC0-1.0"
+        }
+      ],
+      "output": {
+        "image": "examples/tryon-evaluation-2026-11-29/summer-walking.png",
+        "sha256": "e4adbb7c7eb43ad66ea307f192313af09544f6990507e950405b758be597606d"
+      },
+      "review": {
+        "id": "summer-walking",
+        "status": "passed",
+        "publication": "approved",
+        "outputSha256": "e4adbb7c7eb43ad66ea307f192313af09544f6990507e950405b758be597606d",
+        "personConsistency": {
+          "score": 2,
+          "notes": "The same synthetic adult face, curly hair and skin tone are recognizable after the turn."
+        },
+        "garmentFidelity": {
+          "score": 2,
+          "notes": "White shirt, golden-yellow wide trousers, white sneakers, woven shoulder bag and gold necklace are retained."
+        },
+        "poseCompliance": {
+          "score": 2,
+          "notes": "Three-quarter walking stride, forward leg, rear support and arm placement follow the line-art reference."
+        },
+        "artifacts": {
+          "score": 2,
+          "notes": "Both shoes and hands are complete, with plausible ground contact and fabric drape."
+        },
+        "reviewer": "Codex visual inspection; independently cross-checked by tryon_case_integration",
+        "reviewedAt": "2026-11-28T16:35:44.406633+00:00"
+      },
+      "prompt": "Create one photorealistic virtual try-on photograph using the supplied reference images.\n\nRequirements (MUST follow):\nImage 1 is the person. Preserve their recognizable face, identity, skin tone, age and body proportions.\nImages 2 through 2 are clothing references. Transfer their cut, color, fabric, pattern and layering to the person. Combine the garments into one outfit; do not copy mannequins or reference backgrounds.\nImage 3 is the pose reference. Use this image only for body posture, weight distribution, limb placement and camera angle. Do not copy its identity, clothing, guide lines or background. Reference description: Single full-body walking pose with right leg forward, left foot lifted, and arms swinging opposite the legs, three-quarter camera view. Use the mannequin only as a structural pose and camera reference; preserve the person identity and clothing references.\nPose and camera: posture=walking; view=three-quarter; cameraHeight=eye-level; framing=full-body. Follow the reference perspective and framing; do not invent a different camera angle.\nReference representation=lineart. Use this line-art reference only for pose, silhouette and limb structure; do not transfer its mannequin appearance, line style or clothing. Follow this one camera view; do not create a multi-view sheet or multiple panels.\nKeep the original background, framing and environmental lighting from image 1.\nFollow the pose reference; it takes precedence over the original body posture.\nrealistic, photorealistic, looks like a real photo, not stylized, not artistic, not a painting, not an illustration; high quality, sharp focus, detailed, professional photography. Keep fabric folds, fit, shadows and anatomy natural.\n\nGuidelines:\n- preserve identity, same face, same person, same facial structure, no face change, no age change, no gender change\n- Each reference controls only its declared role. Identity always comes from image 1.\n- Output one image only, without text, watermarks, guide lines or borders.\n\nReturn ONLY the final image."
+    },
+    {
+      "id": "winter-layers",
+      "title": "Winter layers",
+      "titleZh": "冬季多層穿搭",
+      "materialIds": ["outfit-win-0001", "pose-full-single-p017"],
+      "references": [
+        {
+          "id": "outfit-win-0001",
+          "role": "clothing",
+          "image": "images/tryon-materials/outfit-win-0001.webp",
+          "sha256": "0d9ad2a5927fcff5732f62e1138cc841475f463635fb6738e30e41dc77238ab3",
+          "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/target-1000-batch-005-manifest.json",
+          "license": "LicenseRef-AI-Generated"
+        },
+        {
+          "id": "pose-full-single-p017",
+          "role": "pose",
+          "image": "images/tryon-materials/pose-full-single-p017.png",
+          "sha256": "0553e9fc1fed181a77ea356cf750f72f882a43b8a3f9fdf57349345b225e0b01",
+          "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/reference-generation-2026-11-28-manifest.json",
+          "license": "LicenseRef-AI-Generated"
+        }
+      ],
+      "output": {
+        "image": "examples/tryon-evaluation-2026-11-29/winter-layers.png",
+        "sha256": "0f90c0900b3cbdecae1f9d02548302360babb3e9a2859bf4e380964ca9066421"
+      },
+      "review": {
+        "id": "winter-layers",
+        "status": "passed",
+        "publication": "approved",
+        "outputSha256": "0f90c0900b3cbdecae1f9d02548302360babb3e9a2859bf4e380964ca9066421",
+        "personConsistency": {
+          "score": 2,
+          "notes": "Visible face, curly hair, skin tone and adult proportions remain consistent in the over-shoulder view."
+        },
+        "garmentFidelity": {
+          "score": 2,
+          "notes": "Fur jacket, visible knit collar/cuffs, green corduroy skirt and beret, brown boots and buckle bag are present. Back/side framing occludes sweater and skirt fronts; this case does not establish their front-detail fidelity."
+        },
+        "poseCompliance": {
+          "score": 2,
+          "notes": "Back-facing three-quarter stance and head turned over the shoulder follow the reference."
+        },
+        "artifacts": {
+          "score": 2,
+          "notes": "Arms, hands and feet are complete, with plausible layering and ground contact."
+        },
+        "reviewer": "Codex visual inspection; independently cross-checked by tryon_case_integration",
+        "reviewedAt": "2026-11-28T16:35:44.406633+00:00"
+      },
+      "prompt": "Create one photorealistic virtual try-on photograph using the supplied reference images.\n\nRequirements (MUST follow):\nImage 1 is the person. Preserve their recognizable face, identity, skin tone, age and body proportions.\nImages 2 through 2 are clothing references. Transfer their cut, color, fabric, pattern and layering to the person. Combine the garments into one outfit; do not copy mannequins or reference backgrounds.\nImage 3 is the pose reference. Use this image only for body posture, weight distribution, limb placement and camera angle. Do not copy its identity, clothing, guide lines or background. Reference description: Follow this pose: a standing mannequin turned three-quarter away, looking back over one shoulder. Use only the pose, silhouette and limb structure; do not transfer mannequin appearance, bodysuit, material or rendering style. This is a single-view visual pose reference, not measured depth. Do not create multiple panels.\nPose and camera: posture=standing; view=three-quarter; cameraHeight=eye-level; framing=full-body. Follow the reference perspective and framing; do not invent a different camera angle.\nKeep the original background, framing and environmental lighting from image 1.\nFollow the pose reference; it takes precedence over the original body posture.\nrealistic, photorealistic, looks like a real photo, not stylized, not artistic, not a painting, not an illustration; high quality, sharp focus, detailed, professional photography. Keep fabric folds, fit, shadows and anatomy natural.\n\nGuidelines:\n- preserve identity, same face, same person, same facial structure, no face change, no age change, no gender change\n- Each reference controls only its declared role. Identity always comes from image 1.\n- Output one image only, without text, watermarks, guide lines or borders.\n\nReturn ONLY the final image."
+    }
+  ]
+}

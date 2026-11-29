@@ -35,6 +35,7 @@ vi.mock('../constants/tryOnMaterials', async (importOriginal) => {
 
 beforeEach(() => {
   localStorage.clear();
+  sessionStorage.removeItem('bloom_material_browser');
   localStorage.setItem('bloom_language', 'en');
 });
 
@@ -98,20 +99,33 @@ describe('pose material controls', () => {
     renderMaterials();
     fireEvent.click(screen.getByTestId('basket-add-pose-relaxed-front'));
     fireEvent.change(screen.getByLabelText('Material type'), { target: { value: 'pose' } });
-    expect(screen.getAllByTestId(/^basket-add-/)).toHaveLength(poseGroupCount);
+    expect(screen.getAllByTestId(/^basket-add-/)).toHaveLength(Math.min(24, poseGroupCount));
     fireEvent.change(screen.getByLabelText('Posture'), { target: { value: 'seated' } });
     fireEvent.change(screen.getByLabelText('View', { exact: true }), {
       target: { value: 'profile' },
     });
+    const profileIds = groupMaterials(
+      TRYON_MATERIALS.filter((material) =>
+        matchesPoseFilters(material, { posture: 'seated', view: 'profile' }),
+      ),
+    )
+      .slice(0, 24)
+      .map((group) => `basket-add-${group.materials[0].id}`);
     expect(
       screen.getAllByTestId(/^basket-add-/).map((button) => button.getAttribute('data-testid')),
-    ).toEqual(['basket-add-pose-seated-profile', 'basket-add-seated-study-profile-lineart']);
+    ).toEqual(profileIds);
     fireEvent.change(screen.getByLabelText('Reference representation'), {
       target: { value: 'seated-study-profile-depth' },
     });
     expect(
       screen.getAllByTestId(/^basket-add-/).map((button) => button.getAttribute('data-testid')),
-    ).toEqual(['basket-add-pose-seated-profile', 'basket-add-seated-study-profile-depth']);
+    ).toEqual(
+      profileIds.map((id) =>
+        id === 'basket-add-seated-study-profile-lineart'
+          ? 'basket-add-seated-study-profile-depth'
+          : id,
+      ),
+    );
     await waitFor(() =>
       expect(
         JSON.parse(localStorage.getItem(MATERIAL_BASKET_STORAGE_KEY)!).materialBasket.materialIds,
@@ -119,7 +133,7 @@ describe('pose material controls', () => {
     );
     fireEvent.change(screen.getByLabelText('Material type'), { target: { value: 'all' } });
     expect(screen.queryByLabelText('Posture')).toBeNull();
-    expect(screen.getAllByTestId(/^basket-add-/)).toHaveLength(allGroupCount);
+    expect(screen.getAllByTestId(/^basket-add-/)).toHaveLength(Math.min(24, allGroupCount));
     expect(screen.getByTestId('basket-add-pose-relaxed-front').getAttribute('aria-pressed')).toBe(
       'true',
     );
@@ -173,13 +187,13 @@ describe('pose material controls', () => {
     fireEvent.change(query, { target: { value: '四分之三側面' } });
     expect(
       screen.getAllByTestId(/^basket-add-/).map((button) => button.getAttribute('data-testid')),
-    ).toEqual(threeQuarterFaces.map((id) => `basket-add-${id}`));
+    ).toEqual(threeQuarterFaces.slice(0, 24).map((id) => `basket-add-${id}`));
     expect(screen.getByTestId('basket-add-pose-hand-on-hip')).toBeTruthy();
     fireEvent.change(query, { target: { value: 'ＴＨＲＥＥ－ＱＵＡＲＴＥＲ' } });
     expect(screen.getByTestId('basket-add-pose-hand-on-hip')).toBeTruthy();
     expect(
       screen.getAllByTestId(/^basket-add-/).map((button) => button.getAttribute('data-testid')),
-    ).toEqual(englishThreeQuarterFaces.map((id) => `basket-add-${id}`));
+    ).toEqual(englishThreeQuarterFaces.slice(0, 24).map((id) => `basket-add-${id}`));
     fireEvent.change(query, { target: { value: 'relaxed-standing' } });
     expect(screen.getAllByTestId(/^basket-add-/)).toHaveLength(1);
     expect(screen.getByTestId('basket-add-pose-relaxed-front')).toBeTruthy();
@@ -214,7 +228,7 @@ describe('pose material controls', () => {
 
   it('preserves selected references while the try-on picker filters and resets categories', async () => {
     renderPicker();
-    expect(screen.getAllByTestId(/^tryon-material-/)).toHaveLength(allGroupCount);
+    expect(screen.getAllByTestId(/^tryon-material-/)).toHaveLength(Math.min(24, allGroupCount));
     fireEvent.click(screen.getByRole('button', { name: 'Pose' }));
     fireEvent.change(screen.getByLabelText('View', { exact: true }), {
       target: { value: 'front' },
@@ -231,10 +245,10 @@ describe('pose material controls', () => {
     expect(
       screen.getByTestId('tryon-material-pose-relaxed-front').getAttribute('aria-pressed'),
     ).toBe('true');
-    expect(screen.getAllByTestId(/^tryon-material-/)).toHaveLength(allGroupCount);
+    expect(screen.getAllByTestId(/^tryon-material-/)).toHaveLength(Math.min(24, allGroupCount));
     fireEvent.click(screen.getByRole('button', { name: 'Pose' }));
     expect((screen.getByLabelText('View', { exact: true }) as HTMLSelectElement).value).toBe('');
-    expect(screen.getAllByTestId(/^tryon-material-/)).toHaveLength(poseGroupCount);
+    expect(screen.getAllByTestId(/^tryon-material-/)).toHaveLength(Math.min(24, poseGroupCount));
   });
 
   it('finds metadata text in the try-on reference picker without changing the selected reference', () => {
@@ -246,7 +260,7 @@ describe('pose material controls', () => {
     });
     expect(
       screen.getAllByTestId(/^tryon-material-/).map((button) => button.getAttribute('data-testid')),
-    ).toEqual(englishThreeQuarterFaces.map((id) => `tryon-material-${id}`));
+    ).toEqual(englishThreeQuarterFaces.slice(0, 24).map((id) => `tryon-material-${id}`));
     expect(screen.getByTestId('tryon-material-pose-hand-on-hip')).toBeTruthy();
   });
 

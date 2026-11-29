@@ -20,6 +20,13 @@ import {
   getClothingSearchText,
   matchesClothingCategory,
 } from '../../constants/clothingMetadata.mjs';
+import {
+  getClothingFacetSearchText,
+  matchesClothingFacets,
+} from '../../constants/clothingDiscovery.mjs';
+import { EMPTY_CLOTHING_FACETS } from '../../utils/materialBrowserState';
+import { useMaterialPagination } from '../../hooks/useMaterialPagination';
+import MaterialPagination from '../../components/MaterialPagination';
 import { matchesMaterialSearch } from '../../constants/materialSearch.mjs';
 
 export const REFERENCE_ROLE_LABELS: Record<TryOnReferenceRole, [string, string]> = {
@@ -52,6 +59,9 @@ export default function TryOnMaterialPicker({
   const [role, setRole] = useState<TryOnReferenceRole | 'all'>(initialRole);
   const [search, setSearch] = useState('');
   const [clothingCategory, setClothingCategory] = useState('');
+  const [clothingFacets, setClothingFacets] = useState(EMPTY_CLOTHING_FACETS);
+  const [variants, setVariants] = useState<Record<string, string>>({});
+  const [initialSelected] = useState(() => new Set(selectedIds));
   const preferences = useMaterialPreferences();
   const previousSelected = useRef(selectedIds);
   useEffect(() => {
@@ -82,7 +92,9 @@ export default function TryOnMaterialPicker({
       (collection !== 'favorites' || preferences.favoriteIds.includes(material.id)) &&
       (role === 'all' || material.role === role) &&
       (role !== 'pose' || matchesPoseFilters(material, poseFilters)) &&
-      (role !== 'clothing' || matchesClothingCategory(material, clothingCategory)) &&
+      (role !== 'clothing' ||
+        (matchesClothingCategory(material, clothingCategory) &&
+          matchesClothingFacets(material, clothingFacets))) &&
       matchesMaterialSearch(search, [
         material.title,
         material.titleZh,
@@ -90,7 +102,20 @@ export default function TryOnMaterialPicker({
         material.descriptionZh,
         getPoseSearchText(material),
         getClothingSearchText(material),
+        getClothingFacetSearchText(material),
       ]),
+  );
+
+  const groups = groupMaterials(materials);
+  if (collection === 'all')
+    groups.sort(
+      (a, b) =>
+        Number(b.materials.some((material) => initialSelected.has(material.id))) -
+        Number(a.materials.some((material) => initialSelected.has(material.id))),
+    );
+  const pagination = useMaterialPagination(
+    groups.length,
+    JSON.stringify([role, search, collection, clothingCategory, clothingFacets, poseFilters]),
   );
 
   const select = async (material: TryOnMaterial) => {
@@ -170,6 +195,7 @@ export default function TryOnMaterialPicker({
             onClick={() => {
               setRole(value);
               setClothingCategory('');
+              setClothingFacets(EMPTY_CLOTHING_FACETS);
               setPoseFilters({ posture: '', view: '' });
             }}
             className="tool-button tool-button-secondary"
@@ -181,7 +207,12 @@ export default function TryOnMaterialPicker({
       <MaterialCollectionFilters value={collection} onChange={setCollection} />
       {role === 'pose' && <PoseMaterialFilters value={poseFilters} onChange={setPoseFilters} />}
       {role === 'clothing' && (
-        <ClothingMaterialFilter value={clothingCategory} onChange={setClothingCategory} />
+        <ClothingMaterialFilter
+          value={clothingCategory}
+          onChange={setClothingCategory}
+          facets={clothingFacets}
+          onFacetsChange={setClothingFacets}
+        />
       )}
       {selectedPose && (
         <div className="tryon-selected-pose" data-testid="selected-pose-variants">
@@ -203,16 +234,18 @@ export default function TryOnMaterialPicker({
           className="tool-control"
         />
       </label>
-      <p className="material-browser-count" role="status">
-        {zh
-          ? `${groupMaterials(materials).length} 組素材`
-          : `${groupMaterials(materials).length} references`}
-      </p>
+      <MaterialPagination {...pagination} total={groups.length} onChange={pagination.setPage} />
       <div className="material-browser-grid material-browser-grid--picker">
-        {groupMaterials(materials).map((group) => (
+        {groups.slice(pagination.start, pagination.end).map((group) => (
           <MaterialGroupCard
             key={group.id}
             group={group}
+            displayedMaterial={group.materials.find(
+              (material) => material.id === variants[group.id],
+            )}
+            onVariantChange={(next) =>
+              setVariants((current) => ({ ...current, [group.id]: next.id }))
+            }
             selectedIds={selectedIds}
             onPreview={(material) => {
               recordMaterialUse(material.id);
@@ -263,6 +296,9 @@ export default function TryOnMaterialPicker({
           </MaterialGroupCard>
         ))}
       </div>
+      {pagination.pages > 1 && (
+        <MaterialPagination {...pagination} total={groups.length} onChange={pagination.setPage} />
+      )}
       {materials.length === 0 && (
         <div className="space-y-3">
           <p className="tryon-hint">{zh ? '沒有符合的素材。' : 'No matching references.'}</p>
@@ -273,6 +309,7 @@ export default function TryOnMaterialPicker({
               setSearch('');
               setCollection('all');
               setClothingCategory('');
+              setClothingFacets(EMPTY_CLOTHING_FACETS);
               setPoseFilters({ posture: '', view: '' });
             }}
           >

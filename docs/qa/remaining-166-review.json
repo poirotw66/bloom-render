@@ -1,0 +1,85 @@
+{
+  "newIntegrated": 166,
+  "sourceSubjectsComplete": 1166,
+  "catalogRows": 1278,
+  "baselineRowsAndImageBytesPreserved": 1112,
+  "originalPngsDecoded": 166,
+  "uniqueNewImages": 166,
+  "inventorySourceRowsPreserved": 1695,
+  "separateTopicReview": 529,
+  "estimatedAttemptUsd": 7.83854,
+  "budgetLimitUsd": 15,
+  "actualBilledUsd": null,
+  "updatedOn": "2026-11-29",
+  "state": "complete-reviewed-integrated-and-verified",
+  "generation": {
+    "mode": "Bundled imagegen API CLI, generate-batch",
+    "model": "gpt-image-2.6-sunburst",
+    "n": 1,
+    "size": "1024x1024",
+    "quality": "medium",
+    "outputFormat": "png",
+    "concurrency": 5,
+    "inputImages": 0,
+    "completedResponses": 166,
+    "sdkRetryEvents": 0
+  },
+  "topics": {
+    "spring": 13,
+    "summer": 54,
+    "autumn": 45,
+    "winter": 54
+  },
+  "distribution": {
+    "quality95Webp": 164,
+    "losslessWebp": 2,
+    "originalPngBytes": 269265054,
+    "websiteBytes": 38635102,
+    "minimumRecordedPsnrDb": 38.1825
+  },
+  "review": {
+    "visuallyInspected": 166,
+    "passed": 166,
+    "rejected": 0,
+    "scope": "Garment topic, complete framing, legible separated accessories, absence of people and branding; not a real try-on accuracy evaluation."
+  },
+  "preservation": {
+    "userPortraitsUsed": 0,
+    "upstreamImagesUsed": 0,
+    "previousCatalogRowsAndImageBytesUnchanged": 1112,
+    "sourceInventoryRowsAndOriginalResearchFieldsPreserved": 1695,
+    "mitNoticeUnchanged": true
+  },
+  "archives": {
+    "run": "output/imagegen/remaining-166-2026-11-29",
+    "originalPngs": "output/imagegen/remaining-166-2026-11-29/selected",
+    "promptsAndStatusCsv": "output/imagegen/remaining-166-2026-11-29/remaining-166.csv",
+    "inventory": "output/imagegen/asset-plan-2026-11-28/complete-source-inventory.csv",
+    "publicManifests": "public/images/tryon-materials/remaining-166-batch-*-manifest.json"
+  },
+  "billingNote": "Retry-aware estimate from the approved planning calculation, not actual invoiced usage. Actual API invoice is authoritative.",
+  "validation": {
+    "sourceAndBuiltAssets": "passed: 1854 catalog asset references",
+    "typecheck": "passed",
+    "lint": "passed",
+    "unit": {
+      "files": 150,
+      "passed": 953
+    },
+    "build": "passed",
+    "budget": {
+      "zhTwInitialGzipBytes": 164357,
+      "initialJsBudgetBytes": 179200,
+      "staticSiteBytes": 435442217,
+      "staticSiteBudgetBytes": 943718400
+    },
+    "browser": {
+      "passed": 33,
+      "providerRequests": "Mocked for workflow tests; no additional paid API calls.",
+      "newContinuationOutfit": "outfit-win-0260 exact WebP bytes preserved through try-on and history replay",
+      "viewports": [390, 1440]
+    },
+    "format": "passed",
+    "gitDiffCheck": "passed"
+  }
+}

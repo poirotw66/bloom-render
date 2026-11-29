@@ -7,3 +7,5 @@ const materials: TryOnMaterial[] = JSON.parse(
 );
 export const MATERIAL_GROUP_COUNT = groupMaterials(materials).length;
 export const MATERIAL_CLOTHING_COUNT = materials.filter((item) => item.role === 'clothing').length;
+export const getClothingCategoryCount = (category: string) =>
+  materials.filter((item) => item.clothing?.category === category).length;

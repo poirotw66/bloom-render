@@ -1,0 +1,83 @@
+{
+  "goal": "Make the 1,112-reference library easier to filter and browse without losing selections or return position.",
+  "dataShape": "Existing clothing category plus season/color/style/occasion filters. Paging stores filter identity and current page; browser session stores library filters, page, exact variants and detail return position.",
+  "pageSize": 24,
+  "behavior": [
+    "Both library and try-on picker render one bounded page.",
+    "Changing filters resets to page one; shrinking results clamps the page.",
+    "Basket and batch selections survive page changes.",
+    "Select visible adds the current page; changing filters prunes only references excluded by the complete filtered result set.",
+    "Pose views and representations remain exact across picker pages.",
+    "Previously selected references appear first when reopening the main picker; recent references retain newest-first order.",
+    "Library detail/back restores filters, page and scroll; reload restores session filters and page.",
+    "Extra facets use native disclosure with an active count; category remains immediately available.",
+    "Source season and occasion are advisory text metadata; included colors may belong to accessories. Unknown details remain unspecified.",
+    "Globally unavailable facet values are hidden. Single-page results omit disabled paging controls."
+  ],
+  "measurement": {
+    "surface": "/materials, all filters, production build, 1440x900, unchanged 1,112-row catalog",
+    "beforeRenderedCards": 1063,
+    "afterRenderedCards": 24,
+    "claim": "DOM card count only; no latency or speedup claim.",
+    "localArtifacts": [
+      "output/qa/material-discovery/baseline.json",
+      "output/qa/material-discovery/after.json"
+    ]
+  },
+  "verification": {
+    "browser": "12 passing clothing discovery and pagination cases; 4 new cases passed again after adding visible-image readiness checks.",
+    "unit": "32 targeted UI cases passed, plus a new recent-order regression case.",
+    "viewports": [320, 390, 768, 1440],
+    "checks": [
+      "Full-catalog compound source-season and accessory-inclusive color filtering",
+      "Keyboard paging",
+      "Cross-page basket and batch selection",
+      "Exact selected back/depth pose across pages",
+      "Detail return page, filters and scroll restoration",
+      "Mobile multi-page first image begins above 660px",
+      "44px paging controls and no horizontal overflow",
+      "Existing bloom/night/newyear accessibility checks at 390px and 1440px",
+      "Visible images decode before screenshots",
+      "Typecheck, scoped ESLint, build, CSP and bundle budgets"
+    ],
+    "localScreenshots": [
+      "output/qa/material-discovery/1440.png",
+      "output/qa/material-discovery/390.png",
+      "output/qa/material-discovery/390-default.png",
+      "output/qa/material-discovery/390-active-collapsed.png"
+    ],
+    "fullUnit": {
+      "files": 150,
+      "passed": 953
+    },
+    "workflowBrowser": 17,
+    "distinctBrowserCases": 32,
+    "caseBrowser": 3,
+    "discoveryBrowser": 12
+  },
+  "updatedAt": "2026-11-28T16:39:48.370897+00:00",
+  "evaluation": {
+    "state": "completed-reviewed-and-integrated",
+    "plannedResults": 6,
+    "syntheticInput": 1,
+    "paidApiCalls": 7,
+    "publicCases": 3,
+    "planCheck": "matches current app prompt/style/pose representation and input bytes",
+    "guards": [
+      "approved plan and actual prompt file equality",
+      "retry-aware spending reservation",
+      "synthetic adult input visual review before editing",
+      "hash-bound output review",
+      "trusted manifest and source/built asset SHA verification"
+    ],
+    "procedure": "docs/TRYON_EVALUATION.md",
+    "completedResults": 6,
+    "failedLocalOnly": 3,
+    "approvedBudgetLimitUsd": 3,
+    "estimatedPlanningAllowanceUsd": 1.75,
+    "actualBilledUsd": null,
+    "results": "docs/qa/tryon-evaluation-review.json",
+    "browserTestsPassed": 3,
+    "passed": 3
+  }
+}

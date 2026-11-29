@@ -1,0 +1,77 @@
+.tryon-evaluation {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.tryon-evaluation-heading h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.tryon-evaluation-heading p,
+.tryon-evaluation > p {
+  color: var(--tool-muted);
+  line-height: 1.6;
+}
+.tryon-evaluation label {
+  display: grid;
+  gap: 0.5rem;
+}
+.tryon-evaluation select {
+  min-height: 44px;
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid var(--tool-line);
+  border-radius: 0.5rem;
+  color: var(--tool-ink);
+  background: var(--tool-surface);
+}
+.tryon-evaluation-images {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.tryon-evaluation-images h3 {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.tryon-evaluation-images img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0.5rem;
+}
+.tryon-evaluation-references {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+.tryon-evaluation-references img {
+  max-height: 220px;
+}
+.tryon-evaluation details summary {
+  min-height: 44px;
+  cursor: pointer;
+  padding: 0.65rem 0;
+}
+.tryon-evaluation dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+}
+.tryon-evaluation dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  .tryon-evaluation-images {
+    grid-template-columns: 1fr;
+  }
+  .tryon-evaluation-references {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tryon-evaluation dl {
+    grid-template-columns: 1fr;
+  }
+}

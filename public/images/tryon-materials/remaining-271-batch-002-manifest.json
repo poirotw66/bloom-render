@@ -1,0 +1,160 @@
+{
+  "v": 1,
+  "kind": "ai-generated-reference-batch",
+  "license": "LicenseRef-AI-Generated",
+  "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-271-batch-002-manifest.json",
+  "provider": "OpenAI",
+  "model": "gpt-image-2.6-sunburst",
+  "generatedOn": "2026-11-29",
+  "inputImages": 0,
+  "distribution": {
+    "format": "webp",
+    "quality": 95,
+    "originalFormat": "png",
+    "losslessFallback": true
+  },
+  "settings": {
+    "n": 1,
+    "size": "1024x1024",
+    "quality": "medium",
+    "outputFormat": "png"
+  },
+  "subjectSource": {
+    "repository": "https://github.com/atuizz/posewear",
+    "use": "Text topic research only; no source image downloaded, supplied or copied."
+  },
+  "images": [
+    {
+      "id": "pose-full-sexy-p044",
+      "image": "images/tryon-materials/pose-full-sexy-p044.webp",
+      "role": "pose",
+      "prompt": "Create one original neutral anatomical pose study: kneeling, hand down to the side, body curved. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
+      "subjectSourceId": "full_sexy_P044",
+      "originalSha256": "00f77248b9b094d8cc1e64c93c20b88417af1db2e1686f1ed9ae303d9797f6e6",
+      "sha256": "49564f246869dc48860721c656249a96ca6aa12d762a41d90ce62e6008c44605",
+      "distributionPsnrDb": 46.4771,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "pose-full-sexy-p045",
+      "image": "images/tryon-materials/pose-full-sexy-p045.webp",
+      "role": "pose",
+      "prompt": "Create one original neutral anatomical pose study: kneeling, arching, one hand reaching to heel. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
+      "subjectSourceId": "full_sexy_P045",
+      "originalSha256": "82a1c819cf0ffdcd6188bc0817f449488c9e0010ed493312c7ca2b5f4d86a787",
+      "sha256": "1723a5900f28fe3e336bbcfb78e75fb7a002289b10dbe6bdb38bc146ca756623",
+      "distributionPsnrDb": 46.5827,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "pose-full-sexy-p047",
+      "image": "images/tryon-materials/pose-full-sexy-p047.webp",
+      "role": "pose",
+      "prompt": "Create one original neutral anatomical pose study: lying prone with chin in hands, both feet kicked up. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
+      "subjectSourceId": "full_sexy_P047",
+      "originalSha256": "f773c1a286d7f032ac9382ca48036bb711511e11086e83c6c7c68a2b1e0039eb",
+      "sha256": "17dddfc4f4caacfb4568c09e04c61b8008b57d561e21de7dc5ba349465a9e35a",
+      "distributionPsnrDb": 45.804,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "pose-full-sexy-p048",
+      "image": "images/tryon-materials/pose-full-sexy-p048.webp",
+      "role": "pose",
+      "prompt": "Create one original neutral anatomical pose study: lying prone, upper body raised in a deep backbend. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
+      "subjectSourceId": "full_sexy_P048",
+      "originalSha256": "8ca5d4b2713436cc8f2875b4356e22190672cde1729f86b5a0b242161078a913",
+      "sha256": "5325fd04d6292a26749a825bf2832772774e787f3703883a6fa3be7f83f7f16f",
+      "distributionPsnrDb": 47.0469,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "pose-full-sexy-p050",
+      "image": "images/tryon-materials/pose-full-sexy-p050.webp",
+      "role": "pose",
+      "prompt": "Create one original neutral anatomical pose study: lying on back, knees together tilted to one side. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
+      "subjectSourceId": "full_sexy_P050",
+      "originalSha256": "362e126ae7b65fc01ed05496b0e5e4c1f961222563034640b827bbd34986f0ca",
+      "sha256": "7651f7d5a875df5492c9f849ef42161a4422041eefa3f732d9b2bb490e7f0f77",
+      "distributionPsnrDb": 46.6891,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "pose-full-sexy-p052",
+      "image": "images/tryon-materials/pose-full-sexy-p052.webp",
+      "role": "pose",
+      "prompt": "Create one original neutral anatomical pose study: lying on side, arms overhead in an S-curve. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
+      "subjectSourceId": "full_sexy_P052",
+      "originalSha256": "55aee75693ca46984294f1b0ed2a027f4427ebdfeabdfbfda402aa96b4dc5776",
+      "sha256": "b279ed8581a2290f8cc82d9263e62daab7826c7dbcbb339c4241c17de63a4435",
+      "distributionPsnrDb": 47.7056,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "pose-full-sexy-p056",
+      "image": "images/tryon-materials/pose-full-sexy-p056.webp",
+      "role": "pose",
+      "prompt": "Create one original neutral anatomical pose study: lying on back, back arched, arms overhead. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
+      "subjectSourceId": "full_sexy_P056",
+      "originalSha256": "4726d150f55e19ba27bbbc8806d6db9cdbcca9d8d79a6667ebc1b7ba4cc2c52d",
+      "sha256": "b1a4893a1c754c645a8b4c03c8294c228063c89d869e1213c58423f70c56cc11",
+      "distributionPsnrDb": 46.9993,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "pose-full-sexy-p057",
+      "image": "images/tryon-materials/pose-full-sexy-p057.webp",
+      "role": "pose",
+      "prompt": "Create one original neutral anatomical pose study: lying prone looking back, one knee bent to the side. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
+      "subjectSourceId": "full_sexy_P057",
+      "originalSha256": "46fc09798a927a06083a1688aa0ba9e4dfdc015b9e8d8ab7401f3f86cae8ef03",
+      "sha256": "397866b9350b1ccd8d63b82ec92ce58f97a4a4847b1af341a72e4d78e57503a1",
+      "distributionPsnrDb": 46.7798,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "pose-full-sexy-p058",
+      "image": "images/tryon-materials/pose-full-sexy-p058.webp",
+      "role": "pose",
+      "prompt": "Create one original neutral anatomical pose study: lying on side, top leg raised high, holding ankle. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
+      "subjectSourceId": "full_sexy_P058",
+      "originalSha256": "ce2e82e4308ba437030f15e0bbb3e59ae67fb62aeb95f3ffdf9202790277d93f",
+      "sha256": "cc4a45854040b1e4feeeaf71235397c249b4347ea885191aa5109e460e81a5d4",
+      "distributionPsnrDb": 46.6679,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "pose-full-sexy-p059",
+      "image": "images/tryon-materials/pose-full-sexy-p059.webp",
+      "role": "pose",
+      "prompt": "Create one original neutral anatomical pose study: lying on back, knees up, one arm overhead. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
+      "subjectSourceId": "full_sexy_P059",
+      "originalSha256": "7d1672dc331b2841d7655dff8cc08d6f506e3ceb7ad2408284c1df88b0a56c64",
+      "sha256": "f90d6b94f42bf958bdfda1cd9fda59570de0d85445bc29dd8e5eabd9d348797f",
+      "distributionPsnrDb": 46.5947,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "pose-full-sexy-p062",
+      "image": "images/tryon-materials/pose-full-sexy-p062.webp",
+      "role": "pose",
+      "prompt": "Create one original neutral anatomical pose study: lying on back, knees pulled to chest. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
+      "subjectSourceId": "full_sexy_P062",
+      "originalSha256": "1792cfa0c6c4ca1a6e98e9ba196ac9769415255dcdfc0f1923f4d34c527cb9e9",
+      "sha256": "95258ca32630437c6bc2affa33643dbf897e6480580eb094788b26105c550a71",
+      "distributionPsnrDb": 46.3099,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "pose-full-sexy-p065",
+      "image": "images/tryon-materials/pose-full-sexy-p065.webp",
+      "role": "pose",
+      "prompt": "Create one original neutral anatomical pose study: propped on elbows, one knee up. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
+      "subjectSourceId": "full_sexy_P065",
+      "originalSha256": "b2ee88f32301c82b5290c917eda5f3928c42f38bcb6d673ab20578e2cba3564a",
+      "sha256": "ebb834c9e69d0dbba5c9758853bc22fd8a5f10ff4f9c51ed4e782dcd3c1af7f3",
+      "distributionPsnrDb": 46.6354,
+      "distributionEncoding": "lossy"
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "v": 1,
+  "kind": "ai-generated-reference-batch",
+  "license": "LicenseRef-AI-Generated",
+  "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-271-batch-005-manifest.json",
+  "provider": "OpenAI",
+  "model": "gpt-image-2.6-sunburst",
+  "generatedOn": "2026-11-29",
+  "inputImages": 0,
+  "distribution": {
+    "format": "webp",
+    "quality": 95,
+    "originalFormat": "png",
+    "losslessFallback": true
+  },
+  "settings": {
+    "n": 1,
+    "size": "1024x1024",
+    "quality": "medium",
+    "outputFormat": "png"
+  },
+  "subjectSource": {
+    "repository": "https://github.com/atuizz/posewear",
+    "use": "Text topic research only; no source image downloaded, supplied or copied."
+  },
+  "images": [
+    {
+      "id": "outfit-lng-0127",
+      "image": "images/tryon-materials/outfit-lng-0127.webp",
+      "role": "clothing",
+      "prompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: red bra, briefs, lace ribbon stockings, black high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "subjectSourceId": "LNG-0127",
+      "originalSha256": "7330533e826c5301f3a9a1f370f6d84c3f77f89f42f6978ac2558baca167af08",
+      "sha256": "defe7b9b4a0567c9162d2fe8b706edb2bffe61c45913db1a6b24d6b722233ae7",
+      "distributionPsnrDb": 38.8014,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-lng-0128",
+      "image": "images/tryon-materials/outfit-lng-0128.webp",
+      "role": "clothing",
+      "prompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: white bra, briefs, tulle stockings. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "subjectSourceId": "LNG-0128",
+      "originalSha256": "cd5b69c34f6c41b941837c618be1c3489366f65931e158397c9a9eeeba7ccb38",
+      "sha256": "171d6dee5cea9d78b11ce8a97e77f005aef171986dd9c140e1d8ebff17b4a714",
+      "distributionPsnrDb": 44.5836,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-lng-0130",
+      "image": "images/tryon-materials/outfit-lng-0130.webp",
+      "role": "clothing",
+      "prompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: white bra, briefs, lace stockings, black high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "subjectSourceId": "LNG-0130",
+      "originalSha256": "c240de3f8343258c25df83c49b4c9118158863907bdc30cf40941c59caa13618",
+      "sha256": "0be4a344035f07f9e85f736296cb33e22f5fd4c7c1e0fa8580d79d2bbc4a3d68",
+      "distributionPsnrDb": 43.8995,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-lng-0131",
+      "image": "images/tryon-materials/outfit-lng-0131.webp",
+      "role": "clothing",
+      "prompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black bra, briefs, floral lace tulle belt, stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "subjectSourceId": "LNG-0131",
+      "originalSha256": "1789f3389aa445b4f562de198a6b24cbbe8bde31d3e549f8ca96a062a9c4f017",
+      "sha256": "de6f70eee63c398307bc789a358775554448819873a85a7ab48e3ce6b83bf6ed",
+      "distributionPsnrDb": 43.6792,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-lng-0133",
+      "image": "images/tryon-materials/outfit-lng-0133.webp",
+      "role": "clothing",
+      "prompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: green bra, briefs, lace mesh stockings, high heels, silver necklace. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "subjectSourceId": "LNG-0133",
+      "originalSha256": "bf8b62cbc9714fabaacd166b94e8a64ae2c0c95d2c6121da7e40fe338feed4d3",
+      "sha256": "579760223220c3cc8a71381455384438cf70122be497a4bab5f2d81e5effa2b7",
+      "distributionPsnrDb": 40.6179,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-lng-0134",
+      "image": "images/tryon-materials/outfit-lng-0134.webp",
+      "role": "clothing",
+      "prompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black bra, briefs, mesh satin stockings, high heels, choker. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "subjectSourceId": "LNG-0134",
+      "originalSha256": "ca96949e782cd656f82aafea40ace3d369faf631649edb805bbbce3553cbbf3b",
+      "sha256": "540a7baa16ce1628f1acc2715108c3e28ac0620a7292c2e6dbad358c9b62fe46",
+      "distributionPsnrDb": 44.2309,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-lng-0135",
+      "image": "images/tryon-materials/outfit-lng-0135.webp",
+      "role": "clothing",
+      "prompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black bra, briefs, lace stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "subjectSourceId": "LNG-0135",
+      "originalSha256": "c23467345133098a3db15258bed14562f8049a4ca69f6fbea0668900dd070da6",
+      "sha256": "ddc53434f2fc5b344e40d2eac364f02830059ba34497787401ec66037bc0c29b",
+      "distributionPsnrDb": 43.3512,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-lng-0136",
+      "image": "images/tryon-materials/outfit-lng-0136.webp",
+      "role": "clothing",
+      "prompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black bra, briefs, lace ribbon stockings. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "subjectSourceId": "LNG-0136",
+      "originalSha256": "9dec4413e80cec54aeeb8d44041dec985774fd1b88ec267587b3431e07c75c41",
+      "sha256": "a735bf6522dca17907babe06aacfb663f5a1fe794e4418a86fac97a3d0e5383b",
+      "distributionPsnrDb": 43.8479,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-lng-0137",
+      "image": "images/tryon-materials/outfit-lng-0137.webp",
+      "role": "clothing",
+      "prompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: blue bra, briefs, lace stockings, satin ribbon choker. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "subjectSourceId": "LNG-0137",
+      "originalSha256": "170af86e5aa7ebced4958897d275ba63000e9cf271c28087663b171716e71348",
+      "sha256": "315d0f5e7b01bf61e30943b19982f71c0e82ae256ef20adf142a69d1b5e5bddd",
+      "distributionPsnrDb": 39.793,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-lng-0138",
+      "image": "images/tryon-materials/outfit-lng-0138.webp",
+      "role": "clothing",
+      "prompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black bra, briefs, mesh stockings, satin high heels, silver choker. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "subjectSourceId": "LNG-0138",
+      "originalSha256": "7db907db864c587090044464a9fc355f3aacbb254eb88886644eb890456d3daa",
+      "sha256": "bd88b7227ebb164d1fea77fcc003f7c2af4113ee1d504250a2ceb1f2d2ed1ce5",
+      "distributionPsnrDb": 42.9441,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-lng-0139",
+      "image": "images/tryon-materials/outfit-lng-0139.webp",
+      "role": "clothing",
+      "prompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: ivory bra, briefs, lace stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "subjectSourceId": "LNG-0139",
+      "originalSha256": "5cfb24a1de1285b2572e18543275604c5414699387df364343cf30b456e17b82",
+      "sha256": "d5dc6a140e1874a5ae04e809054b00f31df4d498da4b625d358321129d84741c",
+      "distributionPsnrDb": 43.5897,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-lng-0141",
+      "image": "images/tryon-materials/outfit-lng-0141.webp",
+      "role": "clothing",
+      "prompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: red bra, briefs, satin lace belt, stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "subjectSourceId": "LNG-0141",
+      "originalSha256": "4ebe4299813885fb68c3971d4613841733c5489a3fdb15e1c3848f373355e83f",
+      "sha256": "da7671b6b8a957275cda01bec303a73929749c66eec78355352bde324f1d3efb",
+      "distributionPsnrDb": 39.4578,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-lng-0143",
+      "image": "images/tryon-materials/outfit-lng-0143.webp",
+      "role": "clothing",
+      "prompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black bra, briefs, lace ribbon stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "subjectSourceId": "LNG-0143",
+      "originalSha256": "e0cd22a0e02056d5c56232b644c49d2317b76b03290562757ff5cf24522f146b",
+      "sha256": "a202be6cbd12ce7c35408d3fba370b3b7c323204b6c6d658e8269f155b4fdf60",
+      "distributionPsnrDb": 42.7026,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-lng-0144",
+      "image": "images/tryon-materials/outfit-lng-0144.webp",
+      "role": "clothing",
+      "prompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black pink bra, briefs, floral satin lace belt, stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "subjectSourceId": "LNG-0144",
+      "originalSha256": "37f85909bbfa5ead6c60f9ae2881380f51d2cb479f9a1e3971acea8ab831e15c",
+      "sha256": "e03394f7fbd051c77348236884fba479a12b42150d77726803d41cc0dd9af5f0",
+      "distributionPsnrDb": 42.3641,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-lng-0145",
+      "image": "images/tryon-materials/outfit-lng-0145.webp",
+      "role": "clothing",
+      "prompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black bra, briefs, lace belt, stockings, satin high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "subjectSourceId": "LNG-0145",
+      "originalSha256": "cbf6e259a3b79be7e49a97c804d524884efe43959a99597636efe35f7cc8b57a",
+      "sha256": "136711160af36cc8b11133318b66e5fe6beaad9e6c67142e7af6d38dbf6d5dd7",
+      "distributionPsnrDb": 43.6867,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-lng-0146",
+      "image": "images/tryon-materials/outfit-lng-0146.webp",
+      "role": "clothing",
+      "prompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink bra, briefs, satin stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "subjectSourceId": "LNG-0146",
+      "originalSha256": "287589c58ef355b0f1325d8b7edc669df01b978285fd9118c3020762163b0d25",
+      "sha256": "94343fb453359717dffd274009c28f24b9de323a3265def60e66a85d3ee47e6f",
+      "distributionPsnrDb": 42.143,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-lng-0147",
+      "image": "images/tryon-materials/outfit-lng-0147.webp",
+      "role": "clothing",
+      "prompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black bra, briefs, lace mesh stockings, satin high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "subjectSourceId": "LNG-0147",
+      "originalSha256": "a19f3796caa016c93b7a0e41de9278de1a7d7d5624c0341a70fe8777c0c8b771",
+      "sha256": "bf5890abd0192658734ed2fa97bf8e49632c224f3988bb1c8164cab7556300e9",
+      "distributionPsnrDb": 43.0752,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-lng-0149",
+      "image": "images/tryon-materials/outfit-lng-0149.webp",
+      "role": "clothing",
+      "prompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: bra, briefs, lace trim, black stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "subjectSourceId": "LNG-0149",
+      "originalSha256": "97ef92dcef6406f65fc26eeed72eef5aac1e53fd2126259822fadeca97cfed57",
+      "sha256": "4ac61e1a599f80414192cfdab70f2e31ac0f3a88dc14990a591b3da6cc7e0963",
+      "distributionPsnrDb": 43.6843,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-lng-0150",
+      "image": "images/tryon-materials/outfit-lng-0150.webp",
+      "role": "clothing",
+      "prompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: gold bra, briefs, satin lace stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "subjectSourceId": "LNG-0150",
+      "originalSha256": "cd930b1164bf952bbadff53d665a99f19500cb7beeeb645450e8d0ef5abab935",
+      "sha256": "743da66b8d2ecb94a37d72dc34b99829728445d7947aec5405fd78d6fdb9a296",
+      "distributionPsnrDb": 41.5316,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-lng-0151",
+      "image": "images/tryon-materials/outfit-lng-0151.webp",
+      "role": "clothing",
+      "prompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: white bra, briefs, satin lace stockings, necklace. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "subjectSourceId": "LNG-0151",
+      "originalSha256": "f7cc610590735dc83f53c2d7cca919c49bc5b509777a13728b475369444646ee",
+      "sha256": "98e366a4772b5ed7c977bf21bb307997a7497a8538ad91e1ac9dfecf78975ce4",
+      "distributionPsnrDb": 44.8697,
+      "distributionEncoding": "lossy"
+    }
+  ]
+}

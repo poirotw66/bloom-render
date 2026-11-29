@@ -309,3 +309,99 @@
     padding-inline: 8px;
   }
 }
+
+.clothing-discovery-filters {
+  display: contents;
+}
+.clothing-facet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  align-items: end;
+  gap: 12px;
+  width: 100%;
+}
+.clothing-discovery-filters .clothing-material-filter {
+  max-width: none;
+  min-width: 0;
+}
+.clothing-discovery-hint {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--tool-muted, var(--ink-soft));
+}
+.material-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.material-pagination__controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.875rem;
+}
+.material-pagination__controls button {
+  min-height: 44px;
+}
+@media (max-width: 639px) {
+  .material-pagination__controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .clothing-facet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.clothing-facet-details {
+  width: 100%;
+  min-width: 0;
+}
+.clothing-facet-details summary {
+  min-height: 44px;
+  display: list-item;
+  align-content: center;
+  cursor: pointer;
+  color: var(--tool-ink, var(--ink));
+  font-size: 0.875rem;
+}
+.clothing-facet-details summary:focus-visible {
+  outline: 2px solid var(--tool-focus, var(--brand-primary));
+  outline-offset: 2px;
+}
+.clothing-facet-details[open] .clothing-facet-grid {
+  padding-block: 8px;
+}
+.material-browser-toolbar--clothing .clothing-discovery-filters > .clothing-material-filter {
+  flex: 1 1 120px;
+  max-width: 240px;
+}
+
+@media (max-width: 639px) {
+  .material-browser {
+    gap: 12px;
+  }
+  .material-browser-toolbar--clothing .material-collection-controls {
+    flex: 1 1 auto;
+  }
+  .material-browser-toolbar--clothing .material-collection-controls button {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+  .material-browser-toolbar--clothing .clothing-facet-details:not([open]) {
+    width: auto;
+    flex: 0 1 auto;
+    order: 1;
+  }
+  .material-browser-toolbar--clothing .clothing-facet-details:not([open]) summary {
+    max-width: 100px;
+    font-size: 13px;
+  }
+}
+.material-browser > [data-testid='material-batch-feedback']:empty {
+  display: none;
+}

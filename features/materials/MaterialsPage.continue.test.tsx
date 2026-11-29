@@ -16,6 +16,7 @@ vi.mock('../../constants/tryOnMaterials', async (importOriginal) => {
 
 beforeEach(() => {
   localStorage.clear();
+  sessionStorage.removeItem('bloom_material_browser');
   localStorage.setItem('bloom_language', 'en');
   vi.mocked(confirmDiscardUnsavedWork).mockReturnValue(true);
 });

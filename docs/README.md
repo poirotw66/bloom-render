@@ -10,6 +10,18 @@ User- and contributor-facing docs for BloomRender. Internal planning notes were 
 | [SCENE_IMAGES_STATUS.md](./SCENE_IMAGES_STATUS.md)   | Setup        | Full scene list, filenames, and readiness status                                                    |
 | [TYPES.md](./TYPES.md)                               | Contributors | Where shared vs feature-local TypeScript types live                                                 |
 
+Material library and evaluation records:
+
+- [Generation resume checkpoint](generation/README.md) — versioned pending prompts, completed image hashes and retained budget authorization.
+
+- [Generated references](GENERATED_REFERENCES.md) — 1,390 completed inventory subjects and 1,502 catalog materials; original PNG and distributed WebP provenance.
+- [Clothing assets](CLOTHING_ASSETS.md) — single garments, complete outfits and generated-image use statements.
+- [Try-on evaluation](TRYON_EVALUATION.md) — six representative tests, a new synthetic adult input, spending checkpoints, quality rubric and reviewed-case publication.
+- [Generation progress](reference-generation-progress.json) — machine-readable completion and remaining inventory.
+- [166-item continuation review](qa/remaining-166-review.json) — approved generation, visual review, preservation audit and integration checks.
+- [271-item continuation review](qa/remaining-271-review.json) — partial integration, exhausted API credit checkpoint and remaining work.
+- [Remaining reference proposal](REMAINING_REFERENCE_PLAN.md) — all 529 remaining source rows reviewed; 271 new images approved after exact-topic deduplication; 224 integrated and generation stopped by exhausted API credits.
+
 Wave Y/Z feature routes (also in root README):
 
 - `/style-collage` — one photo × 4–6 viral styles → collage with grid/banner/story layouts, labels/borders, PNG/JPG, version regenerate.

@@ -19,6 +19,7 @@ vi.mock('../constants/tryOnMaterials', async (importOriginal) => {
 
 beforeEach(() => {
   localStorage.clear();
+  sessionStorage.removeItem('bloom_material_browser');
   localStorage.setItem('bloom_language', 'en');
 });
 afterEach(cleanup);
@@ -56,7 +57,7 @@ describe('clothing discovery controls', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
     expect(screen.getByLabelText('Clothing category')).toHaveProperty('value', '');
     expect(screen.getByLabelText('Search materials')).toHaveProperty('value', '');
-    expect(screen.getAllByTestId(/^basket-add-/)).toHaveLength(clothingCount);
+    expect(screen.getAllByTestId(/^basket-add-/)).toHaveLength(Math.min(24, clothingCount));
     await waitFor(() =>
       expect(
         JSON.parse(localStorage.getItem(MATERIAL_BASKET_STORAGE_KEY)!).materialBasket.materialIds,
@@ -103,13 +104,15 @@ describe('clothing discovery controls', () => {
     fireEvent.change(screen.getByLabelText('Clothing category'), { target: { value: 'dress' } });
     expect(screen.queryAllByTestId(/^tryon-material-/)).toHaveLength(0);
     fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
-    expect(screen.getAllByTestId(/^tryon-material-/)).toHaveLength(clothingCount);
+    expect(screen.getAllByTestId(/^tryon-material-/)).toHaveLength(Math.min(24, clothingCount));
     expect(
       screen.getByTestId('tryon-material-white-oxford-shirt').getAttribute('aria-pressed'),
     ).toBe('true');
     fireEvent.change(screen.getByLabelText('Clothing category'), { target: { value: 'trousers' } });
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: '褲子' } });
-    expect(screen.getAllByTestId(/^tryon-material-/)).toHaveLength(9);
+    expect(screen.getAllByTestId(/^tryon-material-/)).toHaveLength(
+      Math.min(24, TRYON_MATERIALS.filter((item) => item.clothing?.category === 'trousers').length),
+    );
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: '' } });
     fireEvent.click(screen.getByRole('button', { name: 'Pose' }));
     fireEvent.click(screen.getByRole('button', { name: 'Clothing' }));

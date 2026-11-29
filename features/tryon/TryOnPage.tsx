@@ -1,5 +1,5 @@
 import { useToolDesign } from '../../hooks/useHomeDesign';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { dataURLtoFile } from '../../utils/fileUtils';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useSettings } from '../../contexts/SettingsContext';
@@ -23,6 +23,9 @@ import { useTryOn } from './useTryOn';
 import '../../styles/tryon-workspace.css';
 import '../../styles/tryon-workflow.css';
 
+import { TRYON_EVALUATION_REGISTRY } from '../../constants/tryOnEvaluationRegistry.mjs';
+const TryOnEvaluationShowcase = lazy(() => import('./TryOnEvaluationShowcase'));
+
 interface TryOnPageProps {
   onImageSelected: (file: File) => void;
 }
@@ -33,7 +36,7 @@ export default function TryOnPage({ onImageSelected }: TryOnPageProps) {
   const { isDemoMode, effectiveApiKey, imageProvider, enableDemoMode } = useSettings();
   const { setCommands } = useToolCommands();
   const [activeDialog, setActiveDialog] = useState<
-    'materials' | 'recipes' | 'draft' | 'prompt' | null
+    'materials' | 'recipes' | 'draft' | 'prompt' | 'evaluation' | null
   >(null);
   const [materialRole, setMaterialRole] = useState<TryOnReferenceRole | 'all'>('all');
   const openMaterials = (role: TryOnReferenceRole | 'all') => {
@@ -76,6 +79,15 @@ export default function TryOnPage({ onImageSelected }: TryOnPageProps) {
         label: zh ? '配方' : 'Recipes',
         onSelect: () => setActiveDialog('recipes'),
       },
+      ...(TRYON_EVALUATION_REGISTRY.length
+        ? [
+            {
+              id: 'tryon-evaluation',
+              label: zh ? '合成人像實測案例' : 'Synthetic try-on cases',
+              onSelect: () => setActiveDialog('evaluation'),
+            },
+          ]
+        : []),
       { id: 'tryon-draft', label: zh ? '草稿' : 'Draft', onSelect: () => setActiveDialog('draft') },
       ...(!isDemoMode && !effectiveApiKey.trim()
         ? [{ id: 'tryon-demo', label: t('demo.try_demo'), onSelect: enableDemoMode }]
@@ -178,6 +190,23 @@ export default function TryOnPage({ onImageSelected }: TryOnPageProps) {
               </div>
             </details>
           </header>
+          {activeDialog === 'evaluation' && (
+            <TryOnWorkspaceDialog
+              open
+              id="tryon-evaluation"
+              title={zh ? '合成人像實測案例' : 'Synthetic try-on cases'}
+              onClose={() => setActiveDialog(null)}
+            >
+              <Suspense fallback={null}>
+                <TryOnEvaluationShowcase
+                  disabled={formDisabled || isDemoMode}
+                  onApplyRecipe={(recipe) =>
+                    tryOn.applyRecipe(recipe, false, () => setActiveDialog(null))
+                  }
+                />
+              </Suspense>
+            </TryOnWorkspaceDialog>
+          )}
           <div className="app-frame tryon-studio">
             <fieldset className="tryon-panel tryon-setup">
               <legend id="tryon-setup-title">{zh ? '準備試穿' : 'Prepare your try-on'}</legend>

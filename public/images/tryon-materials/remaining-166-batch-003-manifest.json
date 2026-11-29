@@ -1,0 +1,248 @@
+{
+  "v": 1,
+  "kind": "ai-generated-reference-batch",
+  "license": "LicenseRef-AI-Generated",
+  "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-166-batch-003-manifest.json",
+  "provider": "OpenAI",
+  "model": "gpt-image-2.6-sunburst",
+  "generatedOn": "2026-11-29",
+  "inputImages": 0,
+  "distribution": {
+    "format": "webp",
+    "quality": 95,
+    "originalFormat": "png",
+    "losslessFallback": true
+  },
+  "settings": {
+    "n": 1,
+    "size": "1024x1024",
+    "quality": "medium",
+    "outputFormat": "png"
+  },
+  "subjectSource": {
+    "repository": "https://github.com/atuizz/posewear",
+    "use": "Text topic research only; no source image downloaded, supplied or copied."
+  },
+  "images": [
+    {
+      "id": "outfit-sum-0134",
+      "image": "images/tryon-materials/outfit-sum-0134.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: summer outfit, ribbon frill pleated dress, lace socks, sandals, bag, hat. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "SUM-0134",
+      "originalSha256": "89d8433b2ff6fac19fe1946f1ee342e8a204ca712cececb04cd8234bc50cae99",
+      "sha256": "f5a8380220bdc7a216d649d875f5057e2597cc76b20504943032f9d35d368d33",
+      "distributionPsnrDb": 42.9643,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-sum-0135",
+      "image": "images/tryon-materials/outfit-sum-0135.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: summer outfit, orange satin midi dress, cardigan, white socks, sandals, ribbon bag. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "SUM-0135",
+      "originalSha256": "10ccb71f5f0027357bcb2b2dd212b24b87730ba143a94d2d763634149209a34e",
+      "sha256": "5718f25401272d14d5e1fd9a9a80510c709ced866112d7a98b38b6935f5dff92",
+      "distributionPsnrDb": 42.7266,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-sum-0136",
+      "image": "images/tryon-materials/outfit-sum-0136.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: summer outfit, yellow floral dress, shirt, white socks, sandals, bag, sunglasses. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "SUM-0136",
+      "originalSha256": "428558f434c3aba4c266483732a96f9c77c706d841254db0a132e2a63801ffee",
+      "sha256": "8d37f40718d5969353371d69393a3329a6a20ab1f3a50c3817fcff474587042e",
+      "distributionPsnrDb": 99,
+      "distributionEncoding": "lossless"
+    },
+    {
+      "id": "outfit-sum-0137",
+      "image": "images/tryon-materials/outfit-sum-0137.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: summer outfit, cream frill mini dress, lace socks, sandals, bag, necklace. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "SUM-0137",
+      "originalSha256": "adf87f4a26def81a61004872f4d4b52f4939349ea8766f85a9c21f74b9969c8e",
+      "sha256": "3a29726d0ce05b011f7213e410082791053218cb5098e4a8fa6a90db76b08647",
+      "distributionPsnrDb": 43.8378,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-sum-0138",
+      "image": "images/tryon-materials/outfit-sum-0138.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: summer outfit, yellow pink trousers, sandals, bag, necklace. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "SUM-0138",
+      "originalSha256": "09f1c2fa770c8e42163274cc31d97c4067258d3134ac34a9dc22c61ceb92d212",
+      "sha256": "5b01633149560a2b36f7e91f78ccebc2d6bb9a4c718b8ed69f6cf78ba6b05ef1",
+      "distributionPsnrDb": 42.3148,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-sum-0139",
+      "image": "images/tryon-materials/outfit-sum-0139.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: summer outfit, orange ribbon camisole, pink pleated mini skirt, shorts, lace socks. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "SUM-0139",
+      "originalSha256": "4acbaecc7957a0031acd871031c603fd2dcf3629d05acab58634f1ff6ca2d797",
+      "sha256": "0ba3a1c8553c99a2af5bff670bf10c4e8c64554883d2499173f4652519497c19",
+      "distributionPsnrDb": 40.9949,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-sum-0140",
+      "image": "images/tryon-materials/outfit-sum-0140.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: summer outfit, yellow lace blouse, denim shorts, white socks, sandals, ribbon bag. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "SUM-0140",
+      "originalSha256": "203b2c6e3753e73dfa98569273a20ae99f8cb4621aa556ff5e3c5072c1ca0e32",
+      "sha256": "5d7860d7c00d8f51ca69c9e21a85cc5ea670a6c102af56e88893bbabd366afbd",
+      "distributionPsnrDb": 40.2531,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-sum-0141",
+      "image": "images/tryon-materials/outfit-sum-0141.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: summer outfit, cream skirt, cardigan, sandals, bag, hat. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "SUM-0141",
+      "originalSha256": "45ba76145e94c5cbca1b7448f1b5b163cdcfcc93f5588a741330542e168aab81",
+      "sha256": "0ac8367d428da603634bfb8cd35403ff7efdacba623a52d5f31e0d0fa8e55c4d",
+      "distributionPsnrDb": 42.3323,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-sum-0142",
+      "image": "images/tryon-materials/outfit-sum-0142.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: summer outfit, pink lace trim, navy pleated mini skirt, shorts, white socks, sandals. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "SUM-0142",
+      "originalSha256": "0bb38dea0b51abe8ea1e7f34bb08c5647bc4828489310530c12468e53acbb1d8",
+      "sha256": "08800f739399b09583ee840ed446739f55f17c9ad911e7a3238d1f12b6461f02",
+      "distributionPsnrDb": 43.7384,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-sum-0143",
+      "image": "images/tryon-materials/outfit-sum-0143.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: summer outfit, cream blouse, pink trousers, white socks, sneakers, tote bag, gold necklace. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "SUM-0143",
+      "originalSha256": "01c9969a7f0ae2c0c918f53055984bbc28c0b5438f46efb43e649f8dc9697572",
+      "sha256": "a30bfce15750d049802267ccbdeac403feaeeac46296d1486877e57d13c90328",
+      "distributionPsnrDb": 44.0878,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-sum-0144",
+      "image": "images/tryon-materials/outfit-sum-0144.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: summer outfit, cream denim mini skirt, lace socks, sandals, bag, necklace. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "SUM-0144",
+      "originalSha256": "0d11a756772e4c019ed228b7a7b2244a23445bcec36fe7e11fcffc0802dd30b5",
+      "sha256": "5362d8f7949198e609b1cd49f84f3bd84e59c2167ddb53720cbe8adf2eb0cabd",
+      "distributionPsnrDb": 43.1827,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-sum-0145",
+      "image": "images/tryon-materials/outfit-sum-0145.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: summer outfit, orange ribbon camisole, white denim shorts, shirt, lace socks, sandals. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "SUM-0145",
+      "originalSha256": "2ac4a72f604a68865e311e797b751f940218868c53ae6aa5614f9a3afc179c72",
+      "sha256": "15fc6bd3038a53e3620822eeb90e4c7040d2dee3b09dc9b8c7382790ae0b8cbd",
+      "distributionPsnrDb": 43.4095,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-sum-0146",
+      "image": "images/tryon-materials/outfit-sum-0146.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: summer outfit, lace trim, navy denim shorts, white socks, sandals, tote bag, gold necklace. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "SUM-0146",
+      "originalSha256": "e244163038d9afe07196e4dae86786af10dbacc1068ff8eb0d0e4de3d4633e57",
+      "sha256": "7e293f2ab6a7f5d5f0e64536c69ff97af92f147c46c24299170c3ca7797a75ae",
+      "distributionPsnrDb": 43.2574,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-sum-0147",
+      "image": "images/tryon-materials/outfit-sum-0147.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: summer outfit, navy floral dress, lace socks, sandals, tote bag, necklace. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "SUM-0147",
+      "originalSha256": "6e108546158535523cd2500c101751e1116d449dc6e49ddd08b832d0f29d8b0d",
+      "sha256": "031ff79a96a6f0b6b640a6cab4f808a584eb6271e935383921d8fbeaf8ea84e2",
+      "distributionPsnrDb": 40.8193,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-sum-0148",
+      "image": "images/tryon-materials/outfit-sum-0148.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: summer outfit, white mini dress, cardigan, lace socks, sneakers, tote bag, gold necklace. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "SUM-0148",
+      "originalSha256": "38fb4fdd472c57677cc0fe69adb121e48af66cbb7016b28971b2bc93ce4e9965",
+      "sha256": "d4293e17095d06e2a5dc3c260667483283be68c7c26bd396c148b61d3f6825b8",
+      "distributionPsnrDb": 44.0821,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-sum-0149",
+      "image": "images/tryon-materials/outfit-sum-0149.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: summer outfit, orange dress, lace socks, sandals, tote bag, hat. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "SUM-0149",
+      "originalSha256": "73e81c5fb3c04ff679eacd33bb46166595e87c16a0fb1c45b20f2aeb86db85c3",
+      "sha256": "db3cd46745595ad1a9322a195a5ea739bd29d85008e7a5446ce636aeed81c9b6",
+      "distributionPsnrDb": 40.4483,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-sum-0150",
+      "image": "images/tryon-materials/outfit-sum-0150.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: summer outfit, pink orange trousers, cardigan, sandals, bag, hat. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "SUM-0150",
+      "originalSha256": "3fea7d9af44163bd7f2c27efb148a384068ab25b0161e5675bf9bcde0cbbeb34",
+      "sha256": "ff5734460cad0576488fb249361ba9b980f22cb40f0a8067f8df3b953714903f",
+      "distributionPsnrDb": 40.8743,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-sum-0151",
+      "image": "images/tryon-materials/outfit-sum-0151.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: summer outfit, blue denim mini skirt, lace trim, white socks, sneakers, bag, necklace. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "SUM-0151",
+      "originalSha256": "22fd6682e123f154cba3bcbee8c95ffe44e8c0187c3e1a82efeba8f33a7439a5",
+      "sha256": "12fdd57af2a293f0a493e84922e1e5252f08dfdd0ef6c97445cec009790b689f",
+      "distributionPsnrDb": 42.9699,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-sum-0152",
+      "image": "images/tryon-materials/outfit-sum-0152.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: summer outfit, blue lace blouse, white skirt, shirt, sneakers, tote bag, necklace. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "SUM-0152",
+      "originalSha256": "9e138c2f5407f44929cc3c655e6e97492c37316f0c02df0dd30da72fcaf235b9",
+      "sha256": "aed7a6d43149a7682aca6dd49245655f3c6f50e12893492070fee1d593816953",
+      "distributionPsnrDb": 43.7871,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-sum-0153",
+      "image": "images/tryon-materials/outfit-sum-0153.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: summer outfit, satin midi dress, cardigan, white socks, sandals, bag, sunglasses. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "SUM-0153",
+      "originalSha256": "83ce76374d4443789f00c3de84ce10f48c1b4105606adc4ef6a8d76ae5b68107",
+      "sha256": "eb81f47b2aa1d301e8b04328e968e0cd303ff8455db34393c5875a3e1dfeb8c7",
+      "distributionPsnrDb": 43.8323,
+      "distributionEncoding": "lossy"
+    }
+  ]
+}

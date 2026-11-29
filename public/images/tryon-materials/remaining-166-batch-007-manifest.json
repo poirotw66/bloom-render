@@ -1,0 +1,248 @@
+{
+  "v": 1,
+  "kind": "ai-generated-reference-batch",
+  "license": "LicenseRef-AI-Generated",
+  "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-166-batch-007-manifest.json",
+  "provider": "OpenAI",
+  "model": "gpt-image-2.6-sunburst",
+  "generatedOn": "2026-11-29",
+  "inputImages": 0,
+  "distribution": {
+    "format": "webp",
+    "quality": 95,
+    "originalFormat": "png",
+    "losslessFallback": true
+  },
+  "settings": {
+    "n": 1,
+    "size": "1024x1024",
+    "quality": "medium",
+    "outputFormat": "png"
+  },
+  "subjectSource": {
+    "repository": "https://github.com/atuizz/posewear",
+    "use": "Text topic research only; no source image downloaded, supplied or copied."
+  },
+  "images": [
+    {
+      "id": "outfit-win-0212",
+      "image": "images/tryon-materials/outfit-win-0212.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: winter outfit, grey fur coat, ribbon belt, ivory knit trousers, black boots. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "WIN-0212",
+      "originalSha256": "404a340505fac33de665b01a463d741ecd912e30971838e0272851330b685653",
+      "sha256": "c6d60ae4aca45ce71fc94cda7e104d4ac54fdc4820cf06b80a49472be2ce120c",
+      "distributionPsnrDb": 43.8784,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-win-0213",
+      "image": "images/tryon-materials/outfit-win-0213.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: winter outfit, ivory knit top, grey wool black boots, leather bag, gold necklace. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "WIN-0213",
+      "originalSha256": "37741f0d8b2f641cff2c53511d10377eb63017fce9acd13640affa54d521800d",
+      "sha256": "d72e88fca1cf5de5ea4f5ec54136b745e427db9247fa6fd739726fb6efb28353",
+      "distributionPsnrDb": 43.7809,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-win-0214",
+      "image": "images/tryon-materials/outfit-win-0214.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: winter outfit, black velvet ivory blouse, pumps, bag, gold necklace. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "WIN-0214",
+      "originalSha256": "4ac30d74557acc01679c08a26da45ff518148dca123acd51ba57daeb2541a098",
+      "sha256": "1270180dcdd882203c29b450fba66bf73c02272f460c61bcf0b74756f78b5cc6",
+      "distributionPsnrDb": 44.1091,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-win-0215",
+      "image": "images/tryon-materials/outfit-win-0215.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: winter outfit, brown knit cardigan, black boots, bag. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "WIN-0215",
+      "originalSha256": "045684cf2a8f16e3f619fd777e84dc41384d18fa5ba131f4f199db89d8f80c83",
+      "sha256": "b698b0999a99bcd6703c4911df8855d1e67af5c4ca8dd42613c06b845cf6c03d",
+      "distributionPsnrDb": 42.7332,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-win-0216",
+      "image": "images/tryon-materials/outfit-win-0216.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: winter outfit, black knit dress, beige cardigan, sneakers, leather bag. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "WIN-0216",
+      "originalSha256": "f720476bc3fd08908b56069545b3f987ecbe7f4caed32c96d70bc9b8a217de07",
+      "sha256": "17e1bd9aa996c885066756ccb5a0a4faee9fd4e1217696ee6c3c1d71a130ec6d",
+      "distributionPsnrDb": 43.5548,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-win-0217",
+      "image": "images/tryon-materials/outfit-win-0217.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: winter outfit, fur coat, ribbon belt, black knit trousers, boots, bag. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "WIN-0217",
+      "originalSha256": "5ea4001da23816051591a7729ac497bdf029cb9eb31209899a93150f2d8ac594",
+      "sha256": "a634527611628f9e4160deb4753e2a4eb06ba777ba4bcba0c8e712789396b8fc",
+      "distributionPsnrDb": 43.8998,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-win-0218",
+      "image": "images/tryon-materials/outfit-win-0218.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: winter outfit, grey midi dress, black pumps, necklace. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "WIN-0218",
+      "originalSha256": "ea3f14f5144eb64430fb41c788a151a208b48a004a7882a4dc9e48254ccde079",
+      "sha256": "38b891b215d5313b429b14625146dbc81c4c2c7ab71efeec13063a1a07f8c5fe",
+      "distributionPsnrDb": 44.2326,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-win-0219",
+      "image": "images/tryon-materials/outfit-win-0219.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: winter outfit, red knit top, black leather trousers, boots, bag, silver necklace. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "WIN-0219",
+      "originalSha256": "5b2668d94cf5df9254d6b05abf8a9b3cef2e68e6cfcbda68f2e4d6ef03dd52b4",
+      "sha256": "85ad13809ebb46ef603d6a6b6738e5957fe927ffb1a7d3f70a80840b75305675",
+      "distributionPsnrDb": 38.4852,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-win-0220",
+      "image": "images/tryon-materials/outfit-win-0220.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: winter outfit, grey black pleated leather midi skirt, boots, bag, knit beanie. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "WIN-0220",
+      "originalSha256": "c5bf16d37938fc09b0b014150fb8ee8ba086e2cb675de5b3d982b2f1c6f6c308",
+      "sha256": "7a8e6a5ec5d27c1e6f60e2bb4e6e3c8ab0fa4e5ef6be0fdb7c5e2382b3ed8c12",
+      "distributionPsnrDb": 44.4249,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-win-0222",
+      "image": "images/tryon-materials/outfit-win-0222.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: winter outfit, navy knit trousers, black loafers, leather bag, silver necklace. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "WIN-0222",
+      "originalSha256": "a9329d2d1c0f03013c01c279b178b1d4daaa35601cb76456906b5413e7bf9baf",
+      "sha256": "4e0a2572a554b03aae47015fd3bdf340e635cf41bb3e712074c782856f9e176b",
+      "distributionPsnrDb": 44.5928,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-win-0223",
+      "image": "images/tryon-materials/outfit-win-0223.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: winter outfit, brown coat, white knit top, black mini skirt, tights, boots, bag. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "WIN-0223",
+      "originalSha256": "704114c827f7fa40fd38bdf184ce5e2d481844f5125a2a1d943d6703d3945504",
+      "sha256": "a8fa9a1c343c41af98bb27eeb0631f0c7c5a46b5a6085aa04c68172058c0d962",
+      "distributionPsnrDb": 44.3195,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-win-0224",
+      "image": "images/tryon-materials/outfit-win-0224.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: winter outfit, black knit denim jeans, boots, brown leather bag. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "WIN-0224",
+      "originalSha256": "e16b5ae42d4243532484741476932ef5a1921697e6b0dff3606be058404daa9f",
+      "sha256": "f7ab3bf510c1d377f34c86504e2c664a366c4e924888e4a6d6203cdf53080e8b",
+      "distributionPsnrDb": 43.6897,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-win-0225",
+      "image": "images/tryon-materials/outfit-win-0225.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: winter outfit, ivory knit sweater, black white mini skirt, tights, leather boots. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "WIN-0225",
+      "originalSha256": "00add35b15c2ac40de0fd06d7ceb26eaf0487342bb0d32fb0b5e6c57f92c5ae7",
+      "sha256": "e4bd4e098534f28af6007d6aeac1861d6a54c9d1f91977a07194d93e9363504e",
+      "distributionPsnrDb": 42.8702,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-win-0226",
+      "image": "images/tryon-materials/outfit-win-0226.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: winter outfit, brown coat, gold ivory turtleneck, leather mini skirt, black tights. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "WIN-0226",
+      "originalSha256": "66b500acaec9fd9394937d236ebd43bc10805e43b009a4edca072490fc28107e",
+      "sha256": "8ab01878d263a0c6490503014fc81e3d48d204f464bb8a1e56c1cd90b76ee248",
+      "distributionPsnrDb": 43.6993,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-win-0227",
+      "image": "images/tryon-materials/outfit-win-0227.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: winter outfit, black knit skirt, cardigan, sneakers, bag. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "WIN-0227",
+      "originalSha256": "7b6d50f76d643161898a1452cccb9e49ad2d888a5e3525c8f38c2e25cb132fba",
+      "sha256": "b5d4ab867801b8076177406d794a303aca0595ac820b9658080fc0e4f164986d",
+      "distributionPsnrDb": 43.769,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-win-0228",
+      "image": "images/tryon-materials/outfit-win-0228.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: winter outfit, cardigan, black turtleneck, jeans, boots, leather bag. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "WIN-0228",
+      "originalSha256": "8c5ef4f2b42283d42028bea381d0daca92dc4f17df4d5266ccdb1fce6b506e4d",
+      "sha256": "babeec248ea4f30c6f5a39e970d5f8de7afc6df83304a2892ccb8ff06558cb88",
+      "distributionPsnrDb": 42.8115,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-win-0229",
+      "image": "images/tryon-materials/outfit-win-0229.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: winter outfit, brown coat, black knit denim jeans, boots, leather bag. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "WIN-0229",
+      "originalSha256": "575551e4139d4106bb8c66d133f678646bba9504e6cce84ab36c577fa8da7e39",
+      "sha256": "afc517c9001f5131e9fd9a50c5092fa0df03aee7aca20c75a206504eb6ccd725",
+      "distributionPsnrDb": 44.4184,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-win-0230",
+      "image": "images/tryon-materials/outfit-win-0230.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: winter outfit, black coat, ivory knit shirt, pleated loafers, leather bag. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "WIN-0230",
+      "originalSha256": "f8ae471486e17f8bdf5afdfacad56979263bc99342335ab547986d0d5e77cf87",
+      "sha256": "06a211cf2c7412421283e17b157c8c5ce8c7b7314d2dc1ab12c397f5a1e03822",
+      "distributionPsnrDb": 43.9926,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-win-0231",
+      "image": "images/tryon-materials/outfit-win-0231.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: winter outfit, grey midi skirt, black wool boots, leather bag. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "WIN-0231",
+      "originalSha256": "03cde040b8774ffd83d7bdbc0f21003f7502c020fcbe57029e73a810ca8f0384",
+      "sha256": "a5d77b163c7e2d56402ae701b73f5db917be7db471e89b0bde3a5fe163e034a5",
+      "distributionPsnrDb": 44.397,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-win-0232",
+      "image": "images/tryon-materials/outfit-win-0232.webp",
+      "role": "clothing",
+      "prompt": "Create an original coordinated clothing flat lay based only on this generic text topic: winter outfit, red knit top, black trousers, boots, bag, muffler. Arrange the complete adult-sized outfit with each garment and accessory separately visible, naturally laid flat from the front, no overlapping important construction details, all items fully inside the frame. Realistic fabric, seams and construction, warm off-white seamless studio background, soft even light, generous margins, square composition. No person, mannequin, body parts, hanger, branding, text, logos, watermark or collage. Avoid readable lettering and reproduce no existing photograph or branded design. This is one complete outfit reference, not a single-garment substitute.",
+      "subjectSourceId": "WIN-0232",
+      "originalSha256": "615a2badc915de805be0964e92d7b14f895115fb831ed4bf15d9e5c64b1a1e82",
+      "sha256": "dca64c40388bc569a2493d08d85051d30c63603ed56db382642fe196f597c650",
+      "distributionPsnrDb": 41.3572,
+      "distributionEncoding": "lossy"
+    }
+  ]
+}

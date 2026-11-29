@@ -16,6 +16,18 @@ import {
 } from '../../utils/materialPreferences';
 import MaterialViewer from '../../components/MaterialViewer';
 import MaterialSearch from '../../components/MaterialSearch';
+import {
+  getClothingFacetSearchText,
+  matchesClothingFacets,
+} from '../../constants/clothingDiscovery.mjs';
+import { useMaterialPagination } from '../../hooks/useMaterialPagination';
+import MaterialPagination from '../../components/MaterialPagination';
+import {
+  EMPTY_CLOTHING_FACETS,
+  readMaterialBrowserState,
+  saveMaterialBrowserState,
+} from '../../utils/materialBrowserState';
+
 import ClothingMaterialFilter from '../../components/ClothingMaterialFilter';
 import {
   getClothingSearchText,
@@ -79,12 +91,15 @@ export default function MaterialsPage() {
   const basket = useMaterialBasket();
   const navigate = useNavigate();
   const zh = language === 'zh-TW';
-  const [query, setQuery] = useState('');
+  const [initial] = useState(readMaterialBrowserState);
+  const rememberedScroll = useRef(initial.scrollY);
+  const [query, setQuery] = useState(initial.query);
   const preferences = useMaterialPreferences();
-  const [collection, setCollection] = useState<MaterialCollection>('all');
+  const [collection, setCollection] = useState<MaterialCollection>(initial.collection);
   const [viewer, setViewer] = useState<TryOnMaterial | null>(null);
-  const [role, setRole] = useState('all');
-  const [clothingCategory, setClothingCategory] = useState('');
+  const [role, setRole] = useState(initial.role);
+  const [clothingCategory, setClothingCategory] = useState(initial.clothingCategory);
+  const [clothingFacets, setClothingFacets] = useState(initial.clothingFacets);
   const [batchMode, setBatchMode] = useState(false);
   const [batchIds, setBatchIds] = useState<string[]>([]);
   const [batchExporting, setBatchExporting] = useState(false);
@@ -124,8 +139,8 @@ export default function MaterialsPage() {
       );
     }
   };
-  const [variants, setVariants] = useState<Record<string, string>>({});
-  const [poseFilters, setPoseFilters] = useState<PoseFilterValues>({ posture: '', view: '' });
+  const [variants, setVariants] = useState<Record<string, string>>(initial.variants);
+  const [poseFilters, setPoseFilters] = useState<PoseFilterValues>(initial.poseFilters);
   const selected = id ? TRYON_MATERIALS.find((material) => material.id === id) : undefined;
   useEffect(() => {
     if (selected) recordMaterialUse(selected.id);
@@ -141,7 +156,9 @@ export default function MaterialsPage() {
       (collection !== 'favorites' || preferences.favoriteIds.includes(material.id)) &&
       (role === 'all' || material.role === role) &&
       (role !== 'pose' || matchesPoseFilters(material, poseFilters)) &&
-      (role !== 'clothing' || matchesClothingCategory(material, clothingCategory)) &&
+      (role !== 'clothing' ||
+        (matchesClothingCategory(material, clothingCategory) &&
+          matchesClothingFacets(material, clothingFacets))) &&
       matchesMaterialSearch(query, [
         material.title,
         material.titleZh,
@@ -149,9 +166,20 @@ export default function MaterialsPage() {
         material.descriptionZh,
         getPoseSearchText(material),
         getClothingSearchText(material),
+        getClothingFacetSearchText(material),
       ]),
   );
   const groups = groupMaterials(items);
+  const filterKey = JSON.stringify([
+    query,
+    role,
+    collection,
+    clothingCategory,
+    clothingFacets,
+    poseFilters,
+  ]);
+  const pagination = useMaterialPagination(groups.length, filterKey, initial.page);
+  const visibleGroups = groups.slice(pagination.start, pagination.end);
   const faces = groups.map(
     (group) =>
       group.materials.find((material) => material.id === variants[group.id]) ??
@@ -159,6 +187,48 @@ export default function MaterialsPage() {
       group.materials.find((material) => material.poseReference?.representation === 'lineart') ??
       group.materials[0],
   );
+  const browserState = {
+    query,
+    role,
+    collection,
+    clothingCategory,
+    clothingFacets,
+    poseFilters,
+    page: pagination.page,
+    variants,
+    scrollY: rememberedScroll.current,
+  };
+  useEffect(() => {
+    saveMaterialBrowserState({
+      query,
+      role,
+      collection,
+      clothingCategory,
+      clothingFacets,
+      poseFilters,
+      page: pagination.page,
+      variants,
+      scrollY: rememberedScroll.current,
+    });
+  }, [
+    query,
+    role,
+    collection,
+    clothingCategory,
+    clothingFacets,
+    poseFilters,
+    pagination.page,
+    variants,
+  ]);
+  useEffect(() => {
+    if (id) return;
+    const frame = requestAnimationFrame(() => window.scrollTo(0, rememberedScroll.current));
+    return () => cancelAnimationFrame(frame);
+  }, [id]);
+  const rememberPosition = () => {
+    rememberedScroll.current = window.scrollY;
+    saveMaterialBrowserState({ ...browserState, scrollY: window.scrollY });
+  };
   const visibleKey = JSON.stringify(faces.map((material) => material.id));
   useEffect(() => {
     const visible: string[] = JSON.parse(visibleKey);
@@ -392,6 +462,7 @@ export default function MaterialsPage() {
                 onChange={(event) => {
                   setRole(event.target.value);
                   setClothingCategory('');
+                  setClothingFacets(EMPTY_CLOTHING_FACETS);
                   setPoseFilters({ posture: '', view: '' });
                 }}
               >
@@ -403,7 +474,12 @@ export default function MaterialsPage() {
               </select>
             </label>
             {role === 'clothing' && (
-              <ClothingMaterialFilter value={clothingCategory} onChange={setClothingCategory} />
+              <ClothingMaterialFilter
+                value={clothingCategory}
+                onChange={setClothingCategory}
+                facets={clothingFacets}
+                onFacetsChange={setClothingFacets}
+              />
             )}
           </div>
           {role === 'pose' && <PoseMaterialFilters value={poseFilters} onChange={setPoseFilters} />}
@@ -433,12 +509,19 @@ export default function MaterialsPage() {
                 <button
                   type="button"
                   className={UI_BTN_SECONDARY}
-                  disabled={!faces.length}
+                  disabled={!visibleGroups.length}
                   onClick={() =>
-                    setBatchIds(selectVisibleMaterials(faces.map((material) => material.id)))
+                    setBatchIds(
+                      selectVisibleMaterials([
+                        ...batchIds,
+                        ...faces
+                          .slice(pagination.start, pagination.end)
+                          .map((material) => material.id),
+                      ]),
+                    )
                   }
                 >
-                  {zh ? '全選目前素材' : 'Select visible'}
+                  {zh ? '全選本頁素材' : 'Select visible'}
                 </button>
                 <button
                   type="button"
@@ -513,15 +596,20 @@ export default function MaterialsPage() {
               />
             </label>
           )}
-          <p className="material-browser-count" role="status">
-            {zh ? `${groups.length} 組素材` : `${groups.length} references`}
-          </p>
+          {batchMode && (
+            <p className="material-browser-count">
+              {zh
+                ? '全選只加入本頁素材；其他頁的選取會保留。變更篩選時會移除不符合條件的選取。'
+                : 'Select visible adds this page. Other pages stay selected; changing filters removes nonmatching selections.'}
+            </p>
+          )}
+          <MaterialPagination {...pagination} total={groups.length} onChange={pagination.setPage} />
           <div className="material-browser-grid">
-            {groups.map((group, index) => (
+            {visibleGroups.map((group, index) => (
               <MaterialGroupCard
                 key={group.id}
                 group={group}
-                displayedMaterial={faces[index]}
+                displayedMaterial={faces[pagination.start + index]}
                 onVariantChange={(next) => {
                   setVariants((current) => ({ ...current, [group.id]: next.id }));
                   setBatchIds((current) =>
@@ -584,6 +672,7 @@ export default function MaterialsPage() {
                       <Link
                         className={UI_BTN_SECONDARY}
                         to={`${ROUTES.MATERIALS}/${material.id}`}
+                        onClick={rememberPosition}
                         aria-label={`${zh ? material.titleZh : material.title} ${zh ? '素材詳情' : 'details'}`}
                       >
                         {zh ? '素材詳情' : 'Details'}
@@ -594,6 +683,13 @@ export default function MaterialsPage() {
               </MaterialGroupCard>
             ))}
           </div>
+          {pagination.pages > 1 && (
+            <MaterialPagination
+              {...pagination}
+              total={groups.length}
+              onChange={pagination.setPage}
+            />
+          )}
           {items.length === 0 && (
             <div className="space-y-3">
               <p role="status" className="theme-ink-muted">
@@ -606,6 +702,7 @@ export default function MaterialsPage() {
                   setQuery('');
                   setCollection('all');
                   setClothingCategory('');
+                  setClothingFacets(EMPTY_CLOTHING_FACETS);
                   setPoseFilters({ posture: '', view: '' });
                 }}
               >

@@ -6593,4 +6593,2737 @@ export const GENERATED_TARGET_BATCHES = Object.freeze([
       },
     },
   },
+  {
+    manifest: 'images/tryon-materials/remaining-166-batch-001-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-166-batch-001-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'outfit-spr-0245': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-spr-0246': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-spr-0247': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-spr-0248': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-spr-0251': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-spr-0252': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-spr-0253': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-spr-0254': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-spr-0255': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-spr-0257': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-spr-0258': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-spr-0259': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-spr-0260': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0106': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0107': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0108': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0109': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0110': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0111': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0112': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/remaining-166-batch-002-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-166-batch-002-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'outfit-sum-0113': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0114': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0115': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0116': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0117': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0118': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0120': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0121': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0122': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0123': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0124': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0125': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0126': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0127': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0128': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0129': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0130': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0131': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0132': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0133': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/remaining-166-batch-003-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-166-batch-003-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'outfit-sum-0134': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0135': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0136': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0137': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0138': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0139': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0140': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0141': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0142': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0143': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0144': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0145': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0146': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0147': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0148': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0149': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0150': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0151': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0152': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0153': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/remaining-166-batch-004-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-166-batch-004-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'outfit-sum-0154': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0155': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0156': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0157': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0158': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0159': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sum-0160': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0208': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0209': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0210': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0212': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0213': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0215': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0216': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0217': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0218': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0219': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0220': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0223': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0224': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/remaining-166-batch-005-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-166-batch-005-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'outfit-aut-0225': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0226': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0227': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0228': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0229': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0231': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0232': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0233': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0235': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0236': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0237': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0238': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0239': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0240': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0241': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0244': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0245': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0246': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0247': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0248': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/remaining-166-batch-006-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-166-batch-006-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'outfit-aut-0249': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0250': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0251': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0252': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0253': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0254': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0255': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0256': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0257': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0258': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0259': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-aut-0260': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0204': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0205': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0206': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0207': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0208': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0209': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0210': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0211': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/remaining-166-batch-007-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-166-batch-007-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'outfit-win-0212': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0213': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0214': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0215': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0216': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0217': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0218': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0219': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0220': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0222': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0223': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0224': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0225': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0226': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0227': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0228': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0229': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0230': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0231': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0232': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/remaining-166-batch-008-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-166-batch-008-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'outfit-win-0233': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0234': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0235': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0236': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0237': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0238': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0239': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0240': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0241': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0242': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0243': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0244': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0245': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0247': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0248': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0249': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0250': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0251': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0252': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0253': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/remaining-166-batch-009-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-166-batch-009-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'outfit-win-0254': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0255': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0257': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0258': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0259': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-win-0260': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/remaining-271-batch-001-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-271-batch-001-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'pose-full-sexy-p001': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p001',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p002': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p002',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p005': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p005',
+          posture: 'standing',
+          view: 'profile',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p008': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p008',
+          posture: 'standing',
+          view: 'front',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p011': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p011',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p012': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p012',
+          posture: 'standing',
+          view: 'front',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p013': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p013',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p015': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p015',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p016': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p016',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p021': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p021',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p025': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p025',
+          posture: 'seated',
+          view: 'profile',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p026': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p026',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p028': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p028',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p030': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p030',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p034': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p034',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p035': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p035',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p038': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p038',
+          posture: 'kneeling',
+          view: 'profile',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p039': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p039',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p041': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p041',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/remaining-271-batch-003-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-271-batch-003-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'pose-full-sexy-p075': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p075',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p076': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p076',
+          posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p077': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p077',
+          posture: 'kneeling',
+          view: 'profile',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p079': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p079',
+          posture: 'lying',
+          view: 'profile',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p080': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p080',
+          posture: 'lying',
+          view: 'profile',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-upper80v2-p027': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-upper80v2-p027',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-upper80v2-p035': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-upper80v2-p035',
+          posture: 'standing',
+          view: 'front',
+          cameraHeight: 'high-angle',
+          framing: 'full-body',
+        },
+      },
+      'pose-upper80v2-p036': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-upper80v2-p036',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-upper80v2-p038': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-upper80v2-p038',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-upper80v2-p040': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-upper80v2-p040',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-upper80v2-p043': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-upper80v2-p043',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-upper80v2-p046': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-upper80v2-p046',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-upper80v2-p048': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-upper80v2-p048',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-upper80v2-p057': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-upper80v2-p057',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-upper80v2-p058': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-upper80v2-p058',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-upper80v2-p063': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-upper80v2-p063',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-upper80v2-p067': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-upper80v2-p067',
+          posture: 'kneeling',
+          view: 'front',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-upper80v2-p068': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-upper80v2-p068',
+          posture: 'kneeling',
+          view: 'profile',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-upper80v2-p071': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-upper80v2-p071',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-upper80v2-p075': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-upper80v2-p075',
+          posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/remaining-271-batch-004-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-271-batch-004-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'outfit-lng-0105': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0106': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0107': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0108': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0109': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0110': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0111': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0112': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0113': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0114': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0115': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0116': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0117': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0120': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0121': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0122': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0123': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0124': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0125': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0126': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/remaining-271-batch-005-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-271-batch-005-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'outfit-lng-0127': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0128': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0130': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0131': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0133': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0134': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0135': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0136': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0137': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0138': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0139': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0141': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0143': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0144': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0145': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0146': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0147': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0149': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0150': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0151': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/remaining-271-batch-006-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-271-batch-006-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'outfit-lng-0152': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0154': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0156': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0157': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0158': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0159': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0160': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0161': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0162': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0163': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0168': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0169': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0170': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0171': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0172': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0173': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0174': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0175': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0176': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0177': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/remaining-271-batch-007-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-271-batch-007-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'outfit-lng-0178': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0179': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0180': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0181': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0182': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0183': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0184': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0186': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0188': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0189': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0191': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0192': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0193': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0194': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0195': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0196': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0197': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0198': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0200': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0201': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/remaining-271-batch-008-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-271-batch-008-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'outfit-lng-0202': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0203': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0204': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0001': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0002': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0003': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0004': {
+        role: 'clothing',
+        clothing: {
+          category: 'trousers',
+        },
+      },
+      'outfit-lng-0005': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0006': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0007': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0008': {
+        role: 'clothing',
+        clothing: {
+          category: 'trousers',
+        },
+      },
+      'outfit-lng-0009': {
+        role: 'clothing',
+        clothing: {
+          category: 'trousers',
+        },
+      },
+      'outfit-lng-0010': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0011': {
+        role: 'clothing',
+        clothing: {
+          category: 'outerwear',
+        },
+      },
+      'outfit-lng-0012': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0013': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0014': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0015': {
+        role: 'clothing',
+        clothing: {
+          category: 'outerwear',
+        },
+      },
+      'outfit-lng-0017': {
+        role: 'clothing',
+        clothing: {
+          category: 'trousers',
+        },
+      },
+      'outfit-lng-0018': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/remaining-271-batch-009-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-271-batch-009-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'outfit-lng-0019': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0020': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0021': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0022': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0023': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0024': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0025': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0026': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0027': {
+        role: 'clothing',
+        clothing: {
+          category: 'trousers',
+        },
+      },
+      'outfit-lng-0028': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0030': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0032': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0035': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0036': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0037': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0038': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0039': {
+        role: 'clothing',
+        clothing: {
+          category: 'outerwear',
+        },
+      },
+      'outfit-lng-0040': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0042': {
+        role: 'clothing',
+        clothing: {
+          category: 'trousers',
+        },
+      },
+      'outfit-lng-0044': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/remaining-271-batch-010-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-271-batch-010-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'outfit-lng-0045': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0046': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0048': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0050': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0052': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0054': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0055': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0056': {
+        role: 'clothing',
+        clothing: {
+          category: 'outerwear',
+        },
+      },
+      'outfit-lng-0057': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0058': {
+        role: 'clothing',
+        clothing: {
+          category: 'trousers',
+        },
+      },
+      'outfit-lng-0060': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0061': {
+        role: 'clothing',
+        clothing: {
+          category: 'trousers',
+        },
+      },
+      'outfit-lng-0063': {
+        role: 'clothing',
+        clothing: {
+          category: 'outerwear',
+        },
+      },
+      'outfit-lng-0065': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0066': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0068': {
+        role: 'clothing',
+        clothing: {
+          category: 'trousers',
+        },
+      },
+      'outfit-lng-0069': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0073': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0074': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0075': {
+        role: 'clothing',
+        clothing: {
+          category: 'outerwear',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/remaining-271-batch-011-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-271-batch-011-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'outfit-lng-0076': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0079': {
+        role: 'clothing',
+        clothing: {
+          category: 'trousers',
+        },
+      },
+      'outfit-lng-0085': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0087': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0092': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0096': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0097': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0098': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0099': {
+        role: 'clothing',
+        clothing: {
+          category: 'trousers',
+        },
+      },
+      'outfit-lng-0101': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-lng-0102': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0001': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0002': {
+        role: 'clothing',
+        clothing: {
+          category: 'dress',
+        },
+      },
+      'outfit-sxy-0004': {
+        role: 'clothing',
+        clothing: {
+          category: 'skirt',
+        },
+      },
+      'outfit-sxy-0005': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0006': {
+        role: 'clothing',
+        clothing: {
+          category: 'dress',
+        },
+      },
+      'outfit-sxy-0007': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0009': {
+        role: 'clothing',
+        clothing: {
+          category: 'dress',
+        },
+      },
+      'outfit-sxy-0010': {
+        role: 'clothing',
+        clothing: {
+          category: 'dress',
+        },
+      },
+      'outfit-sxy-0012': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/remaining-271-batch-012-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-271-batch-012-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'outfit-sxy-0013': {
+        role: 'clothing',
+        clothing: {
+          category: 'skirt',
+        },
+      },
+      'outfit-sxy-0016': {
+        role: 'clothing',
+        clothing: {
+          category: 'dress',
+        },
+      },
+      'outfit-sxy-0018': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0019': {
+        role: 'clothing',
+        clothing: {
+          category: 'dress',
+        },
+      },
+      'outfit-sxy-0020': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0021': {
+        role: 'clothing',
+        clothing: {
+          category: 'skirt',
+        },
+      },
+      'outfit-sxy-0022': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0023': {
+        role: 'clothing',
+        clothing: {
+          category: 'dress',
+        },
+      },
+      'outfit-sxy-0026': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0027': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0029': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0032': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0034': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/remaining-271-batch-002-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-271-batch-002-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'pose-full-sexy-p044': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p044',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p045': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p045',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p047': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p047',
+          posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p048': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p048',
+          posture: 'lying',
+          view: 'profile',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p050': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p050',
+          posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p052': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p052',
+          posture: 'lying',
+          view: 'profile',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p056': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p056',
+          posture: 'lying',
+          view: 'profile',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p057': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p057',
+          posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p058': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p058',
+          posture: 'lying',
+          view: 'profile',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p059': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p059',
+          posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p062': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p062',
+          posture: 'lying',
+          view: 'profile',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p065': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p065',
+          posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+    },
+  },
 ]);

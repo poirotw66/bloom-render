@@ -52,3 +52,7 @@ skills-lock.json
 
 # Local generated images and personal reference photos
 /output/imagegen/
+/output/tryon-evaluation/
+
+# Local browser screenshots and verification artifacts
+/output/qa/

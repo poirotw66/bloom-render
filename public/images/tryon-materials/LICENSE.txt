@@ -21,8 +21,16 @@ AI-generated clothing and pose references (LicenseRef-AI-Generated)
 
 The twelve clothing PNGs listed in clothing-generation-manifest.json and the
 sixty clothing/pose PNGs listed in reference-generation-2026-11-28-manifest.json
-were generated for BloomRender using the OpenAI image API and original text
-prompts.
+and the 976 WebP references listed in the 49 target-1000-batch-*-manifest.json
+files were generated for BloomRender using the OpenAI image API and original
+text prompts. The new WebPs contain 902 complete outfits and 74 single-view poses.
+Their original PNG outputs remain in local archives; each public manifest binds
+both the original PNG hash and the distributed WebP hash.
+The additional 166 complete outfit WebPs in the nine
+remaining-166-batch-*-manifest.json files were generated on 2026-11-29 with the
+same model and settings, original text prompts and zero input photographs.
+Their original PNG outputs are retained locally, with both hashes recorded in
+the public manifests. They use the same LicenseRef-AI-Generated use statement.
 No input photographs, people, branded products or PoseWear images were supplied.
 The manifest records the requested model, settings, exact prompts and file
 SHA-256 values. These images are not photographs of actual products or real people.
@@ -32,3 +40,11 @@ BloomRender provides these outputs for display, download and use as clothing
 or pose references. LicenseRef-AI-Generated identifies this provenance and use statement;
 it is not a claim of exclusive copyright or a CC0 public-domain dedication.
 It does not grant rights to any third-party person or brand.
+
+The 224 additional WebP references in the twelve
+remaining-271-batch-*-manifest.json files were generated on 2026-11-29 using
+original text and zero input images: 173 clothing references and 51 neutral
+adult-proportioned mannequin pose studies. Each was visually reviewed before
+publication and has a locally retained original PNG bound by SHA-256.
+These references use the same LicenseRef-AI-Generated provenance/use statement.
+Unfinished, API-rejected or visually rejected images are not published assets.

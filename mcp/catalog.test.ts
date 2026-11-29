@@ -23,7 +23,7 @@ describe('clothing discovery search', () => {
   it('intersects category, role and multilingual keywords with browser-equivalent term matching', () => {
     expect(
       catalog.searchReferences({ clothingCategory: 'trousers', query: '褲子', limit: 50 }).total,
-    ).toBe(9);
+    ).toBe(TRYON_MATERIALS.filter((item) => item.clothing?.category === 'trousers').length);
     expect(catalog.searchReferences({ role: 'pose', clothingCategory: 'trousers' }).items).toEqual(
       [],
     );
@@ -83,20 +83,25 @@ describe('read-only material catalog', () => {
       framing: 'full-body',
     });
     expect(seated.items.map((item) => item.id)).toEqual(['pose-seated-profile']);
-    expect(
-      [
-        ...catalog.searchReferences({ posture: 'standing', limit: 50 }).items,
-        ...catalog.searchReferences({ posture: 'standing', limit: 50, offset: 50 }).items,
-      ].map((item) => item.id),
-    ).toEqual(
-      TRYON_MATERIALS.filter((item) => item.pose?.posture === 'standing').map((item) => item.id),
+    const standingIds = TRYON_MATERIALS.filter((item) => item.pose?.posture === 'standing').map(
+      (item) => item.id,
     );
+    const standingPages = Array.from({ length: Math.ceil(standingIds.length / 50) }, (_, page) =>
+      catalog.searchReferences({ posture: 'standing', limit: 50, offset: page * 50 }),
+    );
+    expect(standingPages.flatMap((page) => page.items.map((item) => item.id))).toEqual(standingIds);
     expect(
       catalog.searchReferences({ groupId: 'hand-on-hip' }).items.map((item) => item.id),
     ).toEqual(['pose-hand-on-hip']);
     expect(catalog.searchReferences({ groupId: 'unknown-group' }).items).toEqual([]);
     expect(catalog.searchReferences({ role: 'clothing', view: 'front' }).items).toEqual([]);
-    expect(catalog.searchReferences({ cameraHeight: 'high-angle' }).items).toEqual([]);
+    expect(
+      catalog.searchReferences({ cameraHeight: 'high-angle' }).items.map((item) => item.id),
+    ).toEqual(
+      TRYON_MATERIALS.filter((item) => item.pose?.cameraHeight === 'high-angle').map(
+        (item) => item.id,
+      ),
+    );
     const expectedThreeQuarter = TRYON_MATERIALS.filter(
       (item) => item.pose?.view === 'three-quarter',
     ).map((item) => item.id);
@@ -112,7 +117,7 @@ describe('read-only material catalog', () => {
     expect(catalog.searchReferences({ query: '未標示' }).items).toHaveLength(3);
     expect(
       catalog.searchReferences({ posture: 'seated', view: 'front' }).items.map((item) => item.id),
-    ).toEqual(['seated-study-front-lineart', 'seated-study-front-depth']);
+    ).toEqual(expect.arrayContaining(['seated-study-front-lineart', 'seated-study-front-depth']));
     expect(outputSchemas.searchReferences.safeParse(seated).success).toBe(true);
   });
 
@@ -313,7 +318,7 @@ describe('read-only material catalog', () => {
             ? 'image/webp'
             : 'image/png',
           requiresRasterization: false,
-          pose: { posture, view: 'three-quarter' },
+          pose: TRYON_MATERIALS.find((material) => material.id === reference.id)!.pose,
         });
         const batch = GENERATED_MATERIAL_BATCHES.find((entry) =>
           Object.hasOwn(entry.entries, reference.id),
@@ -330,7 +335,7 @@ describe('read-only material catalog', () => {
           language: 'en',
         });
         expect(brief.recipe.materialIds).toEqual(['white-oxford-shirt', reference.id]);
-        expect(brief.prompt).toContain(`posture=${posture}; view=three-quarter`);
+        expect(brief.prompt).toContain(`posture=${posture}; view=${reference.pose!.view}`);
         expect(brief.prompt).not.toContain('Reference representation=depth');
         expect(outputSchemas.getReference.safeParse(reference).success).toBe(true);
       }

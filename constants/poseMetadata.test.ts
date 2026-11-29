@@ -131,13 +131,12 @@ describe('structured pose metadata', () => {
         expect(material.license).toBe('LicenseRef-AI-Generated');
         expect(material.pose).toMatchObject({
           posture,
-          view: 'three-quarter',
-          cameraHeight: 'eye-level',
           framing: 'full-body',
         });
+        expect(parsePoseMetadata(material.pose)).not.toBeNull();
         expect(material.poseReference).toBeUndefined();
         const prompt = getMaterialPrompt(material);
-        expect(prompt).toContain(`posture=${posture}; view=three-quarter`);
+        expect(prompt).toContain(`posture=${posture}; view=${material.pose!.view}`);
         expect(prompt).not.toContain('Reference representation=');
         expect(prompt).not.toMatch(/create one original|create.*flat lay/i);
         expect(prompt).toMatch(/do not transfer.*mannequin/i);
@@ -150,6 +149,20 @@ describe('structured pose metadata', () => {
       expect(getMaterialPrompt(material)).toBe(material.prompt);
   });
 
+  it('preserves the reviewed profile and high-angle cameras of the new mannequin references', () => {
+    for (const [id, posture, view, cameraHeight] of [
+      ['pose-full-sexy-p038', 'kneeling', 'profile', 'eye-level'],
+      ['pose-full-sexy-p025', 'seated', 'profile', 'eye-level'],
+      ['pose-upper80v2-p035', 'standing', 'front', 'high-angle'],
+    ] as const) {
+      const material = TRYON_MATERIALS.find((item) => item.id === id)!;
+      expect(material.pose).toMatchObject({ posture, view, cameraHeight });
+      expect(matchesPoseFilters(material, { posture, view, cameraHeight })).toBe(true);
+      expect(matchesPoseFilters(material, { view: 'three-quarter' })).toBe(false);
+      expect(getMaterialPrompt(material)).toContain(`view=${view}; cameraHeight=${cameraHeight}`);
+    }
+  });
+
   it('supports bilingual discovery and deterministic filters without changing selections', () => {
     const seated = TRYON_MATERIALS.find((item) => item.id === 'pose-seated-profile')!;
     const ids = TRYON_MATERIALS.map((item) => item.id);
@@ -159,12 +172,18 @@ describe('structured pose metadata', () => {
       TRYON_MATERIALS.filter((item) =>
         matchesPoseFilters(item, { posture: 'seated', view: 'profile' }),
       ).map((item) => item.id),
-    ).toEqual([seated.id, 'seated-study-profile-lineart', 'seated-study-profile-depth']);
+    ).toEqual(
+      expect.arrayContaining([
+        seated.id,
+        'seated-study-profile-lineart',
+        'seated-study-profile-depth',
+      ]),
+    );
     expect(
       TRYON_MATERIALS.filter((item) =>
         matchesPoseFilters(item, { posture: 'seated', view: 'front' }),
       ).map((item) => item.id),
-    ).toEqual(['seated-study-front-lineart', 'seated-study-front-depth']);
+    ).toEqual(expect.arrayContaining(['seated-study-front-lineart', 'seated-study-front-depth']));
     expect(matchesPoseFilters(TRYON_MATERIALS[0], { posture: 'standing' })).toBe(false);
     expect(TRYON_MATERIALS.map((item) => item.id)).toEqual(ids);
     expect(matchesPoseFilters(seated, { groupId: 'seated', cameraHeight: 'unspecified' })).toBe(

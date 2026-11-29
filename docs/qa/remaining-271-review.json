@@ -1,0 +1,114 @@
+{
+  "approved": 271,
+  "newIntegrated": 224,
+  "awaitingGeneration": 45,
+  "needsCorrection": 1,
+  "apiBlocked": 1,
+  "sourceSubjectsComplete": 1390,
+  "catalogRows": 1502,
+  "baselineRowsAndImageBytesPreserved": 1278,
+  "originalPngsDecoded": 224,
+  "inventorySourceRowsPreserved": 1695,
+  "estimatedAttemptUsd": 14.665725,
+  "budgetLimitUsd": 20,
+  "actualBilledUsd": null,
+  "updatedOn": "2026-11-29",
+  "state": "blocked-credit-balance",
+  "generation": {
+    "model": "gpt-image-2.6-sunburst",
+    "size": "1024x1024",
+    "quality": "medium",
+    "n": 1,
+    "outputFormat": "png",
+    "inputImages": 0,
+    "concurrency": 5
+  },
+  "logicalApiStarts": 258,
+  "sdkRetryEvents": 54,
+  "successfulPngResponses": 225,
+  "visualReview": {
+    "inspected": 225,
+    "passed": 224,
+    "needsCorrection": 1,
+    "qualityFailure": "pose-full-sexy-p023 supports on a straight hand instead of the specified bent elbow. Kept local, not published.",
+    "scope": "Reference composition, text-topic correspondence and image framing, not general try-on accuracy."
+  },
+  "newRoles": {
+    "clothing": 173,
+    "pose": 51
+  },
+  "clothingCategories": {
+    "outfit": 146,
+    "trousers": 11,
+    "outerwear": 6,
+    "dress": 7,
+    "skirt": 3
+  },
+  "distribution": {
+    "quality95Webp": 224,
+    "losslessWebp": 0,
+    "minimumRecordedPsnrDb": 38.2734,
+    "originalPngBytes": 336836487,
+    "websiteBytes": 39543884
+  },
+  "stop": {
+    "code": "credit_balance_exhausted",
+    "quotaFailedLogicalJobs": 27,
+    "requestsStopped": true,
+    "pendingOriginalGeneration": 45,
+    "pendingQualityCorrection": 1,
+    "safetyRefusalsNotRetried": 1,
+    "budgetAuthorizationRetainedUsd": 20,
+    "requiresNewBudgetApproval": false,
+    "requiresAccountCreditRestoration": true
+  },
+  "billingNote": "Conservative retry-aware planning estimate charges every started request and SDK retry, including quota failures and interrupted requests. This is not actual billed usage; quota failures may not be billed. Actual API invoice is authoritative.",
+  "preservation": {
+    "baselineCatalogRowsAndImageBytes": 1278,
+    "sourceInventoryRows": 1695,
+    "upstreamImagesUsed": 0,
+    "userPortraitsUsed": 0,
+    "mitNoticeUnchanged": true,
+    "other258SourceRowsNotMarkedComplete": true
+  },
+  "archives": {
+    "run": "output/imagegen/remaining-271-2026-11-29",
+    "reviewCsv": "output/imagegen/remaining-271-2026-11-29/remaining-271.csv",
+    "originalPngs": "output/imagegen/remaining-271-2026-11-29/selected",
+    "resume": "output/imagegen/remaining-271-2026-11-29/resume-checkpoint.json",
+    "approvedPromptSet": "output/imagegen/remaining-271-2026-11-29/approved-plan.json"
+  },
+  "validation": {
+    "preservationAndProvenanceAudit": "passed",
+    "source": "passed: 2078 catalog asset references",
+    "built": "passed: 2078 catalog asset references and1523 HTML shells",
+    "unit": {
+      "files": 150,
+      "passed": 954
+    },
+    "browser": {
+      "passed": 34,
+      "newContinuationReference": "outfit-sxy-0016 and pose-full-sexy-p001 exact bytes preserved through try-on and history replay",
+      "viewports": [390, 1440],
+      "providerCalls": "Mocked for workflow tests; no additional paid API calls."
+    },
+    "typecheck": "passed",
+    "lint": "passed",
+    "format": "passed",
+    "gitDiffCheck": "passed",
+    "creditStopGuard": "verified: refused a new supplemental job start without changing ledger or making any API request",
+    "bundle": {
+      "zhTwInitialGzipBytes": 165135,
+      "budgetBytes": 179200
+    },
+    "staticSite": {
+      "bytes": 479441389,
+      "budgetBytes": 943718400
+    }
+  },
+  "regressionUpdates": [
+    "Catalog growth no longer assumes fixed dress/skirt/shorts/outerwear counts.",
+    "MCP standing searches paginate beyond100 references.",
+    "Pose filtering and prompts preserve actual profile, front and high-angle camera metadata."
+  ]
+}
