@@ -12,6 +12,20 @@ import { runImageGeneration } from '../../services/gemini/runImageGeneration';
 import { useMultiPerson } from './useMultiPerson';
 import * as viralTemplateHelpers from '../../utils/applyViralTemplate';
 import { getViralTemplateById, type ViralTemplate } from '../../constants/viralTemplates';
+import { materialFile } from '../../utils/materialFile';
+
+vi.mock('../../constants/tryOnMaterials', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../constants/tryOnMaterials')>();
+  const pose = actual.TRYON_MATERIALS.find((item) => item.role === 'pose')!;
+  return {
+    ...actual,
+    TRYON_MATERIALS: [
+      ...actual.TRYON_MATERIALS,
+      { ...pose, id: 'fixture-two-person-pose', subjectCount: 2 },
+    ],
+  };
+});
+vi.mock('../../utils/materialFile', () => ({ materialFile: vi.fn() }));
 
 vi.mock('../../services/gemini/runImageGeneration', () => ({ runImageGeneration: vi.fn() }));
 vi.mock('../../hooks/useDemoSampleInput', () => ({ useDemoSampleFiles: () => undefined }));
@@ -38,9 +52,11 @@ function deferred<T = string>() {
   return { promise, resolve, reject };
 }
 
-function mount() {
+function mount(path = '/multi-person') {
   const hook = renderHook(() => useMultiPerson(), {
-    wrapper: ({ children }: { children: ReactNode }) => <MemoryRouter>{children}</MemoryRouter>,
+    wrapper: ({ children }: { children: ReactNode }) => (
+      <MemoryRouter initialEntries={[path]}>{children}</MemoryRouter>
+    ),
   });
   act(() => {
     hook.result.current.addFiles([
@@ -54,6 +70,7 @@ function mount() {
 beforeEach(() => {
   vi.useFakeTimers();
   vi.mocked(runImageGeneration).mockReset();
+  vi.mocked(materialFile).mockReset();
   vi.spyOn(viralTemplateHelpers, 'loadViralTemplate').mockImplementation(async (id) =>
     getViralTemplateById(id),
   );
@@ -66,6 +83,49 @@ afterEach(() => {
 });
 
 describe('multi-person generation lifecycle', () => {
+  it('preserves existing extra portraits when a paired pose is selected and blocks generation until extras are removed', async () => {
+    const { result } = mount();
+    act(() => result.current.addFiles([new File(['third'], 'third.png', { type: 'image/png' })]));
+    act(() => result.current.setPoseId('fixture-two-person-pose'));
+    expect(result.current.files).toHaveLength(3);
+    expect(result.current.canGenerate).toBe(false);
+    await act(async () => result.current.generate());
+    expect(runImageGeneration).not.toHaveBeenCalled();
+    expect(materialFile).not.toHaveBeenCalled();
+    act(() => result.current.removeAt(2));
+    expect(result.current.canGenerate).toBe(true);
+    expect(result.current.files.map((file) => file.name)).toEqual(['first.png', 'second.png']);
+  });
+
+  it('sends exactly two ordered identities and the separate pose file, preserving the pose on reload', async () => {
+    const poseFile = new File(['reviewed-pose-bytes'], 'pair.webp', { type: 'image/webp' });
+    vi.mocked(materialFile).mockResolvedValueOnce(poseFile);
+    vi.mocked(runImageGeneration).mockResolvedValueOnce('paired-result');
+    const { result } = mount('/multi-person?pose=fixture-two-person-pose');
+    expect(result.current.selectedPose?.subjectCount).toBe(2);
+    expect(result.current.max).toBe(2);
+    act(() => result.current.move(1, -1));
+    await act(async () => result.current.generate());
+    const call = vi.mocked(runImageGeneration).mock.calls[0][0];
+    expect(call.images).toEqual([result.current.files[0], result.current.files[1], poseFile]);
+    expect(result.current.files[0].name).toBe('second.png');
+    expect(call.prompt).toContain('Images 1 and 2 are the only identity portraits');
+    expect(call.prompt).toContain('leftmost reference figure');
+    expect(result.current.resultUrl).toBe('paired-result');
+  });
+
+  it('blocks invalid pose links and requires exactly two portraits before any provider request', async () => {
+    const { result } = mount('/multi-person?pose=missing-pose');
+    expect(result.current.canGenerate).toBe(false);
+    await act(async () => result.current.generate());
+    expect(runImageGeneration).not.toHaveBeenCalled();
+    act(() => result.current.setPoseId('fixture-two-person-pose'));
+    act(() => result.current.removeAt(0));
+    expect(result.current.canGenerate).toBe(false);
+    await act(async () => result.current.generate());
+    expect(runImageGeneration).not.toHaveBeenCalled();
+    expect(result.current.files).toHaveLength(1);
+  });
   it('does not call the provider when cancelled while template prompts are loading', async () => {
     const pending = deferred<ViralTemplate | undefined>();
     vi.mocked(viralTemplateHelpers.loadViralTemplate).mockReturnValueOnce(pending.promise);

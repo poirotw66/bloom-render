@@ -1,7 +1,7 @@
 {
   "v": 1,
   "updatedOn": "2026-11-29",
-  "status": "remaining-271-blocked-credit-balance",
+  "status": "all-eligible-topics-addressed-with-explicit-replacements",
   "procedure": [
     "盤點與去重",
     "列出項目、來源與費用",
@@ -18,15 +18,18 @@
     "poseViews": 1439,
     "localCsv": "output/imagegen/asset-plan-2026-11-28/complete-source-inventory.csv",
     "coverageCounts": {
-      "本輪單一機位已完成": 149,
-      "未排程，需另行審核": 258,
-      "271續補：待修正": 1,
-      "271續補：待補充API餘額": 45,
+      "本輪單一機位已完成": 157,
+      "中性替代參考已完成": 128,
+      "文字主題重用已確認": 130,
       "271續補：API拒絕，未重試": 1,
       "整套原創服裝已完成": 1068,
-      "原創服裝參考已完成": 173
+      "原創服裝參考已完成": 211
     },
-    "note": "來源整套服裝與我們生成的單件服裝不是一對一關係。不得用1695減60宣稱剩餘1635項。"
+    "note": "來源整套服裝與我們生成的單件服裝不是一對一關係。不得用1695減60宣稱剩餘1635項。",
+    "individuallyGeneratedSubjects": 1436,
+    "coveredSubjectsIncludingReuse": 1566,
+    "neutralReplacementsCompleted": 128,
+    "addressedTopicsIncludingNeutralReplacements": 1694
   },
   "completedBatch": {
     "id": "reference60-2026-11-28",
@@ -599,9 +602,9 @@
   "continuation271": {
     "subjects": 271,
     "kind": "mixed",
-    "state": "blocked-credit-balance",
-    "alreadyIntegrated": 224,
-    "pendingGeneration": 45,
+    "state": "complete-except-api-refusal",
+    "alreadyIntegrated": 270,
+    "pendingGeneration": 0,
     "approvedBudgetUsd": 20,
     "poseSubjects": 60,
     "clothingSubjects": 211,
@@ -612,11 +615,45 @@
     "approvedBudgetLimitUsd": 20,
     "localReviewCsv": "output/imagegen/remaining-271-2026-11-29/remaining-271.csv",
     "websiteFormat": "1024px WebP quality95, lossless fallback if fidelity below38dB",
-    "remaining": 47,
-    "needsCorrection": 1,
+    "remaining": 1,
+    "needsCorrection": 0,
     "apiBlocked": 1,
-    "apiLogicalAttempts": 258,
+    "apiLogicalAttempts": 304,
     "sdkRetryEvents": 54,
-    "actualBilledUsd": null
+    "actualBilledUsd": null,
+    "eligibleRemaining": 0,
+    "estimatedAttemptUsd": 16.829275
+  },
+  "topicReuse": {
+    "state": "confirmed",
+    "sourceSubjects": 130,
+    "clothingSubjects": 128,
+    "poseSubjects": 2,
+    "newImages": 0,
+    "newApiCalls": 0,
+    "mapping": "docs/generation/confirmed-topic-reuse.json",
+    "metric": "Exact text-topic coverage, not an upstream image comparison or130 newly generated images."
+  },
+  "neutral128": {
+    "subjects": 128,
+    "state": "complete",
+    "singlePerson": 73,
+    "twoPerson": 55,
+    "alreadyIntegrated": 128,
+    "pendingGeneration": 0,
+    "scope": "neutral-replacements-not-original-pose-reproduction",
+    "approvedCumulativeLimitUsd": 25,
+    "carriedPriorAttemptEstimateUsd": 16.829275,
+    "localPlan": "output/imagegen/neutral-128-2026-11-29/plan.json",
+    "originalArchive": "output/imagegen/neutral-128-2026-11-29/selected",
+    "approvedBudgetUsd": 25,
+    "needsCorrection": 0,
+    "apiBlocked": 0,
+    "estimatedCumulativeAttemptUsd": 23.075770000000002,
+    "apiLogicalAttempts": 130,
+    "localReviewCsv": "output/imagegen/neutral-128-2026-11-29/neutral-128.csv",
+    "checkpoint": "docs/generation/neutral-128-checkpoint.json",
+    "review": "docs/qa/neutral-128-review.json",
+    "eligibleRemaining": 0
   }
 }

@@ -29,6 +29,7 @@ import {
   type TryOnDraft,
 } from '../../utils/tryOnDraftDb';
 import { TRYON_MATERIALS, type TryOnMaterial } from '../../constants/tryOnMaterials';
+import { supportsSinglePersonTryOn } from '../../constants/materialCompatibility.mjs';
 import {
   TRYON_OPTIONAL_REFERENCE_ROLES,
   parseTryOnRecipe,
@@ -267,7 +268,7 @@ export function useTryOn() {
         TRYON_MATERIALS.find((material) => material.id === id),
       );
       if (
-        materials.some((material) => !material) ||
+        materials.some((material) => !material || !supportsSinglePersonTryOn(material)) ||
         materials.filter((material) => material?.role === 'clothing').length >
           MAX_CLOTHING_IMAGES ||
         TRYON_OPTIONAL_REFERENCE_ROLES.some(
@@ -639,6 +640,10 @@ export function useTryOn() {
 
   const addMaterial = useCallback(
     async (material: TryOnMaterial) => {
+      if (!supportsSinglePersonTryOn(material)) {
+        setError('Two-person poses require the multi-person workflow. / 雙人姿勢請使用多人合成。');
+        return false;
+      }
       if (
         settings.isDemoMode ||
         materialRequests.current.has(material.id) ||
@@ -792,6 +797,13 @@ export function useTryOn() {
       signal: AbortSignal,
     ) => {
       const current = snapshot.inputs;
+      if (
+        recipeFor(current).materialIds.some((id) => {
+          const material = TRYON_MATERIALS.find((item) => item.id === id);
+          return material && !supportsSinglePersonTryOn(material);
+        })
+      )
+        throw new Error('Two-person poses require the multi-person workflow.');
       const options = requestOptions(
         current,
         { ...snapshot.serviceSettings, abortSignal: signal },

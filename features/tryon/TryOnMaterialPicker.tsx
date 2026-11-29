@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { TRYON_MATERIALS, type TryOnMaterial } from '../../constants/tryOnMaterials';
+import { supportsSinglePersonTryOn } from '../../constants/materialCompatibility.mjs';
 import { useLanguage } from '../../contexts/LanguageContext';
 import type { TryOnReferenceRole } from '../../types/tryOnRecipe';
 import { groupMaterials } from '../../constants/materialGroups';
@@ -89,6 +90,7 @@ export default function TryOnMaterialPicker({
       : TRYON_MATERIALS;
   const materials = pool.filter(
     (material) =>
+      supportsSinglePersonTryOn(material) &&
       (collection !== 'favorites' || preferences.favoriteIds.includes(material.id)) &&
       (role === 'all' || material.role === role) &&
       (role !== 'pose' || matchesPoseFilters(material, poseFilters)) &&

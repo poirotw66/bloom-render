@@ -1,0 +1,36 @@
+{
+  "updatedOn": "2026-11-29",
+  "state": "130-topic-reuses-confirmed-128-neutral-replacements-await-approval",
+  "confirmedReuse": 130,
+  "newApiCalls": 0,
+  "newImages": 0,
+  "catalogRows": 1548,
+  "individuallyGeneratedSubjects": 1436,
+  "coveredSubjectsIncludingReuse": 1566,
+  "remainingPoseTopics": 128,
+  "apiRefusalsNotRetried": 1,
+  "sourceRowsPreserved": 1695,
+  "unrelatedInventoryCellsPreserved": true,
+  "evidence": "Exact normalized English topics plus reviewed original/public image hashes; no upstream photograph comparison.",
+  "neutralProposal": {
+    "items": 128,
+    "singlePerson": 73,
+    "twoPerson": 55,
+    "estimatedFirstAttemptUsd": 6.14748,
+    "approved": false,
+    "plan": "docs/generation/neutral-128-proposal.json",
+    "localReview": "output/imagegen/remaining-258-2026-11-29/REVIEW-NEUTRAL-128.md",
+    "proposedCumulativeLimitUsd": 25,
+    "previousLimitUsd": 20,
+    "proposedIncreaseUsd": 5,
+    "newRunAllowanceUsd": 8.170725
+  },
+  "verification": {
+    "topicMappings": "passed:130",
+    "sourceInventoryPreservation": "passed:1695 rows",
+    "neutralScopeAndPromptDigest": "passed",
+    "sourceCsp": "passed:2124 catalog asset references",
+    "format": "passed",
+    "gitDiffCheck": "passed"
+  }
+}

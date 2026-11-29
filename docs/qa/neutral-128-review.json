@@ -1,0 +1,93 @@
+{
+  "state": "complete",
+  "reviewedAndIntegrated": 128,
+  "singlePerson": 73,
+  "twoPerson": 55,
+  "catalog": {
+    "clothing": 1330,
+    "pose": 344,
+    "lighting": 2
+  },
+  "catalogTotal": 1676,
+  "preservedCatalogRows": 1548,
+  "preservedImageHashes": 1548,
+  "sourceInventoryRows": 1695,
+  "unrelatedRowsAnd130AliasMappingsPreserved": true,
+  "originalPngsDecoded": 128,
+  "webpsDecoded": 128,
+  "minimumPsnrDb": 45.0132,
+  "originalApiRefusalRetried": false,
+  "mitNoticeUnchanged": true,
+  "logicalApiAttempts": 130,
+  "sdkRetryEvents": 0,
+  "carriedPriorAttemptEstimateUsd": 16.829275,
+  "estimatedCumulativeAttemptUsd": 23.075770000000002,
+  "actualBilledUsd": null,
+  "approvedCumulativeLimitUsd": 25,
+  "updatedOn": "2026-11-29",
+  "scope": "neutral-replacement-not-original-pose-reproduction",
+  "compatibilityGateBeforeGeneration": {
+    "state": "passed-before-generation",
+    "boundaryTests": 66,
+    "legacyBrowserTests": 6,
+    "invalidLinkMobileBrowserTests": 1,
+    "realPairedAssetBrowserTest": "scheduled after reviewed paired assets exist",
+    "typecheck": "passed",
+    "lint": "passed",
+    "productionBuild": "passed",
+    "paidGenerationPriorToGate": false
+  },
+  "visualReview": {
+    "initialOutputsInspected": 128,
+    "initialAccepted": 126,
+    "correctedOutputsInspected": 2,
+    "finalAccepted": 128,
+    "rejectedOriginalsPublished": false,
+    "corrections": [
+      {
+        "id": "pose-neutral-full-sexy-p022",
+        "issue": "Straight arms/palm support instead of elbows and forearms on floor",
+        "acceptedFix": "Both bent elbows and forearms on floor behind reclined torso"
+      },
+      {
+        "id": "pose-neutral-full-sexy-p066",
+        "issue": "Reverse tabletop rather than grounded-shoulder supine bridge",
+        "acceptedFix": "Head/shoulders and arms remain on floor, pelvis gently lifted"
+      }
+    ],
+    "criteria": [
+      "Exactly one or two adult-proportioned figures as approved",
+      "Opaque long-sleeved athletic tops and full-length trousers",
+      "Complete figures and readable plausible joints/contact",
+      "Neutral activity matches approved replacement",
+      "No sexual anatomy emphasis; no upstream input photographs"
+    ],
+    "poseMetadata": "Posture, view and descriptions reconciled with actual image, including half-kneeling balance, heel sitting and front/back views.",
+    "uiScreenshots": ["output/qa/neutral-128/pair-390.png", "output/qa/neutral-128/pair-1440.png"]
+  },
+  "validation": {
+    "unitTests": 961,
+    "unitTestFiles": 150,
+    "typecheck": "passed",
+    "lint": "passed",
+    "productionBuild": "passed",
+    "browserTests": 43,
+    "format": "passed",
+    "gitDiffCheck": "passed",
+    "initialRunIssues": [
+      "An existing lazy-loaded command-palette test timed out under concurrent validation load; all 961 tests subsequently passed in the full rerun.",
+      "The first browser run overlapped a rebuild and encountered temporarily unavailable static assets. All 43 tests subsequently passed against a fresh preview after the final build completed."
+    ],
+    "browserSkipped": 0,
+    "browserProviderCalls": "Mocked only; no extra paid workflow calls",
+    "pairedReferenceBrowserTests": 3,
+    "singlePersonBoundaryTests": "passed",
+    "metadataTamperBoundaryTest": "passed",
+    "screenshotsInspected": [390, 1440],
+    "sourceAndBuiltCsp": "passed",
+    "bundleAndStaticAssetBudgets": "passed"
+  },
+  "localArchive": "output/imagegen/neutral-128-2026-11-29/",
+  "localReviewCsv": "output/imagegen/neutral-128-2026-11-29/neutral-128.csv",
+  "checkpoint": "../generation/neutral-128-checkpoint.json"
+}

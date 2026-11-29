@@ -6,7 +6,11 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { TRYON_MATERIALS } from '../../constants/tryOnMaterials';
+import { isTwoPersonPose } from '../../constants/materialCompatibility.mjs';
+import { getMaterialPrompt } from '../../constants/poseMetadata.mjs';
+import { materialFile } from '../../utils/materialFile';
 import {
   getMultiPersonViralTemplateCards,
   getViralTemplateCardById,
@@ -40,6 +44,25 @@ export function useMultiPerson() {
   const settings = useSettings();
   const location = useLocation();
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const poseId = searchParams.get('pose') ?? '';
+  const poseOptions = useMemo(() => TRYON_MATERIALS.filter(isTwoPersonPose), []);
+  const selectedPose = poseOptions.find((item) => item.id === poseId);
+  const poseInvalid = Boolean(poseId && !selectedPose);
+  const setPoseId = useCallback(
+    (id: string) => {
+      if (activeRun.current) return;
+      setSearchParams((current) => {
+        const next = new URLSearchParams(current);
+        if (id) next.set('pose', id);
+        else next.delete('pose');
+        return next;
+      });
+      setResultUrl(null);
+      setError(null);
+    },
+    [setSearchParams],
+  );
   const templates = useMemo(() => getMultiPersonViralTemplateCards(), []);
   const locationState = location.state as MultiPersonLocationState | null;
   const initialFromNav = locationState?.templateId;
@@ -58,7 +81,10 @@ export function useMultiPerson() {
     if (templates.some((x) => x.id === initialFromNav)) {
       setTemplateIdState(initialFromNav);
     }
-    navigate(location.pathname, { replace: true, state: null });
+    navigate(
+      { pathname: location.pathname, search: location.search },
+      { replace: true, state: null },
+    );
     try {
       window.scrollTo(0, 0);
     } catch {
@@ -96,6 +122,12 @@ export function useMultiPerson() {
     setCancelled(true);
   }, []);
 
+  useEffect(() => {
+    cancel();
+    setResultUrl(null);
+    setVersions([]);
+  }, [poseId, cancel]);
+
   useDemoSampleFiles('multi-person', setFiles, 2);
 
   useEffect(() => {
@@ -109,12 +141,15 @@ export function useMultiPerson() {
   const providerOk = providerSupportsMultiReference(settings.imageProvider);
   const providerMax = multiReferenceLimit(settings.imageProvider);
 
-  const addFiles = useCallback((incoming: File[]) => {
-    if (activeRun.current) return;
-    setError(null);
-    setResultUrl(null);
-    setFiles((prev) => [...prev, ...incoming].slice(0, MULTI_PERSON_MAX));
-  }, []);
+  const addFiles = useCallback(
+    (incoming: File[]) => {
+      if (activeRun.current) return;
+      setError(null);
+      setResultUrl(null);
+      setFiles((prev) => [...prev, ...incoming].slice(0, selectedPose ? 2 : MULTI_PERSON_MAX));
+    },
+    [selectedPose],
+  );
 
   const removeAt = useCallback((index: number) => {
     if (activeRun.current) return;
@@ -142,6 +177,12 @@ export function useMultiPerson() {
   const generate = useCallback(
     async (versionIndex = 0) => {
       if (activeRun.current) return;
+      if (poseInvalid || (selectedPose && files.length !== 2)) {
+        setError(
+          '雙人姿勢需要剛好兩張人物照，或清除姿勢選擇。 / A two-person pose requires exactly two portraits, or clear the pose selection.',
+        );
+        return;
+      }
       if (!providerOk) {
         setError(t('multi_person.error_provider'));
         return;
@@ -163,7 +204,7 @@ export function useMultiPerson() {
         setError(t('multi_person.error_need_key'));
         return;
       }
-      if (providerMax != null && files.length > providerMax) {
+      if (providerMax != null && files.length + (selectedPose ? 1 : 0) > providerMax) {
         setError(t('multi_person.error_provider_limit', { max: String(providerMax) }));
         return;
       }
@@ -190,12 +231,21 @@ export function useMultiPerson() {
           return;
         }
         let prompt = buildMultiPersonPromptFromTemplate(full, files.length);
+        let images = files;
+        if (selectedPose) {
+          const poseFile = await materialFile(selectedPose, run.controller.signal);
+          if (activeRun.current !== run || run.controller.signal.aborted) return;
+          images = [...files, poseFile];
+          prompt += `\nImages 1 and 2 are the only identity portraits. Image 3 is a two-person pose reference, not another person to reproduce. Match portrait 1 to the leftmost reference figure and portrait 2 to the rightmost reference figure. If the figures overlap at the same horizontal position, map portrait 1 to the frontmost figure and portrait 2 to the figure behind. Keep exactly two people and preserve both identities independently. Transfer only the pose, relative positions, contact and balance; do not copy the mannequins, uniforms or background. The selected pose overrides any conflicting template pose or variation. ${getMaterialPrompt(selectedPose)}`;
+        }
         if (versionIndex > 0) {
-          prompt += `\nVariation ${versionIndex + 1}: adjust seating and lighting slightly while keeping every identity unchanged.`;
+          prompt += selectedPose
+            ? `\nVariation ${versionIndex + 1}: adjust lighting only; preserve both identities and the selected pose unchanged.`
+            : `\nVariation ${versionIndex + 1}: adjust seating and lighting slightly while keeping every identity unchanged.`;
         }
         const url = await runImageGeneration({
           prompt,
-          images: files,
+          images,
           settings: {
             apiKey: settings.effectiveApiKey,
             model: settings.effectiveModel,
@@ -228,7 +278,7 @@ export function useMultiPerson() {
         }
       }
     },
-    [files, providerMax, providerOk, selectedTemplate, settings, t],
+    [files, providerMax, providerOk, selectedTemplate, selectedPose, poseInvalid, settings, t],
   );
 
   const regenerate = useCallback(() => {
@@ -249,6 +299,11 @@ export function useMultiPerson() {
 
   return {
     templates,
+    poseOptions,
+    poseId,
+    setPoseId,
+    selectedPose,
+    poseInvalid,
     files,
     previewUrls,
     templateId,
@@ -264,7 +319,7 @@ export function useMultiPerson() {
     cancel,
     providerOk,
     min: MULTI_PERSON_MIN,
-    max: MULTI_PERSON_MAX,
+    max: selectedPose ? 2 : MULTI_PERSON_MAX,
     addFiles,
     removeAt,
     move,
@@ -276,7 +331,15 @@ export function useMultiPerson() {
       files.length >= MULTI_PERSON_MIN &&
       files.length <= MULTI_PERSON_MAX &&
       Boolean(selectedTemplate) &&
+      !poseInvalid &&
+      (!selectedPose || files.length === 2) &&
       !loading,
-    canRegenerate: providerOk && Boolean(resultUrl) && versions.length < MAX_VERSIONS && !loading,
+    canRegenerate:
+      providerOk &&
+      !poseInvalid &&
+      (!selectedPose || files.length === 2) &&
+      Boolean(resultUrl) &&
+      versions.length < MAX_VERSIONS &&
+      !loading,
   };
 }

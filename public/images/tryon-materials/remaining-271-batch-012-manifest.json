@@ -166,6 +166,83 @@
       "sha256": "4ab8239c7267f7621645c4ec5d906773599ad62ba0d5ba44c403eb013f0a99b1",
       "distributionPsnrDb": 44.4692,
       "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-sxy-0035",
+      "image": "images/tryon-materials/outfit-sxy-0035.webp",
+      "role": "clothing",
+      "prompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: white mini dress, corset, lace frill socks, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "subjectSourceId": "SXY-0035",
+      "originalSha256": "4cd8b590c541ac5b004321e4a4e8061275d4cef4605ceed9be35f394a018ab82",
+      "sha256": "005f23703dc5051f1cee54d839f54390be1d0ea71db28e834e485a27477dd8c3",
+      "distributionPsnrDb": 44.4129,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-sxy-0036",
+      "image": "images/tryon-materials/outfit-sxy-0036.webp",
+      "role": "clothing",
+      "prompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: beige satin mini dress, floral stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "subjectSourceId": "SXY-0036",
+      "originalSha256": "d3ffee4eb6a203e0e2fc94e71a7895b28c00eb00964947218f98764748980e6e",
+      "sha256": "6fea54295669d866439d6e88c7ad59e3df4b8cf3d33d8d8e062cc9c254e196a2",
+      "distributionPsnrDb": 44.4362,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-sxy-0038",
+      "image": "images/tryon-materials/outfit-sxy-0038.webp",
+      "role": "clothing",
+      "prompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: navy corset, mini dress, frill skirt, gloves, stockings, boots, hat. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "subjectSourceId": "SXY-0038",
+      "originalSha256": "0f31d0c50d7817930edf203cf613e53f2e13564e14bf85839d2a74d8094883e7",
+      "sha256": "1dd47e4923587cea9ba2a9be5a47c45e2d2604d15f24742e15c8d42a0d7c4d29",
+      "distributionPsnrDb": 43.0486,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-sxy-0040",
+      "image": "images/tryon-materials/outfit-sxy-0040.webp",
+      "role": "clothing",
+      "prompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black velvet corset, mini dress, hat, stockings, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "subjectSourceId": "SXY-0040",
+      "originalSha256": "a5e5f2c28894c76aaf60587e199e1fb3d165d0f91e65a89c18ed690ef2f416ef",
+      "sha256": "fcf3f35182e38fa22093b2fddbc05443161d3d1d353603d1a7c9de58c00edd38",
+      "distributionPsnrDb": 44.6237,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-sxy-0041",
+      "image": "images/tryon-materials/outfit-sxy-0041.webp",
+      "role": "clothing",
+      "prompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: navy mini dress, corset, lace frill socks, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "subjectSourceId": "SXY-0041",
+      "originalSha256": "20b0babcae466d9169e85b7b3b9da43908b35521fdf0ae3adc1d7523e108f0ad",
+      "sha256": "6c1f0982e20f8dd14c5a4a1b3c8ebe362343812426ae7c8c6d8b6782abd8f818",
+      "distributionPsnrDb": 44.0411,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-sxy-0044",
+      "image": "images/tryon-materials/outfit-sxy-0044.webp",
+      "role": "clothing",
+      "prompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: navy mini dress, white frill apron, lace stockings, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "subjectSourceId": "SXY-0044",
+      "originalSha256": "1943d6a3ae8d08a9c05dcfc06d95526fa67161d1e1306b6271a6049ffce5dbd0",
+      "sha256": "1baaef0c3d4bdfdefc6c3e36352d48f0f7fc111112621a900056208d92639630",
+      "distributionPsnrDb": 43.8134,
+      "distributionEncoding": "lossy"
+    },
+    {
+      "id": "outfit-sxy-0045",
+      "image": "images/tryon-materials/outfit-sxy-0045.webp",
+      "role": "clothing",
+      "prompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: lavender white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
+      "subjectSourceId": "SXY-0045",
+      "originalSha256": "f9b275fa73209cdf78d2202f38d94c362cf3c150212524f47ed97ab48582f58b",
+      "sha256": "0d3a1ff346e67d47ef28e943c66f7d34e81429d1cebd3daa77112c1ae628568f",
+      "distributionPsnrDb": 44.2013,
+      "distributionEncoding": "lossy"
     }
   ]
 }

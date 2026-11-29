@@ -1,21 +1,22 @@
 {
   "v": 1,
   "updatedOn": "2026-11-29",
-  "state": "blocked-credit-balance",
+  "state": "complete-except-api-refusal",
   "approved": 271,
-  "integrated": 224,
-  "awaitingGeneration": 45,
-  "needsCorrection": 1,
+  "integrated": 270,
+  "awaitingGeneration": 0,
+  "needsCorrection": 0,
   "apiBlocked": 1,
-  "remaining": 47,
-  "sourceSubjectsComplete": 1390,
-  "catalogRows": 1502,
+  "remaining": 1,
+  "sourceSubjectsComplete": 1436,
+  "catalogRows": 1548,
   "approval": {
     "authorization": "核准271項，上限US$20，開始生成並整合到素材庫。",
     "approvedOn": "2026-11-29",
     "approvedPlanSha256": "f0de9d6d42b7ba692454102af279e0d52d421281645e5b1fc8c9c6bb02a6b557",
     "limitUsd": 20,
-    "requiresNewBudgetApproval": false
+    "requiresNewBudgetApproval": false,
+    "resumeAuthorization": "API 餘額已補充，依原 US$20 總上限繼續完成剩餘 45 項生成與 1 項修正，檢查後整合到素材庫；被 API 拒絕的那項不重試。"
   },
   "generation": {
     "model": "gpt-image-2.6-sunburst",
@@ -28,28 +29,25 @@
   },
   "budget": {
     "approvedLimitUsd": 20,
-    "settledAttemptEstimateUsd": 14.665725,
-    "remainingPlanningAllowanceUsd": 5.334275,
+    "settledAttemptEstimateUsd": 16.829275,
+    "remainingPlanningAllowanceUsd": 3.170725,
     "inFlightReserveUsd": 0,
     "actualBilledUsd": null,
-    "apiLogicalStarts": 258,
+    "apiLogicalStarts": 304,
     "sdkRetryEvents": 54,
     "note": "Conservative planning estimate includes all started requests and retries, including quota failures. It is not actual invoiced usage. Quota failures may not be billed.",
     "estimationFormula": "1449 * 30 / 1000000 + UTF8(prompt).length * 5 / 1000000 per attempt; reserve at most3 attempts per request before starting a batch."
   },
   "stop": {
-    "code": "credit_balance_exhausted",
-    "requiresAccountCreditRestoration": true,
+    "code": "completed-with-one-api-refusal",
+    "requiresAccountCreditRestoration": false,
     "newPaidStartsDisabled": true,
     "safetyRefusalsNeverRetried": true
   },
   "resumeRequirements": [
-    "User confirms API account replenishment. No new budget authorization needed within original US$20 ceiling.",
-    "Confirm no other generation process; take generation.lock and plan-mutation.lock as appropriate.",
-    "After confirmation clear the credit-stop flags in plan and ledger; reserve every supplemental job before calling the unchanged bundled CLI.",
-    "Recover only45 missing original subjects and1 quality correction, using existing approved prompts and a targeted elbow correction. Never retry pose-full-sexy-p067.",
-    "Stop at once when terminal batch logs show credit_balance_exhausted; checkpoint settlement sets the no-paid-start flag automatically.",
-    "Review new images explicitly and merge signed reviews without altering prior accepted hashes; classify actual garments and cameras, then integrate, sync inventory and repeat affected checks."
+    "All46 user-requested resume jobs are reviewed and integrated. No authorized image-generation work remains.",
+    "Keep pose-full-sexy-p067 excluded; do not retry its API safety refusal.",
+    "The US$20 total limit remains an authorization ceiling, not a new spending allowance. Actual billed usage is unverified."
   ],
   "completedImages": [
     {
@@ -140,6 +138,15 @@
       "image": "images/tryon-materials/pose-full-sexy-p021.webp",
       "originalSha256": "43b1ae0ad23aadead6f4ec86a42f98707a380bfd0a633fb5764027836739bf9a",
       "sha256": "bf338202876a60e905df7552ed7b1394c1c33258d753247933c9f0c2b50856ea",
+      "manifest": "images/tryon-materials/remaining-271-batch-001-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p023",
+      "sourceId": "full_sexy_P023",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p023.webp",
+      "originalSha256": "3ed7971a49578bfeeabcd09657c9643b78d81afee75c527c095a1fb8396051a1",
+      "sha256": "f6be10bac961f5bbcde312b4a5ba80ac10ef19f1e6311970a8be0c9aa8ffd13c",
       "manifest": "images/tryon-materials/remaining-271-batch-001-manifest.json"
     },
     {
@@ -323,12 +330,75 @@
       "manifest": "images/tryon-materials/remaining-271-batch-002-manifest.json"
     },
     {
+      "id": "pose-full-sexy-p063",
+      "sourceId": "full_sexy_P063",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p063.webp",
+      "originalSha256": "c3cd39cefb3471fa6cbaaf03d1399f5bfa1aecd17e9677857f88a0a57acc06ad",
+      "sha256": "f60c391a6f4b966712cefc083c7ab2f0095ddbfa6bddffd22bdecb8d219e7d79",
+      "manifest": "images/tryon-materials/remaining-271-batch-002-manifest.json"
+    },
+    {
       "id": "pose-full-sexy-p065",
       "sourceId": "full_sexy_P065",
       "role": "pose",
       "image": "images/tryon-materials/pose-full-sexy-p065.webp",
       "originalSha256": "b2ee88f32301c82b5290c917eda5f3928c42f38bcb6d673ab20578e2cba3564a",
       "sha256": "ebb834c9e69d0dbba5c9758853bc22fd8a5f10ff4f9c51ed4e782dcd3c1af7f3",
+      "manifest": "images/tryon-materials/remaining-271-batch-002-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p068",
+      "sourceId": "full_sexy_P068",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p068.webp",
+      "originalSha256": "18f3182eb588567f7f639da54415fd32da3441ed66b2374a682497cf0527a5db",
+      "sha256": "7df56b550f43345b2a9ca60afc1e47a514576848517648e2fff3ba7b2de42d2d",
+      "manifest": "images/tryon-materials/remaining-271-batch-002-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p069",
+      "sourceId": "full_sexy_P069",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p069.webp",
+      "originalSha256": "1803d431419f5c6d125c2e872054a826b219e54133b9c2e697893a1905f7eb97",
+      "sha256": "731dbd8b2199648ed393d9291e2b444efa4c01593aad08cb3711c45cea2abf3f",
+      "manifest": "images/tryon-materials/remaining-271-batch-002-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p070",
+      "sourceId": "full_sexy_P070",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p070.webp",
+      "originalSha256": "dd2a9788c69a7795e44b008f23efebe236d100b14b6bd160fd9951ed1cfa230f",
+      "sha256": "bb9a42a204c3f248828139e257eec9175ce082b2d0b2f91c527adf3f816a38b0",
+      "manifest": "images/tryon-materials/remaining-271-batch-002-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p072",
+      "sourceId": "full_sexy_P072",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p072.webp",
+      "originalSha256": "35bf45a582b356df04ca9f7069089b737d3b7df911d603a754a15f17925e34e4",
+      "sha256": "db73052ae7a139d1d9be0492ad7897560d2cb7fd1f0330e4e721a4a9b133b31f",
+      "manifest": "images/tryon-materials/remaining-271-batch-002-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p073",
+      "sourceId": "full_sexy_P073",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p073.webp",
+      "originalSha256": "c4fc18d59059f199bd17e784279c6c9d7508e1c77c8f921a6bbe368de2b5e31b",
+      "sha256": "3607849ded357d58f0db0b21d7e7161a8c5358815dd37833d08b67b570613d47",
+      "manifest": "images/tryon-materials/remaining-271-batch-002-manifest.json"
+    },
+    {
+      "id": "pose-full-sexy-p074",
+      "sourceId": "full_sexy_P074",
+      "role": "pose",
+      "image": "images/tryon-materials/pose-full-sexy-p074.webp",
+      "originalSha256": "51f5a589572be61fe269049b0d766bc76b2ce775f1fce448b6386df682c4a398",
+      "sha256": "b43d5be7536fa61c8c97eda04c3c8685b5c8ea7c71b08b2a5cef451dd7ce0a42",
       "manifest": "images/tryon-materials/remaining-271-batch-002-manifest.json"
     },
     {
@@ -2067,32 +2137,351 @@
       "originalSha256": "7fe1a0d28bb4db0a33e3ba0bc25d07f744a3f920dc879bfc6cd8c4a2cbc0a8ab",
       "sha256": "4ab8239c7267f7621645c4ec5d906773599ad62ba0d5ba44c403eb013f0a99b1",
       "manifest": "images/tryon-materials/remaining-271-batch-012-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0035",
+      "sourceId": "SXY-0035",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0035.webp",
+      "originalSha256": "4cd8b590c541ac5b004321e4a4e8061275d4cef4605ceed9be35f394a018ab82",
+      "sha256": "005f23703dc5051f1cee54d839f54390be1d0ea71db28e834e485a27477dd8c3",
+      "manifest": "images/tryon-materials/remaining-271-batch-012-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0036",
+      "sourceId": "SXY-0036",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0036.webp",
+      "originalSha256": "d3ffee4eb6a203e0e2fc94e71a7895b28c00eb00964947218f98764748980e6e",
+      "sha256": "6fea54295669d866439d6e88c7ad59e3df4b8cf3d33d8d8e062cc9c254e196a2",
+      "manifest": "images/tryon-materials/remaining-271-batch-012-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0038",
+      "sourceId": "SXY-0038",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0038.webp",
+      "originalSha256": "0f31d0c50d7817930edf203cf613e53f2e13564e14bf85839d2a74d8094883e7",
+      "sha256": "1dd47e4923587cea9ba2a9be5a47c45e2d2604d15f24742e15c8d42a0d7c4d29",
+      "manifest": "images/tryon-materials/remaining-271-batch-012-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0040",
+      "sourceId": "SXY-0040",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0040.webp",
+      "originalSha256": "a5e5f2c28894c76aaf60587e199e1fb3d165d0f91e65a89c18ed690ef2f416ef",
+      "sha256": "fcf3f35182e38fa22093b2fddbc05443161d3d1d353603d1a7c9de58c00edd38",
+      "manifest": "images/tryon-materials/remaining-271-batch-012-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0041",
+      "sourceId": "SXY-0041",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0041.webp",
+      "originalSha256": "20b0babcae466d9169e85b7b3b9da43908b35521fdf0ae3adc1d7523e108f0ad",
+      "sha256": "6c1f0982e20f8dd14c5a4a1b3c8ebe362343812426ae7c8c6d8b6782abd8f818",
+      "manifest": "images/tryon-materials/remaining-271-batch-012-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0044",
+      "sourceId": "SXY-0044",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0044.webp",
+      "originalSha256": "1943d6a3ae8d08a9c05dcfc06d95526fa67161d1e1306b6271a6049ffce5dbd0",
+      "sha256": "1baaef0c3d4bdfdefc6c3e36352d48f0f7fc111112621a900056208d92639630",
+      "manifest": "images/tryon-materials/remaining-271-batch-012-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0045",
+      "sourceId": "SXY-0045",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0045.webp",
+      "originalSha256": "f9b275fa73209cdf78d2202f38d94c362cf3c150212524f47ed97ab48582f58b",
+      "sha256": "0d3a1ff346e67d47ef28e943c66f7d34e81429d1cebd3daa77112c1ae628568f",
+      "manifest": "images/tryon-materials/remaining-271-batch-012-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0046",
+      "sourceId": "SXY-0046",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0046.webp",
+      "originalSha256": "ff37c1760f8f0f06a51eaf9250f9185b4fd3919656d3a787b325e8204b52b7fb",
+      "sha256": "4b1ef1b857a68919795e5b66846540c339eb36146a9fd4e2657801a516fc9da0",
+      "manifest": "images/tryon-materials/remaining-271-batch-013-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0051",
+      "sourceId": "SXY-0051",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0051.webp",
+      "originalSha256": "7813e88494a90dab8d597c4698e35700f043bcfbb6a0fb251d3a9562db9ba8e9",
+      "sha256": "d45330f0f78fa46d96f67582cec1df1326a300184ebc5c1b9b5fffd56f1b3116",
+      "manifest": "images/tryon-materials/remaining-271-batch-013-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0053",
+      "sourceId": "SXY-0053",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0053.webp",
+      "originalSha256": "cb20ee9eed3d9845767e51fb082da63fe9226a102edeca6d378c21dccd388671",
+      "sha256": "f25fe80ad9e6b0a1968db61dbf5ab2e0dbcd6e253aadc626b55b548be9af7a00",
+      "manifest": "images/tryon-materials/remaining-271-batch-013-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0054",
+      "sourceId": "SXY-0054",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0054.webp",
+      "originalSha256": "d346581dd4d7ccbd89466af90b5ae2ea75ab228c5ba95f3a209296e8077e1d79",
+      "sha256": "497db3b0cc12366b2a10367cff5e007522f10d09a6cc17f4c3f48f9888fc60ab",
+      "manifest": "images/tryon-materials/remaining-271-batch-013-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0056",
+      "sourceId": "SXY-0056",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0056.webp",
+      "originalSha256": "8d7955abec8270b315aec93aa00b6b49e4609895f73f95e1f74cc2833df1fdf1",
+      "sha256": "d2162d66245652adc691a10fe77cc0721e51c292d35bcf8a24a34b6005dfc9e6",
+      "manifest": "images/tryon-materials/remaining-271-batch-013-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0059",
+      "sourceId": "SXY-0059",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0059.webp",
+      "originalSha256": "b4ec694f8d2c6ea60684bf4ec41c33d9d5d8f38f413b2356b8fadeda5004151a",
+      "sha256": "7c0040d8eb1b83932fd6f9247405ffbd33b91f1e798e4a98f4eaa6e268dcfaa2",
+      "manifest": "images/tryon-materials/remaining-271-batch-013-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0060",
+      "sourceId": "SXY-0060",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0060.webp",
+      "originalSha256": "3c587f8581167ad9cc1ad3e5759a0f945ff53b1c2ee90528175a2425e09ffe37",
+      "sha256": "70bbe7e1b90df25b2c16610bdd5041ac7735888a0e56e5fd1a17e78593a913d1",
+      "manifest": "images/tryon-materials/remaining-271-batch-013-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0064",
+      "sourceId": "SXY-0064",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0064.webp",
+      "originalSha256": "9553684a2446254d6530d026f57130a621a5ee305453c284e8b2a63b9044fc29",
+      "sha256": "92f8afe2ff515aee287a90888ed4e8aa014964c4581dc19b5e13e28fff54c51d",
+      "manifest": "images/tryon-materials/remaining-271-batch-013-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0067",
+      "sourceId": "SXY-0067",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0067.webp",
+      "originalSha256": "428eea3be65f3e81646241bb029775489fdbd6c18b774682a139ce7a1ee284f9",
+      "sha256": "a5c2a5563b8025b15d014a5c46727cf4e4754899b5ce4043ec1af7ebad87efa1",
+      "manifest": "images/tryon-materials/remaining-271-batch-013-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0069",
+      "sourceId": "SXY-0069",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0069.webp",
+      "originalSha256": "f1a8c5e6296e65ebec1857ced1f31ede8da240504b2dbd91a47b3054a62d873b",
+      "sha256": "c05557fc133a7340bfb69f8f1d5c12c60730af983cc71df312387e91ce8517bb",
+      "manifest": "images/tryon-materials/remaining-271-batch-013-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0070",
+      "sourceId": "SXY-0070",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0070.webp",
+      "originalSha256": "bcd4b84e84a983f65a403856845f48fe46a729d828e7b17cf8bd7838517f63d8",
+      "sha256": "276d297684b4b75ed314c782da040d8f07278ffc23a6fe318040b92badbfa17b",
+      "manifest": "images/tryon-materials/remaining-271-batch-013-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0072",
+      "sourceId": "SXY-0072",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0072.webp",
+      "originalSha256": "304e916a65d775371cad6c4ee1357b78201e7686b9825508590a872db5b2c159",
+      "sha256": "5463107e7c5a3c2f5eeaa6034e7e8921189c7ef00d61e89e162f220570690738",
+      "manifest": "images/tryon-materials/remaining-271-batch-013-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0075",
+      "sourceId": "SXY-0075",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0075.webp",
+      "originalSha256": "8e5ca965a43356cc088987a33299034ca2066f790e6a83251c1cc8b917e37e5d",
+      "sha256": "17d5b42c8ad151a64bf850aaa1a8b360636eb66e1c899b6b7bb9575a751e47ff",
+      "manifest": "images/tryon-materials/remaining-271-batch-013-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0076",
+      "sourceId": "SXY-0076",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0076.webp",
+      "originalSha256": "40adc6ff476beceac68ad0a5ccd64bb85400eda1532c5b65db1e3380e34aa3ef",
+      "sha256": "74ed5842864a39355d01be77cbb05f0ad2253dc1f742ee92d26d66975db6b81e",
+      "manifest": "images/tryon-materials/remaining-271-batch-013-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0078",
+      "sourceId": "SXY-0078",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0078.webp",
+      "originalSha256": "ab631efe142e48b757868ce64b3257d809ef05afb5f5854623344195154376f7",
+      "sha256": "a52afc100a704569756c927437884ec554987a9a82ab9a8a572dcdf0e0ff8ba7",
+      "manifest": "images/tryon-materials/remaining-271-batch-013-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0085",
+      "sourceId": "SXY-0085",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0085.webp",
+      "originalSha256": "3c7e2ea130e74e33501b6f70fc62b1b0a7b5b7f35bf866a9d2fddeec3bdfa949",
+      "sha256": "389daa243d7854e1a3f10fadaf638e9eb1e3677282ad0d68fcc3bbb80a56d068",
+      "manifest": "images/tryon-materials/remaining-271-batch-013-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0089",
+      "sourceId": "SXY-0089",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0089.webp",
+      "originalSha256": "f352613323db097ed0703dd8c3e8197b47e9445781076ab5d95c22b2b9c5c6b8",
+      "sha256": "0455724b27b6d3ae5e77b9d65e8a32008f9b2638ce3298b13675d54ae6e53c44",
+      "manifest": "images/tryon-materials/remaining-271-batch-013-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0095",
+      "sourceId": "SXY-0095",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0095.webp",
+      "originalSha256": "d6d7c98fa61ce70627c1b4be9bccbc2f77ece944495f165e77a03801ecdb5cf9",
+      "sha256": "a9adc4379eb5492931e669075c6f5f3d9d7a038e74d555088c5493a5fbab85fd",
+      "manifest": "images/tryon-materials/remaining-271-batch-013-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0118",
+      "sourceId": "SXY-0118",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0118.webp",
+      "originalSha256": "f9b72682c1f5cc3da3930cecccf0b08031af22edf67e94f52cb702da87db340d",
+      "sha256": "3572f8c66c734ce6cf204e72424a78b9f5aae5d0c2cbac9b14c6a6834670348b",
+      "manifest": "images/tryon-materials/remaining-271-batch-013-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0120",
+      "sourceId": "SXY-0120",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0120.webp",
+      "originalSha256": "0cbb79fff699e184bef9864411e1751b10c2c83ae029195203c022284950daf3",
+      "sha256": "e44430ba4ddfc6761339ea4779b5752e0a43dd768e2b8112d08dfb54e3172227",
+      "manifest": "images/tryon-materials/remaining-271-batch-013-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0125",
+      "sourceId": "SXY-0125",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0125.webp",
+      "originalSha256": "3a6700c56cfc1cb7de87ca2a66e82a1860a509e2be64d9a1d4c8f1b3b9e96f7a",
+      "sha256": "02195f37f22ba25a309178e9b96ecb3518743962d35078db2c3875d3ab9ccdb1",
+      "manifest": "images/tryon-materials/remaining-271-batch-014-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0126",
+      "sourceId": "SXY-0126",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0126.webp",
+      "originalSha256": "e60850291ff5f61780488967a7500806731b012237cb06d093f46a8c3830886d",
+      "sha256": "4499fdf85b15d231773beb442d8410455b2591537ee51be985279795a6057cc5",
+      "manifest": "images/tryon-materials/remaining-271-batch-014-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0128",
+      "sourceId": "SXY-0128",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0128.webp",
+      "originalSha256": "46c31d7eff4e03b96cedd7502e4ef281fb0c7df7c0d7f9c9eaae2ff18a790c90",
+      "sha256": "922a43103f936091988fcbd76056509c4e1a8becbe1f18512c935b62f99adf1e",
+      "manifest": "images/tryon-materials/remaining-271-batch-014-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0129",
+      "sourceId": "SXY-0129",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0129.webp",
+      "originalSha256": "08859b9aa061e553bb9f9ae4554f3f895304688d7dabeac78bc3ec11811fa211",
+      "sha256": "88d6922c66f36c5e536f0dda5ade2793872a8572e91d131b92c8a461a6dad4c5",
+      "manifest": "images/tryon-materials/remaining-271-batch-014-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0136",
+      "sourceId": "SXY-0136",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0136.webp",
+      "originalSha256": "be1ea7e32a2e45f9b7380f4af258711cbd266af8c0c6acf3ca7f0905577064e5",
+      "sha256": "704237e8ccf66a888dd880e65ed154f28a74db5ec1a061a580397df31d8a908b",
+      "manifest": "images/tryon-materials/remaining-271-batch-014-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0144",
+      "sourceId": "SXY-0144",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0144.webp",
+      "originalSha256": "22ba528f65825607c123fc26780da307fb9c37918f0cf550f3c83b885c97e9e7",
+      "sha256": "d0e239992559b7d5562f8176e1361deb84dd5bda26c87d38c619e77140ebeb40",
+      "manifest": "images/tryon-materials/remaining-271-batch-014-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0147",
+      "sourceId": "SXY-0147",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0147.webp",
+      "originalSha256": "e33ce4809b75e4a1735aa24dfd01b2778965f770e9c748c032af00e795edc46f",
+      "sha256": "39a2c45be69d67d8964cd79aebd8a1640d7c6602c7e468ebca28b3756d7e392a",
+      "manifest": "images/tryon-materials/remaining-271-batch-014-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0150",
+      "sourceId": "SXY-0150",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0150.webp",
+      "originalSha256": "885ffaf36e33f370acbad4e24c8b22c9afc984a1c6f966830530c731c662ad01",
+      "sha256": "80b6608d91048dbca1967eb0608165540303422dc3e02feecbd113bffbe560b0",
+      "manifest": "images/tryon-materials/remaining-271-batch-014-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0152",
+      "sourceId": "SXY-0152",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0152.webp",
+      "originalSha256": "ecf55e2bcf7e78fbf9b4484b413c73557dd2a4c1b4fc2cde293ead0763d9b173",
+      "sha256": "ec832aa0a0e005ed42a32a0b308d79ee406b1b979efb00afebf6722a33207099",
+      "manifest": "images/tryon-materials/remaining-271-batch-014-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0156",
+      "sourceId": "SXY-0156",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0156.webp",
+      "originalSha256": "b51ed7174ba75e85fbbf94be270bee82bce4a2675f85b15abd2c40d623076044",
+      "sha256": "a472de9f2325d340bb291c9ca1ce6aeb35cfced1e04d6e1f0d70349a8259f026",
+      "manifest": "images/tryon-materials/remaining-271-batch-014-manifest.json"
+    },
+    {
+      "id": "outfit-sxy-0159",
+      "sourceId": "SXY-0159",
+      "role": "clothing",
+      "image": "images/tryon-materials/outfit-sxy-0159.webp",
+      "originalSha256": "09bb997dbbe0bc2e6ea53ed909c86402f68bb0eab4687e98c6edb4089efb7f35",
+      "sha256": "33ffd4749fdefa48c91aaf99ac86339e13d5074144af9fed1161d11c6a110dd3",
+      "manifest": "images/tryon-materials/remaining-271-batch-014-manifest.json"
     }
   ],
   "pendingItems": [
-    {
-      "id": "pose-full-sexy-p023",
-      "sourceId": "full_sexy_P023",
-      "kind": "pose",
-      "titleZh": "伸腿侧撑肘坐",
-      "state": "needs-correction",
-      "approvedOriginalPrompt": "Create one original neutral anatomical pose study: sitting legs extended, propped on elbow to the side. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
-      "eligibleForRetry": true,
-      "action": "generate-quality-correction",
-      "nextPrompt": "Create one original neutral anatomical pose study: sitting legs extended, propped on elbow to the side. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.\nCorrection: The supporting elbow and forearm must rest on the floor at the side, with that elbow visibly bent. Do not prop the torso on a straight supporting arm or palm. Keep both legs extended forward and the neutral covered adult mannequin fully framed.",
-      "qualityIssue": "The original used a straight supporting arm; the supporting elbow and forearm must rest on the floor."
-    },
-    {
-      "id": "pose-full-sexy-p063",
-      "sourceId": "full_sexy_P063",
-      "kind": "pose",
-      "titleZh": "俯卧托腮·抬起一腿",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original neutral anatomical pose study: lying prone with chin in hand, one leg raised. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original neutral anatomical pose study: lying prone with chin in hand, one leg raised. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas."
-    },
     {
       "id": "pose-full-sexy-p067",
       "sourceId": "full_sexy_P067",
@@ -2110,490 +2499,6 @@
         "code": "moderation_blocked",
         "retry": false
       }
-    },
-    {
-      "id": "pose-full-sexy-p068",
-      "sourceId": "full_sexy_P068",
-      "kind": "pose",
-      "titleZh": "折叠仰卧（侧面·腿伸过头顶）",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original neutral anatomical pose study: plow pose, legs extended past head, side view. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original neutral anatomical pose study: plow pose, legs extended past head, side view. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas."
-    },
-    {
-      "id": "pose-full-sexy-p069",
-      "sourceId": "full_sexy_P069",
-      "kind": "pose",
-      "titleZh": "折叠仰卧（侧面·膝盖贴地于头侧）",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original neutral anatomical pose study: deep plow pose, knees on floor beside head, side view. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original neutral anatomical pose study: deep plow pose, knees on floor beside head, side view. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas."
-    },
-    {
-      "id": "pose-full-sexy-p070",
-      "sourceId": "full_sexy_P070",
-      "kind": "pose",
-      "titleZh": "开腿蹲（不良少年蹲）",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original neutral anatomical pose study: deep wide squat, delinquent-style. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original neutral anatomical pose study: deep wide squat, delinquent-style. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas."
-    },
-    {
-      "id": "pose-full-sexy-p072",
-      "sourceId": "full_sexy_P072",
-      "kind": "pose",
-      "titleZh": "下腰桥（手脚撑地）",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original neutral anatomical pose study: full backbend bridge on hands and feet. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original neutral anatomical pose study: full backbend bridge on hands and feet. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas."
-    },
-    {
-      "id": "pose-full-sexy-p073",
-      "sourceId": "full_sexy_P073",
-      "kind": "pose",
-      "titleZh": "站立劈叉（前屈一腿高抬向后）",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original neutral anatomical pose study: standing split, bending forward with one leg raised high behind. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original neutral anatomical pose study: standing split, bending forward with one leg raised high behind. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas."
-    },
-    {
-      "id": "pose-full-sexy-p074",
-      "sourceId": "full_sexy_P074",
-      "kind": "pose",
-      "titleZh": "前后劈叉·上身后仰",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original neutral anatomical pose study: front split with upper body arched back. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original neutral anatomical pose study: front split with upper body arched back. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas."
-    },
-    {
-      "id": "outfit-sxy-0035",
-      "sourceId": "SXY-0035",
-      "kind": "clothing",
-      "titleZh": "白色短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: white mini dress, corset, lace frill socks, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: white mini dress, corset, lace frill socks, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0036",
-      "sourceId": "SXY-0036",
-      "kind": "clothing",
-      "titleZh": "米色缎面短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: beige satin mini dress, floral stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: beige satin mini dress, floral stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0038",
-      "sourceId": "SXY-0038",
-      "kind": "clothing",
-      "titleZh": "短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: navy corset, mini dress, frill skirt, gloves, stockings, boots, hat. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: navy corset, mini dress, frill skirt, gloves, stockings, boots, hat. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0040",
-      "sourceId": "SXY-0040",
-      "kind": "clothing",
-      "titleZh": "短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black velvet corset, mini dress, hat, stockings, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black velvet corset, mini dress, hat, stockings, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0041",
-      "sourceId": "SXY-0041",
-      "kind": "clothing",
-      "titleZh": "藏青色短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: navy mini dress, corset, lace frill socks, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: navy mini dress, corset, lace frill socks, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0044",
-      "sourceId": "SXY-0044",
-      "kind": "clothing",
-      "titleZh": "藏青色短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: navy mini dress, white frill apron, lace stockings, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: navy mini dress, white frill apron, lace stockings, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0045",
-      "sourceId": "SXY-0045",
-      "kind": "clothing",
-      "titleZh": "夹克 + 百褶短裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: lavender white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: lavender white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0046",
-      "sourceId": "SXY-0046",
-      "kind": "clothing",
-      "titleZh": "白色丝绒短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: white velvet mini dress, stockings, high heels, gloves. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: white velvet mini dress, stockings, high heels, gloves. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0051",
-      "sourceId": "SXY-0051",
-      "kind": "clothing",
-      "titleZh": "白色拼红色百褶半身裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: white red pleated skirt, socks, sandals, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: white red pleated skirt, socks, sandals, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0053",
-      "sourceId": "SXY-0053",
-      "kind": "clothing",
-      "titleZh": "夹克 + 百褶短裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: mint white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: mint white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0054",
-      "sourceId": "SXY-0054",
-      "kind": "clothing",
-      "titleZh": "米色短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: beige mini dress, white frill apron, lace stockings, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: beige mini dress, white frill apron, lace stockings, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0056",
-      "sourceId": "SXY-0056",
-      "kind": "clothing",
-      "titleZh": "短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black corset, mini dress, frill stockings, boots, choker. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black corset, mini dress, frill stockings, boots, choker. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0059",
-      "sourceId": "SXY-0059",
-      "kind": "clothing",
-      "titleZh": "粉色拼白色夹克 + 百褶短裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0060",
-      "sourceId": "SXY-0060",
-      "kind": "clothing",
-      "titleZh": "薄荷绿缎面短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: mint satin mini dress, floral stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: mint satin mini dress, floral stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0064",
-      "sourceId": "SXY-0064",
-      "kind": "clothing",
-      "titleZh": "丝绒短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: velvet mini dress, stockings, high heels, gloves. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: velvet mini dress, stockings, high heels, gloves. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0067",
-      "sourceId": "SXY-0067",
-      "kind": "clothing",
-      "titleZh": "粉色短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink mini dress, white frill apron, lace stockings, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink mini dress, white frill apron, lace stockings, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0069",
-      "sourceId": "SXY-0069",
-      "kind": "clothing",
-      "titleZh": "短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink corset, mini dress, frill skirt, gloves, stockings, boots, hat. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink corset, mini dress, frill skirt, gloves, stockings, boots, hat. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0070",
-      "sourceId": "SXY-0070",
-      "kind": "clothing",
-      "titleZh": "短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: white knit turtleneck, mini dress, stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: white knit turtleneck, mini dress, stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0072",
-      "sourceId": "SXY-0072",
-      "kind": "clothing",
-      "titleZh": "红色丝绒短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: red velvet mini dress, stockings, high heels, gloves. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: red velvet mini dress, stockings, high heels, gloves. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0075",
-      "sourceId": "SXY-0075",
-      "kind": "clothing",
-      "titleZh": "短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: red knit turtleneck, mini dress, stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: red knit turtleneck, mini dress, stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0076",
-      "sourceId": "SXY-0076",
-      "kind": "clothing",
-      "titleZh": "黑色拼白色夹克 + 百褶短裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0078",
-      "sourceId": "SXY-0078",
-      "kind": "clothing",
-      "titleZh": "米色短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: beige mini dress, corset, lace frill socks, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: beige mini dress, corset, lace frill socks, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0085",
-      "sourceId": "SXY-0085",
-      "kind": "clothing",
-      "titleZh": "蝴蝶结短裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: red choker, ribbon mini skirt, headband, socks. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: red choker, ribbon mini skirt, headband, socks. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0089",
-      "sourceId": "SXY-0089",
-      "kind": "clothing",
-      "titleZh": "藏青色缎面短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: navy satin mini dress, floral stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: navy satin mini dress, floral stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0095",
-      "sourceId": "SXY-0095",
-      "kind": "clothing",
-      "titleZh": "粉色丝绒短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink velvet mini dress, stockings, high heels, gloves. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink velvet mini dress, stockings, high heels, gloves. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0118",
-      "sourceId": "SXY-0118",
-      "kind": "clothing",
-      "titleZh": "白色夹克 + 百褶短裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0120",
-      "sourceId": "SXY-0120",
-      "kind": "clothing",
-      "titleZh": "粉色短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink mini dress, corset, lace frill socks, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink mini dress, corset, lace frill socks, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0125",
-      "sourceId": "SXY-0125",
-      "kind": "clothing",
-      "titleZh": "薄荷绿短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: mint mini dress, white frill apron, lace stockings, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: mint mini dress, white frill apron, lace stockings, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0126",
-      "sourceId": "SXY-0126",
-      "kind": "clothing",
-      "titleZh": "粉色缎面短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink satin mini dress, floral stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink satin mini dress, floral stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0128",
-      "sourceId": "SXY-0128",
-      "kind": "clothing",
-      "titleZh": "薄荷绿短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: mint mini dress, corset, lace frill socks, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: mint mini dress, corset, lace frill socks, headband. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0129",
-      "sourceId": "SXY-0129",
-      "kind": "clothing",
-      "titleZh": "蝴蝶结短裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink choker, ribbon mini skirt, headband, socks. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: pink choker, ribbon mini skirt, headband, socks. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0136",
-      "sourceId": "SXY-0136",
-      "kind": "clothing",
-      "titleZh": "红色拼白色夹克 + 百褶短裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: red white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: red white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0144",
-      "sourceId": "SXY-0144",
-      "kind": "clothing",
-      "titleZh": "短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: red corset, mini dress, frill skirt, gloves, stockings, boots, hat. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: red corset, mini dress, frill skirt, gloves, stockings, boots, hat. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0147",
-      "sourceId": "SXY-0147",
-      "kind": "clothing",
-      "titleZh": "夹克 + 百褶短裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: ivory white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: ivory white jacket, pleated mini skirt, boots. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0150",
-      "sourceId": "SXY-0150",
-      "kind": "clothing",
-      "titleZh": "黑色丝绒短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black velvet mini dress, stockings, high heels, gloves. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black velvet mini dress, stockings, high heels, gloves. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0152",
-      "sourceId": "SXY-0152",
-      "kind": "clothing",
-      "titleZh": "短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: blue knit turtleneck, mini dress, stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: blue knit turtleneck, mini dress, stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0156",
-      "sourceId": "SXY-0156",
-      "kind": "clothing",
-      "titleZh": "黑色缎面短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black satin mini dress, floral stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: black satin mini dress, floral stockings, high heels. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
-    },
-    {
-      "id": "outfit-sxy-0159",
-      "sourceId": "SXY-0159",
-      "kind": "clothing",
-      "titleZh": "薄荷绿丝绒短款连衣裙",
-      "state": "awaiting-api-credit",
-      "approvedOriginalPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: mint velvet mini dress, stockings, high heels, gloves. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design.",
-      "eligibleForRetry": true,
-      "action": "generate-approved-original",
-      "nextPrompt": "Create one original adult-sized apparel product flat lay based only on this generic text topic: mint velvet mini dress, stockings, high heels, gloves. Show every listed garment and accessory separately, naturally laid flat, with construction, color, cut and fabric details readable. Garments only, no person, mannequin, body parts or implied wearer. Use opaque fabric backing beneath lace or mesh so the garment shapes remain legible. All items completely within the square frame, generous margins, warm off-white seamless studio background, soft even lighting, realistic textile detail. No text, logos, branding, watermarks, hangers or collage. Reproduce no existing photograph or branded design."
     }
   ],
   "localArchives": {
@@ -2608,5 +2513,17 @@
     "includesUserPortraits": false,
     "upstreamImagesUsed": 0,
     "privateGenerationLogsAndPngsRemainLocal": true
+  },
+  "eligibleRemaining": 0,
+  "resumedAndIntegrated": 46,
+  "validation": {
+    "unitPassed": 954,
+    "browserPassed": 34,
+    "baseline1502RowsPreserved": true,
+    "270OriginalPngsAndPublicWebpsVerified": true,
+    "typecheck": "passed",
+    "lint": "passed",
+    "format": "passed",
+    "build": "passed"
   }
 }

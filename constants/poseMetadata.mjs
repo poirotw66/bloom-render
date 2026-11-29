@@ -79,8 +79,13 @@ export function parsePoseMetadata(value) {
   return /** @type {PoseMetadata} */ ({ ...record });
 }
 
-/** @param {{role:string,pose?:unknown}} material */
+/** @param {{role:string,pose?:unknown,subjectCount?:number}} material */
 export function isValidMaterialPose(material) {
+  if (
+    material.subjectCount !== undefined &&
+    (material.role !== 'pose' || ![1, 2].includes(material.subjectCount))
+  )
+    return false;
   return material.role === 'pose'
     ? parsePoseMetadata(material.pose) !== null
     : material.pose === undefined;
@@ -91,13 +96,14 @@ export function getPoseMetadataLabel(field, value, language = 'en') {
   return LABELS[field]?.[value]?.[language === 'zh-TW' ? 1 : 0] ?? value;
 }
 
-/** @param {{role:string,pose?:unknown,poseReference?:unknown}} material */
+/** @param {{role:string,pose?:unknown,poseReference?:unknown,subjectCount?:number}} material */
 export function getPoseSearchText(material) {
   if (material.role !== 'pose') return '';
   const pose = parsePoseMetadata(material.pose);
   if (!pose) return '';
   const reference = parsePoseReference(material.poseReference);
   return [
+    ...(material.subjectCount === 2 ? ['two-person duo 2 people 雙人 兩人'] : []),
     ...Object.entries(pose).flatMap(([field, value]) => [
       value,
       getPoseMetadataLabel(field, value, 'en'),

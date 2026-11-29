@@ -37,6 +37,7 @@ const poseShape = {
   ),
 };
 const poseSchema = z.object(poseShape).strict();
+const subjectCountSchema = z.union([z.literal(1), z.literal(2)]);
 const clothingSchema = z.object({ category: z.enum(CLOTHING_CATEGORIES) }).strict();
 const poseReferenceSchema = z
   .object({ pairId: id, representation: z.enum(POSE_REPRESENTATIONS) })
@@ -84,6 +85,7 @@ export const materialSchema = z
     id,
     role: z.enum(roles),
     pose: poseSchema.optional(),
+    subjectCount: subjectCountSchema.optional(),
     clothing: clothingSchema.optional(),
     poseReference: poseReferenceSchema.optional(),
     title: z.string(),
@@ -146,6 +148,7 @@ const referenceSchema = z
     id,
     role: z.enum(roles),
     pose: poseSchema.optional(),
+    subjectCount: subjectCountSchema.optional(),
     clothing: clothingSchema.optional(),
     poseReference: poseReferenceSchema.optional(),
     title: z.string(),
@@ -279,6 +282,7 @@ export function createMaterialCatalog({ siteUrl = DEFAULT_SITE_URL } = {}) {
       id: material.id,
       role: material.role,
       ...(material.pose ? { pose: { ...material.pose } } : {}),
+      ...(material.subjectCount ? { subjectCount: material.subjectCount } : {}),
       ...(material.clothing ? { clothing: { ...material.clothing } } : {}),
       ...(material.poseReference ? { poseReference: { ...material.poseReference } } : {}),
       ...(material.pose
@@ -383,6 +387,10 @@ export function createMaterialCatalog({ siteUrl = DEFAULT_SITE_URL } = {}) {
       if (new Set(materialIds).size !== materialIds.length)
         throw new Error('Choose each material only once.');
       const selected = materialIds.map(getMaterial);
+      if (selected.some((material) => material.subjectCount === 2))
+        throw new Error(
+          'Two-person poses require the multi-person workflow; single-person try-on recipes are incompatible.',
+        );
       const counts = new Map();
       for (const material of selected) {
         const count = (counts.get(material.role) ?? 0) + 1;

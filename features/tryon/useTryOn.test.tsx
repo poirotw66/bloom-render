@@ -15,6 +15,18 @@ import { SettingsProvider, useSettings } from '../../contexts/SettingsContext';
 import { LanguageProvider } from '../../contexts/LanguageContext';
 import { useTryOn } from './useTryOn';
 import { TRYON_MATERIALS } from '../../constants/tryOnMaterials';
+
+vi.mock('../../constants/tryOnMaterials', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../constants/tryOnMaterials')>();
+  const pose = actual.TRYON_MATERIALS.find((item) => item.role === 'pose')!;
+  return {
+    ...actual,
+    TRYON_MATERIALS: [
+      ...actual.TRYON_MATERIALS,
+      { ...pose, id: 'fixture-two-person-pose', subjectCount: 2 },
+    ],
+  };
+});
 import { buildHistoryReplayState } from '../../utils/historyReplay';
 import type { TryOnRecipe } from '../../types/tryOnRecipe';
 import type { TryOnDraft } from '../../utils/tryOnDraftDb';
@@ -346,6 +358,26 @@ describe('try-on composition recovery', () => {
 });
 
 describe('try-on composition lifecycle', () => {
+  it('refuses two-person pose imports and direct selection before fetching files or changing composition', async () => {
+    const { result } = renderHook(() => useTryOn(), { wrapper });
+    await waitFor(() => expect(result.current.draftStatus).not.toBe('loading'));
+    const loader = vi.spyOn(materialFiles, 'materialFile');
+    const before = result.current.recipe;
+    act(() =>
+      result.current.applyRecipe({ ...savedRecipe, materialIds: ['fixture-two-person-pose'] }),
+    );
+    await act(async () => {
+      expect(
+        await result.current.addMaterial(
+          TRYON_MATERIALS.find((item) => item.id === 'fixture-two-person-pose')!,
+        ),
+      ).toBe(false);
+    });
+    expect(loader).not.toHaveBeenCalled();
+    expect(result.current.recipe).toEqual(before);
+    expect(generateVirtualTryOn).not.toHaveBeenCalled();
+    loader.mockRestore();
+  });
   it('keeps the current composition when a recipe uses an unknown material', async () => {
     const { result } = renderHook(() => useTryOn(), { wrapper });
     await waitFor(() => expect(result.current.draftStatus).not.toBe('loading'));

@@ -232,6 +232,17 @@
       "sha256": "7756d8859ce9bfc882fec3152ff3b0eb1846c00f0a6417cd1f5e3282a95254d9",
       "distributionPsnrDb": 46.3479,
       "distributionEncoding": "lossy"
+    },
+    {
+      "id": "pose-full-sexy-p023",
+      "image": "images/tryon-materials/pose-full-sexy-p023.webp",
+      "role": "pose",
+      "prompt": "Create one original neutral anatomical pose study: sitting legs extended, propped on elbow to the side. One faceless adult-proportioned gray mannequin fully covered in a plain opaque gray fitted bodysuit, no anatomical surface detail. Educational joint and balance reference, neutral expressionless head. Full figure with both hands and feet entirely within frame. Match the camera cue in the text topic where stated; otherwise eye-level three-quarter view. One view only, plain warm off-white studio background, even soft lighting, generous margins, clear limb silhouette. No other person, furniture unless needed for physical support, text, logos, arrows or watermark. No photographic person, nudity, lingerie, sexual context or emphasis on intimate body areas.\nCorrection: The supporting elbow and forearm must rest on the floor at the side, with that elbow visibly bent. Do not prop the torso on a straight supporting arm or palm. Keep both legs extended forward and the neutral covered adult mannequin fully framed.",
+      "subjectSourceId": "full_sexy_P023",
+      "originalSha256": "3ed7971a49578bfeeabcd09657c9643b78d81afee75c527c095a1fb8396051a1",
+      "sha256": "f6be10bac961f5bbcde312b4a5ba80ac10ef19f1e6311970a8be0c9aa8ffd13c",
+      "distributionPsnrDb": 47.2539,
+      "distributionEncoding": "lossy"
     }
   ]
 }

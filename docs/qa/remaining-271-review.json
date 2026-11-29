@@ -1,19 +1,19 @@
 {
   "approved": 271,
-  "newIntegrated": 224,
-  "awaitingGeneration": 45,
-  "needsCorrection": 1,
+  "newIntegrated": 270,
+  "awaitingGeneration": 0,
+  "needsCorrection": 0,
   "apiBlocked": 1,
-  "sourceSubjectsComplete": 1390,
-  "catalogRows": 1502,
+  "sourceSubjectsComplete": 1436,
+  "catalogRows": 1548,
   "baselineRowsAndImageBytesPreserved": 1278,
-  "originalPngsDecoded": 224,
+  "originalPngsDecoded": 270,
   "inventorySourceRowsPreserved": 1695,
-  "estimatedAttemptUsd": 14.665725,
+  "estimatedAttemptUsd": 16.829275,
   "budgetLimitUsd": 20,
   "actualBilledUsd": null,
   "updatedOn": "2026-11-29",
-  "state": "blocked-credit-balance",
+  "state": "complete-except-api-refusal",
   "generation": {
     "model": "gpt-image-2.6-sunburst",
     "size": "1024x1024",
@@ -23,35 +23,88 @@
     "inputImages": 0,
     "concurrency": 5
   },
-  "logicalApiStarts": 258,
+  "logicalApiStarts": 304,
   "sdkRetryEvents": 54,
-  "successfulPngResponses": 225,
+  "successfulPngResponses": 271,
   "visualReview": {
-    "inspected": 225,
-    "passed": 224,
-    "needsCorrection": 1,
-    "qualityFailure": "pose-full-sexy-p023 supports on a straight hand instead of the specified bent elbow. Kept local, not published.",
-    "scope": "Reference composition, text-topic correspondence and image framing, not general try-on accuracy."
+    "inspected": 271,
+    "passed": 270,
+    "needsCorrection": 0,
+    "qualityFailure": "The first P023 straight-arm image remains local. The corrected image has the supporting elbow and forearm on the floor and is integrated.",
+    "scope": "Reference composition, text-topic correspondence and image framing, not general try-on accuracy.",
+    "firstAttemptQualityFailureCorrected": true
   },
   "newRoles": {
-    "clothing": 173,
-    "pose": 51
+    "clothing": 211,
+    "pose": 59
   },
   "clothingCategories": {
-    "outfit": 146,
+    "outfit": 166,
     "trousers": 11,
     "outerwear": 6,
-    "dress": 7,
-    "skirt": 3
+    "dress": 22,
+    "skirt": 6
   },
   "distribution": {
-    "quality95Webp": 224,
+    "quality95Webp": 270,
     "losslessWebp": 0,
     "minimumRecordedPsnrDb": 38.2734,
-    "originalPngBytes": 336836487,
-    "websiteBytes": 39543884
+    "originalPngBytes": 403586439,
+    "websiteBytes": 47750512
   },
-  "stop": {
+  "billingNote": "Conservative retry-aware planning estimate charges every started request and SDK retry, including quota failures and interrupted requests. This is not actual billed usage; quota failures may not be billed. Actual API invoice is authoritative.",
+  "preservation": {
+    "baselineCatalogRowsAndImageBytes": 1278,
+    "sourceInventoryRows": 1695,
+    "upstreamImagesUsed": 0,
+    "userPortraitsUsed": 0,
+    "mitNoticeUnchanged": true,
+    "other258SourceRowsNotMarkedComplete": true,
+    "preResume1502CatalogRowsUnchanged": true
+  },
+  "archives": {
+    "run": "output/imagegen/remaining-271-2026-11-29",
+    "reviewCsv": "output/imagegen/remaining-271-2026-11-29/remaining-271.csv",
+    "originalPngs": "output/imagegen/remaining-271-2026-11-29/selected",
+    "resume": "output/imagegen/remaining-271-2026-11-29/resume-checkpoint.json",
+    "approvedPromptSet": "output/imagegen/remaining-271-2026-11-29/approved-plan.json"
+  },
+  "validation": {
+    "preservationAndProvenanceAudit": "passed:270 images,1502 previous rows unchanged",
+    "unit": {
+      "files": 150,
+      "passed": 954
+    },
+    "browser": {
+      "passed": 34,
+      "resumedReferences": ["outfit-sxy-0159", "pose-full-sexy-p023"],
+      "checks": "Exact reviewed bytes transfer to try-on and survive history replay; provider calls mocked, no additional paid API calls.",
+      "viewports": [390, 1440]
+    },
+    "source": "passed:2124 catalog asset references",
+    "built": "passed:2124 catalog asset references and1569 HTML shells",
+    "typecheck": "passed",
+    "lint": "passed",
+    "format": "passed",
+    "gitDiffCheck": "passed",
+    "completionGuard": "Verified: no paid starts allowed after completion, including an originally unstarted batch; ledger unchanged and no API call.",
+    "bundle": {
+      "zhTwInitialGzipBytes": 165289,
+      "budgetBytes": 179200
+    },
+    "staticSite": {
+      "bytes": 488564641,
+      "budgetBytes": 943718400
+    }
+  },
+  "regressionUpdates": [
+    "Catalog growth no longer assumes fixed dress/skirt/shorts/outerwear counts.",
+    "MCP standing searches paginate beyond100 references.",
+    "Pose filtering and prompts preserve actual profile, front and high-angle camera metadata.",
+    "Full MCP pagination coverage checks a three-item first page followed by50-item pages, avoiding hundreds of redundant full-catalog searches as the library grows."
+  ],
+  "resumedAndIntegrated": 46,
+  "priorCreditStop": {
     "code": "credit_balance_exhausted",
     "quotaFailedLogicalJobs": 27,
     "requestsStopped": true,
@@ -62,53 +115,16 @@
     "requiresNewBudgetApproval": false,
     "requiresAccountCreditRestoration": true
   },
-  "billingNote": "Conservative retry-aware planning estimate charges every started request and SDK retry, including quota failures and interrupted requests. This is not actual billed usage; quota failures may not be billed. Actual API invoice is authoritative.",
-  "preservation": {
-    "baselineCatalogRowsAndImageBytes": 1278,
-    "sourceInventoryRows": 1695,
-    "upstreamImagesUsed": 0,
-    "userPortraitsUsed": 0,
-    "mitNoticeUnchanged": true,
-    "other258SourceRowsNotMarkedComplete": true
+  "execution": {
+    "state": "complete-except-api-refusal",
+    "resumedGeneration": 45,
+    "resumedCorrection": 1,
+    "newSdkRetries": 0,
+    "newSafetyRefusals": 0,
+    "originalSafetyRefusalNotRetried": "pose-full-sexy-p067",
+    "eligibleRemaining": 0,
+    "totalApprovedLimitUsd": 20,
+    "requiresNewBudgetApproval": false
   },
-  "archives": {
-    "run": "output/imagegen/remaining-271-2026-11-29",
-    "reviewCsv": "output/imagegen/remaining-271-2026-11-29/remaining-271.csv",
-    "originalPngs": "output/imagegen/remaining-271-2026-11-29/selected",
-    "resume": "output/imagegen/remaining-271-2026-11-29/resume-checkpoint.json",
-    "approvedPromptSet": "output/imagegen/remaining-271-2026-11-29/approved-plan.json"
-  },
-  "validation": {
-    "preservationAndProvenanceAudit": "passed",
-    "source": "passed: 2078 catalog asset references",
-    "built": "passed: 2078 catalog asset references and1523 HTML shells",
-    "unit": {
-      "files": 150,
-      "passed": 954
-    },
-    "browser": {
-      "passed": 34,
-      "newContinuationReference": "outfit-sxy-0016 and pose-full-sexy-p001 exact bytes preserved through try-on and history replay",
-      "viewports": [390, 1440],
-      "providerCalls": "Mocked for workflow tests; no additional paid API calls."
-    },
-    "typecheck": "passed",
-    "lint": "passed",
-    "format": "passed",
-    "gitDiffCheck": "passed",
-    "creditStopGuard": "verified: refused a new supplemental job start without changing ledger or making any API request",
-    "bundle": {
-      "zhTwInitialGzipBytes": 165135,
-      "budgetBytes": 179200
-    },
-    "staticSite": {
-      "bytes": 479441389,
-      "budgetBytes": 943718400
-    }
-  },
-  "regressionUpdates": [
-    "Catalog growth no longer assumes fixed dress/skirt/shorts/outerwear counts.",
-    "MCP standing searches paginate beyond100 references.",
-    "Pose filtering and prompts preserve actual profile, front and high-angle camera metadata."
-  ]
+  "generationMode": "Bundled imagegen API CLI generate-batch"
 }

@@ -71,6 +71,7 @@ export function validateGeneratedClothing(root, assetDir = path.join(root, 'publ
         const matchingPose =
           expected.role !== 'pose' ||
           (material?.poseReference === undefined &&
+            (material?.subjectCount ?? 1) === (expected.subjectCount ?? 1) &&
             Object.entries(expected.pose).every(
               ([field, value]) => material?.pose?.[field] === value,
             ));

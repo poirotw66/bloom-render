@@ -66,6 +66,12 @@ export function PoseMaterialDetails({ material }: { material: TryOnMaterial }) {
   ];
   return (
     <dl className="pose-material-details" data-testid="pose-metadata">
+      {material.subjectCount === 2 && (
+        <div>
+          <dt>{zh ? '人數' : 'People'}</dt>
+          <dd>{zh ? '雙人' : 'Two people'}</dd>
+        </div>
+      )}
       {fields.map(([field, label]) => {
         const value = getPoseMetadataLabel(field, material.pose![field], language);
         return (

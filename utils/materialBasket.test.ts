@@ -14,12 +14,22 @@ vi.mock('../constants/tryOnMaterialIdentities', async (importOriginal) => {
     ...actual,
     TRYON_MATERIAL_IDENTITIES: [
       ...actual.TRYON_MATERIAL_IDENTITIES,
+      { id: 'fixture-two-person-pose', role: 'pose', subjectCount: 2 },
       ...Array.from({ length: 6 }, (_, index) => ({ ...shirt, id: `fixture-shirt-${index}` })),
     ],
   };
 });
 
 describe('material basket transfers', () => {
+  it('keeps a two-person pose standalone and refuses a single-person try-on recipe', () => {
+    expect(validateMaterialBasketIds(['fixture-two-person-pose'])).toEqual([
+      'fixture-two-person-pose',
+    ]);
+    expect(validateMaterialBasketIds(['fixture-two-person-pose', 'white-oxford-shirt'])).toBeNull();
+    expect(() => createMaterialBasketTryOnRecipe(['fixture-two-person-pose'])).toThrow(
+      /multi-person workflow/,
+    );
+  });
   it('transfers exact variants with original background preserved by default', () => {
     const ids = ['navy-tailored-jacket', 'seated-study-back-depth'];
     const recipe = createMaterialBasketTryOnRecipe(ids);

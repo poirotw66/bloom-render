@@ -5,7 +5,7 @@
   "coverage": {
     "season": {
       "tagged": 967,
-      "unspecified": 325,
+      "unspecified": 363,
       "values": {
         "summer": 255,
         "spring": 215,
@@ -14,40 +14,40 @@
       }
     },
     "color": {
-      "tagged": 1255,
-      "unspecified": 37,
+      "tagged": 1292,
+      "unspecified": 38,
       "values": {
-        "white": 487,
-        "blue": 242,
+        "white": 502,
+        "blue": 247,
         "orange": 31,
-        "black": 574,
+        "black": 579,
         "grey": 231,
-        "green": 133,
-        "beige": 184,
-        "pink": 67,
+        "green": 138,
+        "beige": 187,
+        "pink": 74,
         "yellow": 164,
         "brown": 249,
-        "red": 135,
-        "purple": 18
+        "red": 141,
+        "purple": 19
       }
     },
     "style": {
-      "tagged": 1037,
-      "unspecified": 255,
+      "tagged": 1066,
+      "unspecified": 264,
       "values": {
-        "knit": 468,
+        "knit": 471,
         "denim": 180,
-        "pleated": 123,
-        "floral": 50,
-        "frill": 64,
+        "pleated": 131,
+        "floral": 55,
+        "frill": 77,
         "leather": 269,
-        "satin": 138,
-        "lace": 301
+        "satin": 143,
+        "lace": 310
       }
     },
     "occasion": {
       "tagged": 49,
-      "unspecified": 1243,
+      "unspecified": 1281,
       "values": {
         "party": 49
       }
@@ -42616,6 +42616,891 @@
             "ruleId": "text-style-pleated",
             "field": "description",
             "text": "pleated"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0035": {
+      "season": [],
+      "color": ["white"],
+      "style": ["lace", "frill"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "white": {
+            "ruleId": "text-color-white",
+            "field": "description",
+            "text": "white"
+          }
+        },
+        "style": {
+          "lace": {
+            "ruleId": "text-style-lace",
+            "field": "description",
+            "text": "lace"
+          },
+          "frill": {
+            "ruleId": "text-style-frill",
+            "field": "description",
+            "text": "frill"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0036": {
+      "season": [],
+      "color": ["beige"],
+      "style": ["floral", "satin"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "beige": {
+            "ruleId": "text-color-beige",
+            "field": "description",
+            "text": "beige"
+          }
+        },
+        "style": {
+          "floral": {
+            "ruleId": "text-style-floral",
+            "field": "description",
+            "text": "floral"
+          },
+          "satin": {
+            "ruleId": "text-style-satin",
+            "field": "description",
+            "text": "satin"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0038": {
+      "season": [],
+      "color": ["blue"],
+      "style": ["frill"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "blue": {
+            "ruleId": "text-color-blue",
+            "field": "description",
+            "text": "navy"
+          }
+        },
+        "style": {
+          "frill": {
+            "ruleId": "text-style-frill",
+            "field": "description",
+            "text": "frill"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0040": {
+      "season": [],
+      "color": ["black"],
+      "style": [],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "black": {
+            "ruleId": "text-color-black",
+            "field": "description",
+            "text": "black"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0041": {
+      "season": [],
+      "color": ["blue"],
+      "style": ["lace", "frill"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "blue": {
+            "ruleId": "text-color-blue",
+            "field": "description",
+            "text": "navy"
+          }
+        },
+        "style": {
+          "lace": {
+            "ruleId": "text-style-lace",
+            "field": "description",
+            "text": "lace"
+          },
+          "frill": {
+            "ruleId": "text-style-frill",
+            "field": "description",
+            "text": "frill"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0044": {
+      "season": [],
+      "color": ["white", "blue"],
+      "style": ["lace", "frill"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "white": {
+            "ruleId": "text-color-white",
+            "field": "description",
+            "text": "white"
+          },
+          "blue": {
+            "ruleId": "text-color-blue",
+            "field": "description",
+            "text": "navy"
+          }
+        },
+        "style": {
+          "lace": {
+            "ruleId": "text-style-lace",
+            "field": "description",
+            "text": "lace"
+          },
+          "frill": {
+            "ruleId": "text-style-frill",
+            "field": "description",
+            "text": "frill"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0045": {
+      "season": [],
+      "color": ["white", "purple"],
+      "style": ["pleated"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "white": {
+            "ruleId": "text-color-white",
+            "field": "description",
+            "text": "white"
+          },
+          "purple": {
+            "ruleId": "text-color-purple",
+            "field": "description",
+            "text": "lavender"
+          }
+        },
+        "style": {
+          "pleated": {
+            "ruleId": "text-style-pleated",
+            "field": "description",
+            "text": "pleated"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0046": {
+      "season": [],
+      "color": ["white"],
+      "style": [],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "white": {
+            "ruleId": "text-color-white",
+            "field": "description",
+            "text": "white"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0051": {
+      "season": [],
+      "color": ["white", "red"],
+      "style": ["pleated"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "white": {
+            "ruleId": "text-color-white",
+            "field": "description",
+            "text": "white"
+          },
+          "red": {
+            "ruleId": "text-color-red",
+            "field": "description",
+            "text": "red"
+          }
+        },
+        "style": {
+          "pleated": {
+            "ruleId": "text-style-pleated",
+            "field": "description",
+            "text": "pleated"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0053": {
+      "season": [],
+      "color": ["white", "green"],
+      "style": ["pleated"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "white": {
+            "ruleId": "text-color-white",
+            "field": "description",
+            "text": "white"
+          },
+          "green": {
+            "ruleId": "text-color-green",
+            "field": "description",
+            "text": "mint"
+          }
+        },
+        "style": {
+          "pleated": {
+            "ruleId": "text-style-pleated",
+            "field": "description",
+            "text": "pleated"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0054": {
+      "season": [],
+      "color": ["white", "beige"],
+      "style": ["lace", "frill"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "white": {
+            "ruleId": "text-color-white",
+            "field": "description",
+            "text": "white"
+          },
+          "beige": {
+            "ruleId": "text-color-beige",
+            "field": "description",
+            "text": "beige"
+          }
+        },
+        "style": {
+          "lace": {
+            "ruleId": "text-style-lace",
+            "field": "description",
+            "text": "lace"
+          },
+          "frill": {
+            "ruleId": "text-style-frill",
+            "field": "description",
+            "text": "frill"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0056": {
+      "season": [],
+      "color": ["black"],
+      "style": ["frill"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "black": {
+            "ruleId": "text-color-black",
+            "field": "description",
+            "text": "black"
+          }
+        },
+        "style": {
+          "frill": {
+            "ruleId": "text-style-frill",
+            "field": "description",
+            "text": "frill"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0059": {
+      "season": [],
+      "color": ["white", "pink"],
+      "style": ["pleated"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "white": {
+            "ruleId": "text-color-white",
+            "field": "description",
+            "text": "white"
+          },
+          "pink": {
+            "ruleId": "text-color-pink",
+            "field": "description",
+            "text": "pink"
+          }
+        },
+        "style": {
+          "pleated": {
+            "ruleId": "text-style-pleated",
+            "field": "description",
+            "text": "pleated"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0060": {
+      "season": [],
+      "color": ["green"],
+      "style": ["floral", "satin"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "green": {
+            "ruleId": "text-color-green",
+            "field": "description",
+            "text": "mint"
+          }
+        },
+        "style": {
+          "floral": {
+            "ruleId": "text-style-floral",
+            "field": "description",
+            "text": "floral"
+          },
+          "satin": {
+            "ruleId": "text-style-satin",
+            "field": "description",
+            "text": "satin"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0064": {
+      "season": [],
+      "color": [],
+      "style": [],
+      "occasion": [],
+      "evidence": {}
+    },
+    "outfit-sxy-0067": {
+      "season": [],
+      "color": ["white", "pink"],
+      "style": ["lace", "frill"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "white": {
+            "ruleId": "text-color-white",
+            "field": "description",
+            "text": "white"
+          },
+          "pink": {
+            "ruleId": "text-color-pink",
+            "field": "description",
+            "text": "pink"
+          }
+        },
+        "style": {
+          "lace": {
+            "ruleId": "text-style-lace",
+            "field": "description",
+            "text": "lace"
+          },
+          "frill": {
+            "ruleId": "text-style-frill",
+            "field": "description",
+            "text": "frill"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0069": {
+      "season": [],
+      "color": ["pink"],
+      "style": ["frill"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "pink": {
+            "ruleId": "text-color-pink",
+            "field": "description",
+            "text": "pink"
+          }
+        },
+        "style": {
+          "frill": {
+            "ruleId": "text-style-frill",
+            "field": "description",
+            "text": "frill"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0070": {
+      "season": [],
+      "color": ["white"],
+      "style": ["knit"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "white": {
+            "ruleId": "text-color-white",
+            "field": "description",
+            "text": "white"
+          }
+        },
+        "style": {
+          "knit": {
+            "ruleId": "text-style-knit",
+            "field": "description",
+            "text": "knit"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0072": {
+      "season": [],
+      "color": ["red"],
+      "style": [],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "red": {
+            "ruleId": "text-color-red",
+            "field": "description",
+            "text": "red"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0075": {
+      "season": [],
+      "color": ["red"],
+      "style": ["knit"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "red": {
+            "ruleId": "text-color-red",
+            "field": "description",
+            "text": "red"
+          }
+        },
+        "style": {
+          "knit": {
+            "ruleId": "text-style-knit",
+            "field": "description",
+            "text": "knit"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0076": {
+      "season": [],
+      "color": ["white", "black"],
+      "style": ["pleated"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "white": {
+            "ruleId": "text-color-white",
+            "field": "description",
+            "text": "white"
+          },
+          "black": {
+            "ruleId": "text-color-black",
+            "field": "description",
+            "text": "black"
+          }
+        },
+        "style": {
+          "pleated": {
+            "ruleId": "text-style-pleated",
+            "field": "description",
+            "text": "pleated"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0078": {
+      "season": [],
+      "color": ["beige"],
+      "style": ["lace", "frill"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "beige": {
+            "ruleId": "text-color-beige",
+            "field": "description",
+            "text": "beige"
+          }
+        },
+        "style": {
+          "lace": {
+            "ruleId": "text-style-lace",
+            "field": "description",
+            "text": "lace"
+          },
+          "frill": {
+            "ruleId": "text-style-frill",
+            "field": "description",
+            "text": "frill"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0085": {
+      "season": [],
+      "color": ["red"],
+      "style": [],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "red": {
+            "ruleId": "text-color-red",
+            "field": "description",
+            "text": "red"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0089": {
+      "season": [],
+      "color": ["blue"],
+      "style": ["floral", "satin"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "blue": {
+            "ruleId": "text-color-blue",
+            "field": "description",
+            "text": "navy"
+          }
+        },
+        "style": {
+          "floral": {
+            "ruleId": "text-style-floral",
+            "field": "description",
+            "text": "floral"
+          },
+          "satin": {
+            "ruleId": "text-style-satin",
+            "field": "description",
+            "text": "satin"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0095": {
+      "season": [],
+      "color": ["pink"],
+      "style": [],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "pink": {
+            "ruleId": "text-color-pink",
+            "field": "description",
+            "text": "pink"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0118": {
+      "season": [],
+      "color": ["white"],
+      "style": ["pleated"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "white": {
+            "ruleId": "text-color-white",
+            "field": "description",
+            "text": "white"
+          }
+        },
+        "style": {
+          "pleated": {
+            "ruleId": "text-style-pleated",
+            "field": "description",
+            "text": "pleated"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0120": {
+      "season": [],
+      "color": ["pink"],
+      "style": ["lace", "frill"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "pink": {
+            "ruleId": "text-color-pink",
+            "field": "description",
+            "text": "pink"
+          }
+        },
+        "style": {
+          "lace": {
+            "ruleId": "text-style-lace",
+            "field": "description",
+            "text": "lace"
+          },
+          "frill": {
+            "ruleId": "text-style-frill",
+            "field": "description",
+            "text": "frill"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0125": {
+      "season": [],
+      "color": ["white", "green"],
+      "style": ["lace", "frill"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "white": {
+            "ruleId": "text-color-white",
+            "field": "description",
+            "text": "white"
+          },
+          "green": {
+            "ruleId": "text-color-green",
+            "field": "description",
+            "text": "mint"
+          }
+        },
+        "style": {
+          "lace": {
+            "ruleId": "text-style-lace",
+            "field": "description",
+            "text": "lace"
+          },
+          "frill": {
+            "ruleId": "text-style-frill",
+            "field": "description",
+            "text": "frill"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0126": {
+      "season": [],
+      "color": ["pink"],
+      "style": ["floral", "satin"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "pink": {
+            "ruleId": "text-color-pink",
+            "field": "description",
+            "text": "pink"
+          }
+        },
+        "style": {
+          "floral": {
+            "ruleId": "text-style-floral",
+            "field": "description",
+            "text": "floral"
+          },
+          "satin": {
+            "ruleId": "text-style-satin",
+            "field": "description",
+            "text": "satin"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0128": {
+      "season": [],
+      "color": ["green"],
+      "style": ["lace", "frill"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "green": {
+            "ruleId": "text-color-green",
+            "field": "description",
+            "text": "mint"
+          }
+        },
+        "style": {
+          "lace": {
+            "ruleId": "text-style-lace",
+            "field": "description",
+            "text": "lace"
+          },
+          "frill": {
+            "ruleId": "text-style-frill",
+            "field": "description",
+            "text": "frill"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0129": {
+      "season": [],
+      "color": ["pink"],
+      "style": [],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "pink": {
+            "ruleId": "text-color-pink",
+            "field": "description",
+            "text": "pink"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0136": {
+      "season": [],
+      "color": ["white", "red"],
+      "style": ["pleated"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "white": {
+            "ruleId": "text-color-white",
+            "field": "description",
+            "text": "white"
+          },
+          "red": {
+            "ruleId": "text-color-red",
+            "field": "description",
+            "text": "red"
+          }
+        },
+        "style": {
+          "pleated": {
+            "ruleId": "text-style-pleated",
+            "field": "description",
+            "text": "pleated"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0144": {
+      "season": [],
+      "color": ["red"],
+      "style": ["frill"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "red": {
+            "ruleId": "text-color-red",
+            "field": "description",
+            "text": "red"
+          }
+        },
+        "style": {
+          "frill": {
+            "ruleId": "text-style-frill",
+            "field": "description",
+            "text": "frill"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0147": {
+      "season": [],
+      "color": ["white"],
+      "style": ["pleated"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "white": {
+            "ruleId": "text-color-white",
+            "field": "description",
+            "text": "ivory"
+          }
+        },
+        "style": {
+          "pleated": {
+            "ruleId": "text-style-pleated",
+            "field": "description",
+            "text": "pleated"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0150": {
+      "season": [],
+      "color": ["black"],
+      "style": [],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "black": {
+            "ruleId": "text-color-black",
+            "field": "description",
+            "text": "black"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0152": {
+      "season": [],
+      "color": ["blue"],
+      "style": ["knit"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "blue": {
+            "ruleId": "text-color-blue",
+            "field": "description",
+            "text": "blue"
+          }
+        },
+        "style": {
+          "knit": {
+            "ruleId": "text-style-knit",
+            "field": "description",
+            "text": "knit"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0156": {
+      "season": [],
+      "color": ["black"],
+      "style": ["floral", "satin"],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "black": {
+            "ruleId": "text-color-black",
+            "field": "description",
+            "text": "black"
+          }
+        },
+        "style": {
+          "floral": {
+            "ruleId": "text-style-floral",
+            "field": "description",
+            "text": "floral"
+          },
+          "satin": {
+            "ruleId": "text-style-satin",
+            "field": "description",
+            "text": "satin"
+          }
+        }
+      }
+    },
+    "outfit-sxy-0159": {
+      "season": [],
+      "color": ["green"],
+      "style": [],
+      "occasion": [],
+      "evidence": {
+        "color": {
+          "green": {
+            "ruleId": "text-color-green",
+            "field": "description",
+            "text": "mint"
           }
         }
       }

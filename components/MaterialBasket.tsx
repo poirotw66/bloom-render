@@ -9,6 +9,7 @@ import {
   createMaterialBasketTransfer,
   createMaterialBasketTryOnRecipe,
   materialBasketMessage,
+  twoPersonPoseInBasket,
 } from '../utils/materialBasket';
 import { publicAssetUrl } from '../utils/publicAsset';
 import '../styles/material-basket.css';
@@ -22,6 +23,7 @@ export default function MaterialBasket() {
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const zh = language === 'zh-TW';
+  const pairedPoseId = twoPersonPoseInBasket(basket.materialIds);
   const { isOpen, closeBasket } = basket;
   useEffect(() => {
     if (!isOpen || !dialog.current) return;
@@ -42,6 +44,10 @@ export default function MaterialBasket() {
     const materialIds = [...basket.materialIds];
     materialIds.forEach(recordMaterialUse);
     closeBasket();
+    if (pairedPoseId) {
+      navigate(`${ROUTES.MULTI_PERSON}?pose=${encodeURIComponent(pairedPoseId)}`);
+      return;
+    }
     if (target === 'generate') {
       navigate(ROUTES.GENERATE, { state: createMaterialBasketTransfer(materialIds) });
       return;
@@ -116,13 +122,19 @@ export default function MaterialBasket() {
           onClick={() => transfer('tryon')}
           disabled={!basket.materialIds.length}
         >
-          {zh ? '用於試穿' : 'Use in try-on'}
+          {pairedPoseId
+            ? zh
+              ? '用於雙人合成'
+              : 'Use in two-person composition'
+            : zh
+              ? '用於試穿'
+              : 'Use in try-on'}
         </button>
         <button
           type="button"
           className="tool-button tool-button-secondary"
           onClick={() => transfer('generate')}
-          disabled={!basket.materialIds.length}
+          disabled={!basket.materialIds.length || Boolean(pairedPoseId)}
         >
           {zh ? '用於生成' : 'Use in generation'}
         </button>

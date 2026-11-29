@@ -1,7 +1,7 @@
 # Clothing references
 
-The catalog contains 1,292 clothing references: three original SVG
-illustrations, 75 AI-generated main-garment references and 1,214 AI-generated
+The catalog contains 1,330 clothing references: three original SVG
+illustrations, 93 AI-generated main-garment references and 1,234 AI-generated
 coordinated garment sets. Main-garment references may include accessories.
 Coordinated sets include complete outfits as well as underwear and loungewear
 sets; these are not interchangeable single garments.
@@ -40,9 +40,10 @@ changing bytes or omitting a manifest fails validation. Asset checks do not
 establish actual try-on quality; the [evaluation procedure](TRYON_EVALUATION.md)
 records that separately.
 
-The approved 271-image continuation has integrated 173 clothing references and
-51 poses. Its clothing references add 146 coordinated sets and 27 main garments
-(11 shorts, six robes, seven dresses and three skirts). Accessories alone do not
-make a complete outfit, so these main garments use their corresponding catalog
-categories. Remaining generation is stopped by the API account's exhausted
-credit balance; see [the continuation record](qa/remaining-271-review.json).
+The approved 271-image continuation has integrated 270 references: 211 clothing
+references and 59 poses. Its clothing adds 166 coordinated sets and 45 main
+garments (11 shorts, six robes, 22 dresses and six skirts). Accessories alone do
+not make a complete outfit, so main garments use their corresponding categories.
+After API credits were replenished, all 45 missing generations and one pose
+correction passed visual review and integration. One original API safety refusal
+remains excluded without retry. See [the continuation record](qa/remaining-271-review.json).

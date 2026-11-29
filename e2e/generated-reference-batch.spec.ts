@@ -75,7 +75,7 @@ for (const [label, ids] of [
   ['original PNG', ['navy-wrap-dress', 'pose-full-single-p061']],
   ['WebP outfit and pose', ['outfit-spr-0032', 'pose-full-single-p018']],
   ['166-item continuation outfit and pose', ['outfit-win-0260', 'pose-full-single-p018']],
-  ['271-item continuation garment and pose', ['outfit-sxy-0016', 'pose-full-sexy-p001']],
+  ['271-item resumed garment and corrected pose', ['outfit-sxy-0159', 'pose-full-sexy-p023']],
 ] as const) {
   test(`${label} references preserve exact input bytes through try-on and replay`, async ({
     page,

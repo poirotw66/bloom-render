@@ -1,10 +1,18 @@
 import { TRYON_MATERIAL_IDENTITIES } from '../constants/tryOnMaterialIdentities';
 import { DEFAULT_TRYON_BACKGROUND, DEFAULT_TRYON_STYLE } from '../constants/tryOn';
 import type { TryOnRecipe } from '../types/tryOnRecipe';
+import { isTwoPersonPose } from '../constants/materialCompatibility.mjs';
 
 const materialsById = new Map(TRYON_MATERIAL_IDENTITIES.map((material) => [material.id, material]));
 
 export const MATERIAL_BASKET_STORAGE_KEY = 'bloom_material_basket';
+
+export function twoPersonPoseInBasket(ids: string[]): string | undefined {
+  return ids.find((id) => {
+    const material = materialsById.get(id);
+    return material && isTwoPersonPose(material);
+  });
+}
 export type MaterialBasketMessage =
   | 'added'
   | 'removed'
@@ -35,6 +43,7 @@ export function validateMaterialBasketIds(value: unknown): string[] | null {
     if (count > (material.role === 'clothing' ? 5 : 1)) return null;
     roles.set(material.role, count);
   }
+  if (twoPersonPoseInBasket(value) && value.length !== 1) return null;
   return [...value] as string[];
 }
 
@@ -57,6 +66,8 @@ export function createMaterialBasketTransfer(materialIds: string[]): MaterialBas
 export function createMaterialBasketTryOnRecipe(materialIds: string[]): TryOnRecipe {
   const valid = validateMaterialBasketIds(materialIds);
   if (!valid?.length) throw new Error('Choose at least one valid material');
+  if (twoPersonPoseInBasket(valid))
+    throw new Error('Two-person poses require the multi-person workflow.');
   return {
     v: 1,
     kind: 'tryon',

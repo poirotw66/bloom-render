@@ -222,7 +222,7 @@ describe('material source and CSP build guard', () => {
       'cannot verify generation provenance',
     );
   });
-  it.each(['license', 'posture', 'invented-depth-pair'] as const)(
+  it.each(['license', 'posture', 'subject-count', 'invented-depth-pair'] as const)(
     'rejects a generated pose with altered %s provenance',
     (field) => {
       const root = fixture();
@@ -231,6 +231,7 @@ describe('material source and CSP build guard', () => {
         if (field === 'license') pose.license = 'CC0-1.0';
         else if (field === 'posture')
           pose.pose = { ...(pose.pose as Record<string, unknown>), posture: 'standing' };
+        else if (field === 'subject-count') pose.subjectCount = 2;
         else pose.poseReference = { pairId: 'made-up-depth', representation: 'depth' };
       });
       const errors = validateGeneratedClothing(root).join('\n');

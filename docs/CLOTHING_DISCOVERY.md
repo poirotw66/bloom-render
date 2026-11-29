@@ -24,16 +24,16 @@ jacket does not imply office use. Unstated seasons, looks and occasions remain
 empty arrays. Source occasion **Party** is supported by explicit party wording;
 no casual or office suggestions are inferred.
 
-At the 1,502-reference catalog checkpoint, all **1,292 clothing references**,
-including **1,214 coordinated garment sets**, have an entry. The JSON includes the current
+At the 1,548-reference catalog checkpoint, all **1,330 clothing references**,
+including **1,234 coordinated garment sets**, have an entry. The JSON includes the current
 coverage counts, regenerated together with the entries.
 
 | Field           | Explicitly tagged | Unspecified |
 | --------------- | ----------------: | ----------: |
-| Source season   |               967 |         325 |
-| Color           |             1,255 |          37 |
-| Style/detail    |             1,037 |         255 |
-| Source occasion |                49 |       1,243 |
+| Source season   |               967 |         363 |
+| Color           |             1,292 |          38 |
+| Style/detail    |             1,066 |         264 |
+| Source occasion |                49 |       1,281 |
 
 These are text-coverage counts, not an assessment of generation quality or
 climate suitability. The 49 source occasion tags are Party. Empty categories

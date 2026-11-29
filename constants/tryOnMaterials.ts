@@ -14,6 +14,7 @@ export interface TryOnMaterial {
   image: string;
   prompt: string;
   pose?: PoseMetadata;
+  subjectCount?: 1 | 2;
   poseReference?: PoseReference;
   clothing?: ClothingMetadata;
   license: 'CC0-1.0' | 'LicenseRef-AI-Generated';

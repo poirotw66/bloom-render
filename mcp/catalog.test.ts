@@ -47,6 +47,15 @@ describe('clothing discovery search', () => {
 });
 
 describe('read-only material catalog', () => {
+  it('exposes reviewed two-person metadata but rejects single-person recipes', () => {
+    const pair = TRYON_MATERIALS.find((item) => item.subjectCount === 2)!;
+    expect(pair).toBeDefined();
+    const reference = catalog.getReference({ id: pair.id });
+    expect(reference.subjectCount).toBe(2);
+    expect(outputSchemas.getReference.safeParse(reference).success).toBe(true);
+    expect(() => catalog.composeBrief({ materialIds: [pair.id] })).toThrow();
+  });
+
   it('uses the current browser catalog and canonical site URL', () => {
     expect(DEFAULT_SITE_URL).toBe(SITE_URL);
     const result = catalog.listCollections();
@@ -222,10 +231,14 @@ describe('read-only material catalog', () => {
 
   it('paginates without losing or duplicating entries', () => {
     const first = catalog.searchReferences({ limit: 3 });
+    expect(first.items.map((item) => item.id)).toEqual(
+      TRYON_MATERIALS.slice(0, 3).map((item) => item.id),
+    );
+    expect(first.nextOffset).toBe(3);
     const items = [...first.items];
     let next = first.nextOffset;
     while (next !== null) {
-      const page = catalog.searchReferences({ offset: next, limit: 3 });
+      const page = catalog.searchReferences({ offset: next, limit: 50 });
       items.push(...page.items);
       next = page.nextOffset;
     }
@@ -330,6 +343,10 @@ describe('read-only material catalog', () => {
         expect(reference.poseAlternatives?.map((alternative) => alternative.id)).toEqual([
           reference.id,
         ]);
+        if (reference.subjectCount === 2) {
+          expect(() => catalog.composeBrief({ materialIds: [reference.id] })).toThrow();
+          continue;
+        }
         const brief = catalog.composeBrief({
           materialIds: ['white-oxford-shirt', reference.id],
           language: 'en',

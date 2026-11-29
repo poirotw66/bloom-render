@@ -7671,205 +7671,6 @@ export const GENERATED_TARGET_BATCHES = Object.freeze([
     },
   },
   {
-    manifest: 'images/tryon-materials/remaining-271-batch-001-manifest.json',
-    source:
-      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-271-batch-001-manifest.json',
-    kind: 'ai-generated-reference-batch',
-    imageFormat: 'webp',
-    entries: {
-      'pose-full-sexy-p001': {
-        role: 'pose',
-        pose: {
-          groupId: 'pose-full-sexy-p001',
-          posture: 'standing',
-          view: 'three-quarter',
-          cameraHeight: 'eye-level',
-          framing: 'full-body',
-        },
-      },
-      'pose-full-sexy-p002': {
-        role: 'pose',
-        pose: {
-          groupId: 'pose-full-sexy-p002',
-          posture: 'standing',
-          view: 'three-quarter',
-          cameraHeight: 'eye-level',
-          framing: 'full-body',
-        },
-      },
-      'pose-full-sexy-p005': {
-        role: 'pose',
-        pose: {
-          groupId: 'pose-full-sexy-p005',
-          posture: 'standing',
-          view: 'profile',
-          cameraHeight: 'eye-level',
-          framing: 'full-body',
-        },
-      },
-      'pose-full-sexy-p008': {
-        role: 'pose',
-        pose: {
-          groupId: 'pose-full-sexy-p008',
-          posture: 'standing',
-          view: 'front',
-          cameraHeight: 'eye-level',
-          framing: 'full-body',
-        },
-      },
-      'pose-full-sexy-p011': {
-        role: 'pose',
-        pose: {
-          groupId: 'pose-full-sexy-p011',
-          posture: 'standing',
-          view: 'three-quarter',
-          cameraHeight: 'eye-level',
-          framing: 'full-body',
-        },
-      },
-      'pose-full-sexy-p012': {
-        role: 'pose',
-        pose: {
-          groupId: 'pose-full-sexy-p012',
-          posture: 'standing',
-          view: 'front',
-          cameraHeight: 'eye-level',
-          framing: 'full-body',
-        },
-      },
-      'pose-full-sexy-p013': {
-        role: 'pose',
-        pose: {
-          groupId: 'pose-full-sexy-p013',
-          posture: 'standing',
-          view: 'three-quarter',
-          cameraHeight: 'eye-level',
-          framing: 'full-body',
-        },
-      },
-      'pose-full-sexy-p015': {
-        role: 'pose',
-        pose: {
-          groupId: 'pose-full-sexy-p015',
-          posture: 'standing',
-          view: 'three-quarter',
-          cameraHeight: 'eye-level',
-          framing: 'full-body',
-        },
-      },
-      'pose-full-sexy-p016': {
-        role: 'pose',
-        pose: {
-          groupId: 'pose-full-sexy-p016',
-          posture: 'seated',
-          view: 'three-quarter',
-          cameraHeight: 'eye-level',
-          framing: 'full-body',
-        },
-      },
-      'pose-full-sexy-p021': {
-        role: 'pose',
-        pose: {
-          groupId: 'pose-full-sexy-p021',
-          posture: 'seated',
-          view: 'three-quarter',
-          cameraHeight: 'eye-level',
-          framing: 'full-body',
-        },
-      },
-      'pose-full-sexy-p025': {
-        role: 'pose',
-        pose: {
-          groupId: 'pose-full-sexy-p025',
-          posture: 'seated',
-          view: 'profile',
-          cameraHeight: 'eye-level',
-          framing: 'full-body',
-        },
-      },
-      'pose-full-sexy-p026': {
-        role: 'pose',
-        pose: {
-          groupId: 'pose-full-sexy-p026',
-          posture: 'seated',
-          view: 'three-quarter',
-          cameraHeight: 'eye-level',
-          framing: 'full-body',
-        },
-      },
-      'pose-full-sexy-p028': {
-        role: 'pose',
-        pose: {
-          groupId: 'pose-full-sexy-p028',
-          posture: 'seated',
-          view: 'three-quarter',
-          cameraHeight: 'eye-level',
-          framing: 'full-body',
-        },
-      },
-      'pose-full-sexy-p030': {
-        role: 'pose',
-        pose: {
-          groupId: 'pose-full-sexy-p030',
-          posture: 'seated',
-          view: 'three-quarter',
-          cameraHeight: 'eye-level',
-          framing: 'full-body',
-        },
-      },
-      'pose-full-sexy-p034': {
-        role: 'pose',
-        pose: {
-          groupId: 'pose-full-sexy-p034',
-          posture: 'kneeling',
-          view: 'three-quarter',
-          cameraHeight: 'eye-level',
-          framing: 'full-body',
-        },
-      },
-      'pose-full-sexy-p035': {
-        role: 'pose',
-        pose: {
-          groupId: 'pose-full-sexy-p035',
-          posture: 'kneeling',
-          view: 'three-quarter',
-          cameraHeight: 'eye-level',
-          framing: 'full-body',
-        },
-      },
-      'pose-full-sexy-p038': {
-        role: 'pose',
-        pose: {
-          groupId: 'pose-full-sexy-p038',
-          posture: 'kneeling',
-          view: 'profile',
-          cameraHeight: 'eye-level',
-          framing: 'full-body',
-        },
-      },
-      'pose-full-sexy-p039': {
-        role: 'pose',
-        pose: {
-          groupId: 'pose-full-sexy-p039',
-          posture: 'kneeling',
-          view: 'three-quarter',
-          cameraHeight: 'eye-level',
-          framing: 'full-body',
-        },
-      },
-      'pose-full-sexy-p041': {
-        role: 'pose',
-        pose: {
-          groupId: 'pose-full-sexy-p041',
-          posture: 'kneeling',
-          view: 'three-quarter',
-          cameraHeight: 'eye-level',
-          framing: 'full-body',
-        },
-      },
-    },
-  },
-  {
     manifest: 'images/tryon-materials/remaining-271-batch-003-manifest.json',
     source:
       'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-271-batch-003-manifest.json',
@@ -9111,99 +8912,82 @@ export const GENERATED_TARGET_BATCHES = Object.freeze([
     },
   },
   {
-    manifest: 'images/tryon-materials/remaining-271-batch-012-manifest.json',
-    source:
-      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-271-batch-012-manifest.json',
-    kind: 'ai-generated-reference-batch',
-    imageFormat: 'webp',
-    entries: {
-      'outfit-sxy-0013': {
-        role: 'clothing',
-        clothing: {
-          category: 'skirt',
-        },
-      },
-      'outfit-sxy-0016': {
-        role: 'clothing',
-        clothing: {
-          category: 'dress',
-        },
-      },
-      'outfit-sxy-0018': {
-        role: 'clothing',
-        clothing: {
-          category: 'outfit',
-        },
-      },
-      'outfit-sxy-0019': {
-        role: 'clothing',
-        clothing: {
-          category: 'dress',
-        },
-      },
-      'outfit-sxy-0020': {
-        role: 'clothing',
-        clothing: {
-          category: 'outfit',
-        },
-      },
-      'outfit-sxy-0021': {
-        role: 'clothing',
-        clothing: {
-          category: 'skirt',
-        },
-      },
-      'outfit-sxy-0022': {
-        role: 'clothing',
-        clothing: {
-          category: 'outfit',
-        },
-      },
-      'outfit-sxy-0023': {
-        role: 'clothing',
-        clothing: {
-          category: 'dress',
-        },
-      },
-      'outfit-sxy-0026': {
-        role: 'clothing',
-        clothing: {
-          category: 'outfit',
-        },
-      },
-      'outfit-sxy-0027': {
-        role: 'clothing',
-        clothing: {
-          category: 'outfit',
-        },
-      },
-      'outfit-sxy-0029': {
-        role: 'clothing',
-        clothing: {
-          category: 'outfit',
-        },
-      },
-      'outfit-sxy-0032': {
-        role: 'clothing',
-        clothing: {
-          category: 'outfit',
-        },
-      },
-      'outfit-sxy-0034': {
-        role: 'clothing',
-        clothing: {
-          category: 'outfit',
-        },
-      },
-    },
-  },
-  {
     manifest: 'images/tryon-materials/remaining-271-batch-002-manifest.json',
     source:
       'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-271-batch-002-manifest.json',
     kind: 'ai-generated-reference-batch',
     imageFormat: 'webp',
     entries: {
+      'pose-full-sexy-p063': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p063',
+          posture: 'lying',
+          view: 'profile',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p068': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p068',
+          posture: 'lying',
+          view: 'profile',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p069': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p069',
+          posture: 'lying',
+          view: 'profile',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p070': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p070',
+          posture: 'squatting',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p072': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p072',
+          posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p073': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p073',
+          posture: 'standing',
+          view: 'profile',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p074': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p074',
+          posture: 'seated',
+          view: 'profile',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
       'pose-full-sexy-p044': {
         role: 'pose',
         pose: {
@@ -9319,6 +9103,1946 @@ export const GENERATED_TARGET_BATCHES = Object.freeze([
         pose: {
           groupId: 'pose-full-sexy-p065',
           posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/remaining-271-batch-001-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-271-batch-001-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'pose-full-sexy-p023': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p023',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p001': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p001',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p002': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p002',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p005': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p005',
+          posture: 'standing',
+          view: 'profile',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p008': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p008',
+          posture: 'standing',
+          view: 'front',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p011': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p011',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p012': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p012',
+          posture: 'standing',
+          view: 'front',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p013': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p013',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p015': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p015',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p016': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p016',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p021': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p021',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p025': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p025',
+          posture: 'seated',
+          view: 'profile',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p026': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p026',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p028': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p028',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p030': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p030',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p034': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p034',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p035': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p035',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p038': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p038',
+          posture: 'kneeling',
+          view: 'profile',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p039': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p039',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-full-sexy-p041': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-full-sexy-p041',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/remaining-271-batch-012-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-271-batch-012-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'outfit-sxy-0035': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0036': {
+        role: 'clothing',
+        clothing: {
+          category: 'dress',
+        },
+      },
+      'outfit-sxy-0038': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0040': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0041': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0044': {
+        role: 'clothing',
+        clothing: {
+          category: 'dress',
+        },
+      },
+      'outfit-sxy-0045': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0013': {
+        role: 'clothing',
+        clothing: {
+          category: 'skirt',
+        },
+      },
+      'outfit-sxy-0016': {
+        role: 'clothing',
+        clothing: {
+          category: 'dress',
+        },
+      },
+      'outfit-sxy-0018': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0019': {
+        role: 'clothing',
+        clothing: {
+          category: 'dress',
+        },
+      },
+      'outfit-sxy-0020': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0021': {
+        role: 'clothing',
+        clothing: {
+          category: 'skirt',
+        },
+      },
+      'outfit-sxy-0022': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0023': {
+        role: 'clothing',
+        clothing: {
+          category: 'dress',
+        },
+      },
+      'outfit-sxy-0026': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0027': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0029': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0032': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0034': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/remaining-271-batch-013-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-271-batch-013-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'outfit-sxy-0046': {
+        role: 'clothing',
+        clothing: {
+          category: 'dress',
+        },
+      },
+      'outfit-sxy-0051': {
+        role: 'clothing',
+        clothing: {
+          category: 'skirt',
+        },
+      },
+      'outfit-sxy-0053': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0054': {
+        role: 'clothing',
+        clothing: {
+          category: 'dress',
+        },
+      },
+      'outfit-sxy-0056': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0059': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0060': {
+        role: 'clothing',
+        clothing: {
+          category: 'dress',
+        },
+      },
+      'outfit-sxy-0064': {
+        role: 'clothing',
+        clothing: {
+          category: 'dress',
+        },
+      },
+      'outfit-sxy-0067': {
+        role: 'clothing',
+        clothing: {
+          category: 'dress',
+        },
+      },
+      'outfit-sxy-0069': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0070': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0072': {
+        role: 'clothing',
+        clothing: {
+          category: 'dress',
+        },
+      },
+      'outfit-sxy-0075': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0076': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0078': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0085': {
+        role: 'clothing',
+        clothing: {
+          category: 'skirt',
+        },
+      },
+      'outfit-sxy-0089': {
+        role: 'clothing',
+        clothing: {
+          category: 'dress',
+        },
+      },
+      'outfit-sxy-0095': {
+        role: 'clothing',
+        clothing: {
+          category: 'dress',
+        },
+      },
+      'outfit-sxy-0118': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0120': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/remaining-271-batch-014-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/remaining-271-batch-014-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'outfit-sxy-0125': {
+        role: 'clothing',
+        clothing: {
+          category: 'dress',
+        },
+      },
+      'outfit-sxy-0126': {
+        role: 'clothing',
+        clothing: {
+          category: 'dress',
+        },
+      },
+      'outfit-sxy-0128': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0129': {
+        role: 'clothing',
+        clothing: {
+          category: 'skirt',
+        },
+      },
+      'outfit-sxy-0136': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0144': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0147': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0150': {
+        role: 'clothing',
+        clothing: {
+          category: 'dress',
+        },
+      },
+      'outfit-sxy-0152': {
+        role: 'clothing',
+        clothing: {
+          category: 'outfit',
+        },
+      },
+      'outfit-sxy-0156': {
+        role: 'clothing',
+        clothing: {
+          category: 'dress',
+        },
+      },
+      'outfit-sxy-0159': {
+        role: 'clothing',
+        clothing: {
+          category: 'dress',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/neutral-128-batch-003-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-003-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'pose-neutral-upper80v2-p033': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p033',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p034': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p034',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p037': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p037',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p039': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p039',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p041': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p041',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p042': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p042',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p044': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p044',
+          posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p045': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p045',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p047': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p047',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p049': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p049',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p050': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p050',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p051': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p051',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p052': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p052',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p053': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p053',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p054': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p054',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p055': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p055',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p056': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p056',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p059': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p059',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p060': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p060',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p061': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p061',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/neutral-128-batch-004-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-004-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'pose-neutral-upper80v2-p062': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p062',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p064': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p064',
+          posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p065': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p065',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p066': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p066',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p070': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p070',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p072': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p072',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p073': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p073',
+          posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p074': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p074',
+          posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p076': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p076',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p077': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p077',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p078': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p078',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p079': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p079',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p080': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p080',
+          posture: 'standing',
+          view: 'front',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/neutral-128-batch-005-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-005-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'pose-neutral-pair60-p001': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p001',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p002': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p002',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p003': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p003',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p004': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p004',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p005': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p005',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p006': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p006',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p007': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p007',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p008': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p008',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p009': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p009',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p010': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p010',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p011': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p011',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p013': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p013',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p014': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p014',
+          posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p015': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p015',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p016': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p016',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p017': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p017',
+          posture: 'standing',
+          view: 'front',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p018': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p018',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p019': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p019',
+          posture: 'squatting',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p020': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p020',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p021': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p021',
+          posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/neutral-128-batch-006-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-006-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'pose-neutral-pair60-p022': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p022',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p023': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p023',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p024': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p024',
+          posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p025': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p025',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p026': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p026',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p030': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p030',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p031': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p031',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p032': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p032',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p034': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p034',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p036': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p036',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p037': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p037',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p040': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p040',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p041': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p041',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p042': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p042',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p043': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p043',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p044': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p044',
+          posture: 'standing',
+          view: 'front',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p045': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p045',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p046': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p046',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p047': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p047',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p048': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p048',
+          posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/neutral-128-batch-007-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-007-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'pose-neutral-pair60-p049': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p049',
+          posture: 'standing',
+          view: 'front',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p050': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p050',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p051': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p051',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p052': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p052',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p053': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p053',
+          posture: 'standing',
+          view: 'front',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p054': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p054',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p055': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p055',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p056': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p056',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p057': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p057',
+          posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p058': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p058',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p059': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p059',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p060': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p060',
+          posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p061': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p061',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p062': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p062',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+      'pose-neutral-pair60-p063': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-pair60-p063',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+        subjectCount: 2,
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/neutral-128-batch-001-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-001-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'pose-neutral-full-sexy-p022': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p022',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p003': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p003',
+          posture: 'standing',
+          view: 'back',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p006': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p006',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p007': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p007',
+          posture: 'standing',
+          view: 'back',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p009': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p009',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p010': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p010',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p014': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p014',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p017': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p017',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p018': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p018',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p019': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p019',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p020': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p020',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p024': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p024',
+          posture: 'seated',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p027': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p027',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p029': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p029',
+          posture: 'seated',
+          view: 'front',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p031': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p031',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p032': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p032',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p033': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p033',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p036': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p036',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p037': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p037',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p040': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p040',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+    },
+  },
+  {
+    manifest: 'images/tryon-materials/neutral-128-batch-002-manifest.json',
+    source:
+      'https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-002-manifest.json',
+    kind: 'ai-generated-reference-batch',
+    imageFormat: 'webp',
+    entries: {
+      'pose-neutral-full-sexy-p066': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p066',
+          posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p042': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p042',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p043': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p043',
+          posture: 'kneeling',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p046': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p046',
+          posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p049': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p049',
+          posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p051': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p051',
+          posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p053': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p053',
+          posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p054': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p054',
+          posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p055': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p055',
+          posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p060': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p060',
+          posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p061': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p061',
+          posture: 'lying',
+          view: 'back',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p064': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p064',
+          posture: 'lying',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p071': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p071',
+          posture: 'squatting',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-full-sexy-p078': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-full-sexy-p078',
+          posture: 'squatting',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p026': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p026',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p028': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p028',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p029': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p029',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p030': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p030',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p031': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p031',
+          posture: 'standing',
+          view: 'three-quarter',
+          cameraHeight: 'eye-level',
+          framing: 'full-body',
+        },
+      },
+      'pose-neutral-upper80v2-p032': {
+        role: 'pose',
+        pose: {
+          groupId: 'pose-neutral-upper80v2-p032',
+          posture: 'seated',
           view: 'three-quarter',
           cameraHeight: 'eye-level',
           framing: 'full-body',

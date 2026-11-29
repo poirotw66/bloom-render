@@ -34,7 +34,8 @@ import { useMultiPerson } from './useMultiPerson';
 import '../../styles/tool-controls.css';
 
 const MultiPersonPage: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const zh = language === 'zh-TW';
   const { theme } = useTheme();
   const { isDemoMode } = useSettings();
   const mp = useMultiPerson();
@@ -59,7 +60,13 @@ const MultiPersonPage: React.FC = () => {
             {t('multi_person.title_part1')}{' '}
             <span className={getTitleAccent(theme)}>{t('multi_person.title_part2')}</span>
           </h1>
-          <p className={UI_SUBTITLE}>{t('multi_person.subtitle')}</p>
+          <p className={UI_SUBTITLE}>
+            {mp.selectedPose
+              ? zh
+                ? '上傳兩張人物照，依參考姿勢合成，保留兩人的外貌。'
+                : 'Upload two portraits and follow the reference pose while preserving both identities.'
+              : t('multi_person.subtitle')}
+          </p>
           <Link
             to={ROUTES.COUPLE_GROUP}
             className="text-sm theme-ink-muted underline-offset-2 hover:underline"
@@ -70,6 +77,62 @@ const MultiPersonPage: React.FC = () => {
 
         <ApiKeyNotice />
         <DemoModeBanner />
+
+        {(mp.poseOptions.length > 0 || mp.poseId) && (
+          <section
+            className="w-full theme-raised border theme-border rounded-2xl p-4 sm:p-5 flex flex-col gap-3"
+            data-testid="multi-person-pose"
+          >
+            <label htmlFor="multi-person-pose-select" className="text-base font-semibold theme-ink">
+              {zh ? '雙人姿勢（選填）' : 'Two-person pose (optional)'}
+            </label>
+            <select
+              id="multi-person-pose-select"
+              className="w-full min-w-0 max-w-full min-h-11 rounded-lg border theme-border theme-raised theme-ink px-3"
+              value={mp.poseId}
+              disabled={mp.loading}
+              onChange={(event) => mp.setPoseId(event.target.value)}
+            >
+              <option value="">{zh ? '使用範本安排姿勢' : 'Use template arrangement'}</option>
+              {mp.poseInvalid && (
+                <option value={mp.poseId}>{zh ? '此姿勢無法使用' : 'Pose unavailable'}</option>
+              )}
+              {mp.poseOptions.map((pose) => (
+                <option key={pose.id} value={pose.id}>
+                  {zh ? pose.titleZh : pose.title}
+                </option>
+              ))}
+            </select>
+            {mp.selectedPose && (
+              <>
+                <img
+                  src={publicAssetUrl(mp.selectedPose.image)}
+                  alt={zh ? mp.selectedPose.titleZh : mp.selectedPose.title}
+                  className="w-full max-w-xs aspect-square object-contain self-center"
+                />
+                <p className="text-sm theme-ink-muted">
+                  {zh
+                    ? '上傳兩張人物照：照片 1 對應參考圖最左側人物，照片 2 對應最右側人物。人物前後重疊時，照片 1 對應前方人物，照片 2 對應後方人物。可用左右箭頭調整照片順序。'
+                    : 'Upload two portraits: photo 1 maps to the leftmost reference figure, photo 2 to the rightmost. If figures overlap, photo 1 maps to the front figure and photo 2 to the figure behind. Use the arrows to reorder portraits.'}
+                </p>
+              </>
+            )}
+            {mp.poseInvalid && (
+              <p role="alert" className="text-sm text-red-300">
+                {zh
+                  ? '找不到雙人姿勢，請重新選擇或清除。'
+                  : 'Choose another two-person pose or clear this selection.'}
+              </p>
+            )}
+            {mp.selectedPose && mp.files.length > 2 && (
+              <p role="alert" className="text-sm text-red-300">
+                {zh
+                  ? '請移除多餘照片，保留兩張人物照，或清除雙人姿勢。'
+                  : 'Remove extra portraits to keep two, or clear the two-person pose.'}
+              </p>
+            )}
+          </section>
+        )}
 
         {mp.templateId && (
           <ViralTemplateBanner
@@ -91,10 +154,11 @@ const MultiPersonPage: React.FC = () => {
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-base font-semibold theme-ink">
-              {t('multi_person.upload_title', {
-                min: String(mp.min),
-                max: String(mp.max),
-              })}
+              {mp.selectedPose
+                ? zh
+                  ? '人物照（2 張）'
+                  : 'Portraits (2 required)'
+                : t('multi_person.upload_title', { min: String(mp.min), max: String(mp.max) })}
             </h2>
             <p className="text-sm theme-ink-muted">
               {t('multi_person.upload_count', { count: String(mp.files.length) })}
@@ -102,13 +166,18 @@ const MultiPersonPage: React.FC = () => {
           </div>
 
           <ul className="grid grid-cols-2 sm:grid-cols-4 gap-3 list-none p-0 m-0">
-            {Array.from({ length: mp.max }).map((_, index) => {
+            {Array.from({ length: Math.max(mp.max, mp.files.length) }).map((_, index) => {
               const url = mp.previewUrls[index];
               return (
                 <li
                   key={index}
                   className="aspect-[3/4] rounded-xl border theme-border bg-black/20 overflow-hidden flex flex-col"
                 >
+                  {mp.selectedPose && (
+                    <p className="px-2 py-1 text-sm theme-ink-muted">
+                      {zh ? `照片 ${index + 1}` : `Photo ${index + 1}`}
+                    </p>
+                  )}
                   {url ? (
                     <>
                       <img

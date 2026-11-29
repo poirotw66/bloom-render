@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { TRYON_MATERIALS, type TryOnMaterial } from '../../constants/tryOnMaterials';
+import { isTwoPersonPose } from '../../constants/materialCompatibility.mjs';
+import { twoPersonPoseInBasket } from '../../utils/materialBasket';
 import { DEFAULT_TRYON_BACKGROUND, DEFAULT_TRYON_STYLE } from '../../constants/tryOn';
 import { ROUTES } from '../../constants/routes';
 import { useMaterialBasket } from '../../contexts/MaterialBasketContext';
@@ -333,6 +335,11 @@ export default function MaterialsPage() {
               if (!confirmDiscardUnsavedWork(t('main.unsaved_confirm'))) return;
               const ids = [...basket.materialIds];
               ids.forEach(recordMaterialUse);
+              const paired = twoPersonPoseInBasket(ids);
+              if (paired) {
+                navigate(`${ROUTES.MULTI_PERSON}?pose=${encodeURIComponent(paired)}`);
+                return;
+              }
               navigate(ROUTES.TRY_ON, {
                 state: {
                   tryOnRecipe: createMaterialBasketTryOnRecipe(ids),
@@ -341,7 +348,13 @@ export default function MaterialsPage() {
               });
             }}
           >
-            {zh ? '繼續試穿' : 'Continue to try-on'}
+            {twoPersonPoseInBasket(basket.materialIds)
+              ? zh
+                ? '繼續雙人合成'
+                : 'Continue to two-person composition'
+              : zh
+                ? '繼續試穿'
+                : 'Continue to try-on'}
           </button>
         </section>
       )}
@@ -388,10 +401,20 @@ export default function MaterialsPage() {
               className={UI_BTN_PRIMARY}
               onClick={() => {
                 recordMaterialUse(selected.id);
+                if (isTwoPersonPose(selected)) {
+                  navigate(`${ROUTES.MULTI_PERSON}?pose=${encodeURIComponent(selected.id)}`);
+                  return;
+                }
                 navigate(ROUTES.TRY_ON, { state: { tryOnRecipe: recipeForMaterial(selected) } });
               }}
             >
-              {zh ? '套用到試穿' : 'Use in try-on'}
+              {isTwoPersonPose(selected)
+                ? zh
+                  ? '套用到雙人合成'
+                  : 'Use in two-person composition'
+                : zh
+                  ? '套用到試穿'
+                  : 'Use in try-on'}
             </button>
             <button
               type="button"

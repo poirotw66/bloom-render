@@ -41,10 +41,21 @@ or pose references. LicenseRef-AI-Generated identifies this provenance and use s
 it is not a claim of exclusive copyright or a CC0 public-domain dedication.
 It does not grant rights to any third-party person or brand.
 
-The 224 additional WebP references in the twelve
+The 270 additional WebP references in the fourteen
 remaining-271-batch-*-manifest.json files were generated on 2026-11-29 using
-original text and zero input images: 173 clothing references and 51 neutral
+original text and zero input images: 211 clothing references and 59 neutral
 adult-proportioned mannequin pose studies. Each was visually reviewed before
 publication and has a locally retained original PNG bound by SHA-256.
 These references use the same LicenseRef-AI-Generated provenance/use statement.
 Unfinished, API-rejected or visually rejected images are not published assets.
+
+The additional 128 WebP references in seven neutral-128-batch-*-manifest.json
+files were generated on 2026-11-29 from original neutral text prompts and zero
+input images: 73 single-person and 55 two-person adult mannequin studies in
+opaque long-sleeved tops and full-length trousers. They replace selected source
+text topics with neutral activities, without reproducing the original erotic
+actions or copying upstream images. Every published image was visually reviewed;
+two support postures were corrected before acceptance. Original PNGs remain
+local, with original and public SHA-256 values bound in the manifests.
+These images use the same LicenseRef-AI-Generated provenance/use statement,
+not the CC0 dedication, and are not measured depth or actual people.
