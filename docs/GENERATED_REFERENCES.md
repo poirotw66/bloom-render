@@ -86,3 +86,10 @@ new hashes, subject counts and cumulative spending. Each paired pose has
 identity portraits plus the pose image. Single-person try-on and recipes reject
 these entries. See [the workflow and review record](generation/TOPIC_REUSE.md).
 All 1,548 pre-existing catalog rows and image hashes were preserved.
+
+The multi-person route uses `constants/twoPersonMaterials.json`, an exact derived
+view of the 55 paired poses, so it does not parse the full 1,676-entry catalog on
+startup. After canonical catalog changes run `npm run materials:two-person`;
+`npm run check:two-person` verifies all fields before production builds. This
+view preserves prompts, licensing and provenance and does not add catalog
+subjects or images.

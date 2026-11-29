@@ -12,6 +12,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { useTheme, type ThemeType } from '../contexts/ThemeContext';
 import { openSettingsPanel } from '../utils/settingsPanel';
 import { CogIcon } from './icons';
+import { UI_BTN_PRIMARY, UI_BTN_SECONDARY } from '../utils/uiClasses';
 import OpenRouterSignInButton from './OpenRouterSignInButton';
 
 /** Where a Gemini API key comes from. */
@@ -22,6 +23,7 @@ export const OPENROUTER_KEY_CONSOLE_URL = 'https://openrouter.ai/keys';
 interface ApiKeyNoticeProps {
   className?: string;
   compact?: boolean;
+  workspace?: boolean;
 }
 
 const noticeShell: Record<ThemeType, string> = {
@@ -61,7 +63,11 @@ const btnGetKey: Record<ThemeType, string> = {
     'text-yellow-100 border border-yellow-400/50 hover:bg-red-800/50 focus-visible:ring-yellow-400',
 };
 
-const ApiKeyNotice: React.FC<ApiKeyNoticeProps> = ({ className = '', compact = true }) => {
+const ApiKeyNotice: React.FC<ApiKeyNoticeProps> = ({
+  className = '',
+  compact = true,
+  workspace = false,
+}) => {
   const { t } = useLanguage();
   const settings = useSettings();
   const { theme } = useTheme();
@@ -97,14 +103,14 @@ const ApiKeyNotice: React.FC<ApiKeyNoticeProps> = ({ className = '', compact = t
             type="button"
             data-testid="try-demo-button"
             onClick={() => settings.enableDemoMode()}
-            className="tool-button tool-button-primary"
+            className={workspace ? UI_BTN_PRIMARY : 'tool-button tool-button-primary'}
           >
             {t('demo.try_demo')}
           </button>
           <button
             type="button"
             onClick={openSettingsPanel}
-            className="tool-button tool-button-secondary"
+            className={workspace ? UI_BTN_SECONDARY : 'tool-button tool-button-secondary'}
           >
             {t('apikey.open_settings')}
           </button>
@@ -117,7 +123,7 @@ const ApiKeyNotice: React.FC<ApiKeyNoticeProps> = ({ className = '', compact = t
               href={getKeyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="tool-button tool-button-secondary"
+              className={workspace ? UI_BTN_SECONDARY : 'tool-button tool-button-secondary'}
             >
               {t('apikey.get_key')}
             </a>

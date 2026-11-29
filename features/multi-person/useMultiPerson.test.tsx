@@ -14,13 +14,13 @@ import * as viralTemplateHelpers from '../../utils/applyViralTemplate';
 import { getViralTemplateById, type ViralTemplate } from '../../constants/viralTemplates';
 import { materialFile } from '../../utils/materialFile';
 
-vi.mock('../../constants/tryOnMaterials', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../../constants/tryOnMaterials')>();
-  const pose = actual.TRYON_MATERIALS.find((item) => item.role === 'pose')!;
+vi.mock('../../constants/twoPersonMaterials', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../constants/twoPersonMaterials')>();
+  const pose = actual.TWO_PERSON_MATERIALS.find((item) => item.role === 'pose')!;
   return {
     ...actual,
-    TRYON_MATERIALS: [
-      ...actual.TRYON_MATERIALS,
+    TWO_PERSON_MATERIALS: [
+      ...actual.TWO_PERSON_MATERIALS,
       { ...pose, id: 'fixture-two-person-pose', subjectCount: 2 },
     ],
   };
@@ -32,11 +32,12 @@ vi.mock('../../hooks/useDemoSampleInput', () => ({ useDemoSampleFiles: () => und
 vi.mock('../../contexts/LanguageContext', () => ({
   useLanguage: () => ({ t: (key: string) => key }),
 }));
+const providerSettings = vi.hoisted(() => ({ apiKey: 'mock-key-not-used' }));
 vi.mock('../../contexts/SettingsContext', () => ({
   useSettings: () => ({
     imageProvider: 'gemini',
     effectiveModel: 'image-model',
-    effectiveApiKey: 'mock-key-not-used',
+    effectiveApiKey: providerSettings.apiKey,
     isDemoMode: false,
   }),
 }));
@@ -68,6 +69,7 @@ function mount(path = '/multi-person') {
 }
 
 beforeEach(() => {
+  providerSettings.apiKey = 'mock-key-not-used';
   vi.useFakeTimers();
   vi.mocked(runImageGeneration).mockReset();
   vi.mocked(materialFile).mockReset();
@@ -83,6 +85,16 @@ afterEach(() => {
 });
 
 describe('multi-person generation lifecycle', () => {
+  it('explains missing credentials before enabling a paid generation', async () => {
+    providerSettings.apiKey = '';
+    const { result } = mount();
+    expect(result.current.hasApiKey).toBe(false);
+    expect(result.current.canGenerate).toBe(false);
+    await act(async () => result.current.generate());
+    expect(runImageGeneration).not.toHaveBeenCalled();
+    expect(result.current.error).toBe('multi_person.error_need_key');
+  });
+
   it.each(['replace', 'move', 'remove', 'add', 'style'] as const)(
     'invalidates prior output and all versions when the draft changes: %s',
     async (edit) => {

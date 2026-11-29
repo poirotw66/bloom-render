@@ -7,8 +7,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { TRYON_MATERIALS } from '../../constants/tryOnMaterials';
-import { isTwoPersonPose } from '../../constants/materialCompatibility.mjs';
+import { TWO_PERSON_MATERIALS } from '../../constants/twoPersonMaterials';
 import { getMaterialPrompt } from '../../constants/poseMetadata.mjs';
 import { materialFile } from '../../utils/materialFile';
 import {
@@ -46,7 +45,7 @@ export function useMultiPerson() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const poseId = searchParams.get('pose') ?? '';
-  const poseOptions = useMemo(() => TRYON_MATERIALS.filter(isTwoPersonPose), []);
+  const poseOptions = TWO_PERSON_MATERIALS;
   const selectedPose = poseOptions.find((item) => item.id === poseId);
   const poseInvalid = Boolean(poseId && !selectedPose);
   const setPoseId = useCallback(
@@ -151,6 +150,7 @@ export function useMultiPerson() {
   const selectedTemplate: ViralTemplateCard | undefined = getViralTemplateCardById(templateId);
 
   const providerOk = providerSupportsMultiReference(settings.imageProvider);
+  const hasApiKey = settings.isDemoMode || Boolean(settings.effectiveApiKey.trim());
   const providerMax = multiReferenceLimit(settings.imageProvider);
 
   const addFiles = useCallback(
@@ -358,6 +358,7 @@ export function useMultiPerson() {
     cancelled,
     cancel,
     providerOk,
+    hasApiKey,
     providerLimitExceeded,
     min: MULTI_PERSON_MIN,
     max: selectedPose ? 2 : MULTI_PERSON_MAX,
@@ -370,6 +371,7 @@ export function useMultiPerson() {
     selectVersion,
     canGenerate:
       providerOk &&
+      hasApiKey &&
       !providerLimitExceeded &&
       files.length >= MULTI_PERSON_MIN &&
       files.length <= MULTI_PERSON_MAX &&
@@ -379,6 +381,7 @@ export function useMultiPerson() {
       !loading,
     canRegenerate:
       providerOk &&
+      hasApiKey &&
       !providerLimitExceeded &&
       !poseInvalid &&
       (!selectedPose || files.length === 2) &&

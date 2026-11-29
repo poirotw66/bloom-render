@@ -35,3 +35,5 @@ README showcase assets: [`docs/showcase/`](./showcase/). Older manual step photo
 - [Neutral 128 checkpoint](generation/neutral-128-checkpoint.json) and [review](qa/neutral-128-review.json) — 73 single-person and 55 two-person references, checked and integrated within the cumulative US$25 limit.
 
 - [Two-person workflow review](qa/two-person-workflow.md) — visual pose selection, portrait replacement, draft/result consistency and responsive validation.
+
+- [Two-person payload and workflow follow-up](qa/two-person-workflow-followup.md) — 55-row synchronized view, decoded JavaScript budget, workspace-specific validation and original design-check classification.

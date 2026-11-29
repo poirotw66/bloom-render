@@ -12,12 +12,17 @@ const pair = catalog.find((item) => item.subjectCount === 2);
 
 test.beforeEach(async ({ page }, info) => {
   await page.addInitScript(
-    (language) => {
+    ({ language, hasKey }) => {
       localStorage.setItem('bloom_language', language);
       localStorage.setItem('bloom_image_provider', 'openrouter');
-      sessionStorage.setItem('bloom_openrouter_api_key', 'mock-pair-workflow-never-send');
+      if (hasKey)
+        sessionStorage.setItem('bloom_openrouter_api_key', 'mock-pair-workflow-never-send');
+      else sessionStorage.removeItem('bloom_openrouter_api_key');
     },
-    info.title.includes('Chinese') ? 'zh-TW' : 'en',
+    {
+      language: info.title.includes('Chinese') ? 'zh-TW' : 'en',
+      hasKey: !info.title.includes('missing key'),
+    },
   );
   await page.route(
     /https:\/\/(api\.openai\.com|openrouter\.ai|generativelanguage\.googleapis\.com)\//,
@@ -36,7 +41,7 @@ test('invalid two-person pose links block generation and clearing preserves port
   ]);
   await expect(page.getByTestId('multi-person-generate')).toBeDisabled();
   await expect(page.getByRole('alert')).toContainText('Choose another two-person pose');
-  await page.getByLabel('Two-person pose (optional)').selectOption('');
+  await page.getByRole('button', { name: 'Clear pose', exact: true }).click();
   await expect(page.getByTestId('multi-person-generate')).toBeEnabled();
   await expect(page.locator('[data-testid="multi-person-upload"] img')).toHaveCount(2);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -52,7 +57,10 @@ for (const width of [390, 1440]) {
     await page.getByRole('button', { name: 'Use in two-person composition', exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`/multi-person\\?pose=${pair!.id}`));
     await page.reload();
-    await expect(page.getByLabel('Two-person pose (optional)')).toHaveValue(pair!.id);
+    await expect(
+      page.getByRole('heading', { name: '2. Pose reference (optional)', exact: true }),
+    ).toBeVisible();
+    await expect(page).toHaveURL(new RegExp(`pose=${pair!.id}`));
     const uploads = [
       { name: 'one.png', mimeType: 'image/png', buffer: sample },
       { name: 'two.png', mimeType: 'image/png', buffer: sample },
@@ -64,6 +72,22 @@ for (const width of [390, 1440]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
+    const workspace = await page.getByTestId('multi-person-page').boundingBox();
+    const main = await page.locator('#main-content').boundingBox();
+    expect(Math.abs(workspace!.x - main!.x)).toBeLessThanOrEqual(2);
+    expect(Math.abs(workspace!.width - main!.width)).toBeLessThanOrEqual(2);
+    if (width >= 1024) {
+      const upload = await page.getByTestId('multi-person-upload').boundingBox();
+      const pose = await page.getByTestId('multi-person-pose').boundingBox();
+      expect(pose!.x).toBeGreaterThan(upload!.x);
+      expect(Math.abs(pose!.y - upload!.y)).toBeLessThanOrEqual(2);
+      const generation = await page.getByTestId('multi-person-generate').evaluate((element) => ({
+        bottom: element.getBoundingClientRect().bottom + scrollY,
+        height: innerHeight,
+      }));
+      expect(generation.bottom).toBeLessThanOrEqual(generation.height);
+    }
+
     mkdirSync('output/qa/neutral-128', { recursive: true });
     await page.screenshot({ path: `output/qa/neutral-128/pair-${width}.png`, fullPage: true });
     const calls: Array<{ prompt: string; input_references: unknown[] }> = [];
@@ -111,8 +135,16 @@ for (const width of [320, 390, 768, 1024, 1440]) {
         item.subjectCount === 2 && item.pose?.posture === 'standing' && item.id !== pair!.id,
     )!;
     await page.getByRole('button', { name: `Use pose: ${alternate.title}`, exact: true }).click();
-    await expect(page.getByLabel('Two-person pose (optional)')).toHaveValue(alternate.id);
+    await expect(page).toHaveURL(new RegExp(`pose=${alternate.id}`));
     await expect(page.locator('.multi-pose-browser summary')).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    await expect(page.locator('.multi-pose-browser summary')).toBeFocused();
+    expect(
+      await page
+        .locator('.multi-pose-browser summary')
+        .evaluate((element) => parseFloat(getComputedStyle(element).outlineWidth)),
+    ).toBeGreaterThanOrEqual(2);
     await expect(page.locator('[data-testid=multi-person-upload] img')).toHaveCount(2);
     const replacement = Buffer.concat([sample, Buffer.from('replacement-photo')]);
     const chooser = page.waitForEvent('filechooser');
@@ -147,6 +179,32 @@ for (const width of [320, 390, 768, 1024, 1440]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
+    const workspace = await page.getByTestId('multi-person-page').boundingBox();
+    const main = await page.locator('#main-content').boundingBox();
+    expect(Math.abs(workspace!.x - main!.x)).toBeLessThanOrEqual(2);
+    expect(Math.abs(workspace!.width - main!.width)).toBeLessThanOrEqual(2);
+    if (width >= 1024) {
+      const upload = await page.getByTestId('multi-person-upload').boundingBox();
+      const pose = await page.getByTestId('multi-person-pose').boundingBox();
+      expect(pose!.x).toBeGreaterThan(upload!.x);
+      expect(Math.abs(pose!.y - upload!.y)).toBeLessThanOrEqual(2);
+      const generation = await page.getByTestId('multi-person-generate').evaluate((element) => ({
+        bottom: element.getBoundingClientRect().bottom + scrollY,
+        height: innerHeight,
+      }));
+      expect(generation.bottom).toBeLessThanOrEqual(generation.height);
+    }
+
+    const touchTargets = await page
+      .getByTestId('multi-person-page')
+      .locator('button:visible, summary:visible, a:visible')
+      .evaluateAll((elements) =>
+        elements.map((element) => {
+          const rect = element.getBoundingClientRect();
+          return { text: element.textContent, width: rect.width, height: rect.height };
+        }),
+      );
+    expect(touchTargets.filter((target) => target.width < 44 || target.height < 44)).toEqual([]);
     mkdirSync('output/qa/duo-workflow', { recursive: true });
     await page.screenshot({ path: `output/qa/duo-workflow/workflow-${width}.png`, fullPage: true });
     if (width === 390 || width === 1440) {
@@ -177,4 +235,22 @@ test('Chinese paired workflow searches neutral poses and names each portrait act
     .click();
   await expect(page.getByTestId('multi-person-readiness')).toContainText('人物照與風格已備妥');
   await expect(page.locator('[data-testid=multi-person-upload] img')).toHaveCount(2);
+});
+
+test('missing key blocks paid generation and explains the setup action', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`/multi-person?pose=${pair!.id}`);
+  await page.getByTestId('multi-person-file').setInputFiles([
+    { name: 'one.png', mimeType: 'image/png', buffer: sample },
+    { name: 'two.png', mimeType: 'image/png', buffer: sample },
+  ]);
+  await expect(page.getByTestId('multi-person-generate')).toBeDisabled();
+  await expect(page.getByTestId('multi-person-readiness')).toContainText(/key/i);
+  await expect(
+    page.getByTestId('api-key-notice').getByRole('button', { name: 'Open settings', exact: true }),
+  ).toBeVisible();
+  const accessibility = await new AxeBuilder({ page })
+    .include('[data-testid=multi-person-page]')
+    .analyze();
+  expect(accessibility.violations).toEqual([]);
 });

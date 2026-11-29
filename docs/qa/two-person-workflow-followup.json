@@ -1,0 +1,925 @@
+{
+  "updatedOn": "2026-11-29",
+  "baseCommit": "62b654e",
+  "status": "workspace-and-performance-acceptance-passed-with-raw-design-diagnostics-retained",
+  "scope": "Two-person startup payload, actual composition usability, responsive task layout and truthful check classification.",
+  "canonicalCatalogUnchanged": true,
+  "canonicalCatalogSha256": "0ce9ca134073db7b8a1a212e21310b97df00fce62e323861c67c0e8bbaec0182",
+  "catalogTotal": 1676,
+  "derivedTwoPersonReferences": 55,
+  "derivation": "npm run materials:two-person; npm run check:two-person runs before production builds and checks exact canonical rows, including prompts/licensing/provenance.",
+  "paidApiCalls": 0,
+  "imagesCreatedOrMoved": 0,
+  "mitNoticeUnchanged": true,
+  "validation": {
+    "unitTests": 971,
+    "unitTestFiles": 150,
+    "browserTests": 16,
+    "browserSkipped": 0,
+    "widths": [320, 390, 768, 1024, 1440],
+    "typecheck": "passed",
+    "lint": "passed",
+    "productionBuild": "passed",
+    "sourceAndBuiltCsp": "passed",
+    "repositoryBundleAndStaticAssetBudgets": "passed",
+    "twoPersonDataSync": "passed",
+    "workspaceContentEdges": "passed",
+    "desktopSideBySideAndVisibleGeneration": "passed",
+    "minimumInteractiveTargetPx": 44,
+    "keyboardFocusOutlinePx": 2,
+    "accessibility": "zero violations for both configured and missing-key workflows in tested cases",
+    "identityOrderAndExactThirdReferenceBytes": "passed",
+    "missingKeyBlocksPaidGeneration": "passed",
+    "format": "passed",
+    "keyboardVisibleFocus": "computed outline >=2px, verified after keyboard traversal",
+    "minimumTouchTarget": "all visible workflow buttons, disclosure controls and links measured >=44x44px in tested widths"
+  },
+  "performance": {
+    "previousParsedKiB": 2180.9,
+    "currentParsedKiBApprox": 716,
+    "parsedHardLimitKiB": 900,
+    "failures": 0,
+    "warnings": 5,
+    "newBuildRegressionGuard": "checkMultiPersonBundle includes the application, active locale and transitive imports; rejects eager canonical catalog and >900 KiB decoded JavaScript without changing the existing home gzip budget.",
+    "measurement": "Local CPU Chrome, median of three loads per width, not field-device measurements.",
+    "results": {
+      "page": "http://127.0.0.1:4227/multi-person?pose=pose-neutral-pair60-p001",
+      "partial": false,
+      "results": [
+        {
+          "w": 1440,
+          "rows": [
+            {
+              "name": "host CPU load (before/after)",
+              "value": "15/0 %",
+              "verdict": "PASS",
+              "note": ""
+            },
+            {
+              "name": "total transfer",
+              "value": "615.9 KiB",
+              "verdict": "PASS",
+              "note": "html 3.5K  css 24.1K  js 213.6K  font 81.9K  img 179.9K  other 112.9K"
+            },
+            {
+              "name": "requests",
+              "value": 38,
+              "verdict": "PASS",
+              "note": "40 by load"
+            },
+            {
+              "name": "images bytes",
+              "value": "179.9 KiB",
+              "verdict": "PASS",
+              "note": "3 files"
+            },
+            {
+              "name": "largest image",
+              "value": "76.8 KiB",
+              "verdict": "PASS",
+              "note": "tryon-materials/pose-neutral-pair60-p001.webp"
+            },
+            {
+              "name": "JS parsed",
+              "value": "716.2 KiB",
+              "verdict": "WARN",
+              "note": "23 files, 213.6K gz"
+            },
+            {
+              "name": "CSS",
+              "value": "24.1 KiB",
+              "verdict": "PASS",
+              "note": "3 files"
+            },
+            {
+              "name": "font families",
+              "value": 1,
+              "verdict": "PASS",
+              "note": "Work Sans"
+            },
+            {
+              "name": "font files",
+              "value": 4,
+              "verdict": "PASS",
+              "note": "81.9K"
+            },
+            {
+              "name": "font bytes",
+              "value": "81.9 KiB",
+              "verdict": "PASS",
+              "note": ""
+            },
+            {
+              "name": "images without width+height",
+              "value": 0,
+              "verdict": "PASS",
+              "note": ""
+            },
+            {
+              "name": "below-fold images not lazy",
+              "value": 0,
+              "verdict": "PASS",
+              "note": ""
+            },
+            {
+              "name": "oversized images (natural > 2.2x shown)",
+              "value": 2,
+              "verdict": "WARN",
+              "note": "pose-neutral-pair60-p001.webp 1024px for 128; couple-portrait.webp 640px for 64"
+            },
+            {
+              "name": "WebGL live at load",
+              "value": 0,
+              "verdict": "PASS",
+              "note": ""
+            },
+            {
+              "name": "WebGL live at bottom",
+              "value": 0,
+              "verdict": "PASS",
+              "note": ""
+            },
+            {
+              "name": "WebGL peak live",
+              "value": 0,
+              "verdict": "PASS",
+              "note": "0 contexts made in all"
+            },
+            {
+              "name": "long tasks",
+              "value": 0,
+              "verdict": "PASS",
+              "note": "runs 3, 0..0, max 0ms"
+            },
+            {
+              "name": "blocking time",
+              "value": "0 ms",
+              "verdict": "PASS",
+              "note": "runs 3, 0..0 ms; at load 0ms"
+            },
+            {
+              "name": "FCP (CPU, relative)",
+              "value": "68 ms",
+              "verdict": "PASS",
+              "note": "runs 3, 64..176"
+            },
+            {
+              "name": "LCP (CPU, relative)",
+              "value": "428 ms",
+              "verdict": "PASS",
+              "note": "runs 3, 412..556, img.multi-pose-preview"
+            },
+            {
+              "name": "layout shift",
+              "value": "0.014",
+              "verdict": "PASS",
+              "note": "runs 3, 0.014..0.014; at load 0.014"
+            },
+            {
+              "name": "modules loaded, never mounted",
+              "value": 0,
+              "verdict": "PASS",
+              "note": ""
+            },
+            {
+              "name": "broken requests",
+              "value": 0,
+              "verdict": "PASS",
+              "note": ""
+            },
+            {
+              "name": "page height",
+              "value": "1.2 screens",
+              "verdict": "PASS",
+              "note": "DOM 186 nodes"
+            }
+          ]
+        },
+        {
+          "w": 390,
+          "rows": [
+            {
+              "name": "host CPU load (before/after)",
+              "value": "15/0 %",
+              "verdict": "PASS",
+              "note": ""
+            },
+            {
+              "name": "total transfer",
+              "value": "1108.1 KiB",
+              "verdict": "PASS",
+              "note": "html 15.5K  css 127.5K  js 653.7K  font 80.6K  img 179.7K  other 51.1K"
+            },
+            {
+              "name": "requests",
+              "value": 37,
+              "verdict": "PASS",
+              "note": "39 by load"
+            },
+            {
+              "name": "images bytes",
+              "value": "179.7 KiB",
+              "verdict": "PASS",
+              "note": "3 files"
+            },
+            {
+              "name": "largest image",
+              "value": "76.8 KiB",
+              "verdict": "PASS",
+              "note": "tryon-materials/pose-neutral-pair60-p001.webp"
+            },
+            {
+              "name": "JS parsed",
+              "value": "716.2 KiB",
+              "verdict": "WARN",
+              "note": "23 files, 33.6K gz"
+            },
+            {
+              "name": "CSS",
+              "value": "127.5 KiB",
+              "verdict": "WARN",
+              "note": "3 files"
+            },
+            {
+              "name": "font families",
+              "value": 1,
+              "verdict": "PASS",
+              "note": "Work Sans"
+            },
+            {
+              "name": "font files",
+              "value": 4,
+              "verdict": "PASS",
+              "note": "80.6K"
+            },
+            {
+              "name": "font bytes",
+              "value": "80.6 KiB",
+              "verdict": "PASS",
+              "note": ""
+            },
+            {
+              "name": "images without width+height",
+              "value": 0,
+              "verdict": "PASS",
+              "note": ""
+            },
+            {
+              "name": "below-fold images not lazy",
+              "value": 0,
+              "verdict": "PASS",
+              "note": ""
+            },
+            {
+              "name": "oversized images (natural > 2.2x shown)",
+              "value": 2,
+              "verdict": "WARN",
+              "note": "pose-neutral-pair60-p001.webp 1024px for 128; couple-portrait.webp 640px for 64"
+            },
+            {
+              "name": "WebGL live at load",
+              "value": 0,
+              "verdict": "PASS",
+              "note": ""
+            },
+            {
+              "name": "WebGL live at bottom",
+              "value": 0,
+              "verdict": "PASS",
+              "note": ""
+            },
+            {
+              "name": "WebGL peak live",
+              "value": 0,
+              "verdict": "PASS",
+              "note": "0 contexts made in all"
+            },
+            {
+              "name": "long tasks",
+              "value": 0,
+              "verdict": "PASS",
+              "note": "runs 3, 0..0, max 0ms"
+            },
+            {
+              "name": "blocking time",
+              "value": "0 ms",
+              "verdict": "PASS",
+              "note": "runs 3, 0..0 ms; at load 0ms"
+            },
+            {
+              "name": "FCP (CPU, relative)",
+              "value": "64 ms",
+              "verdict": "PASS",
+              "note": "runs 3, 52..80"
+            },
+            {
+              "name": "LCP (CPU, relative)",
+              "value": "412 ms",
+              "verdict": "PASS",
+              "note": "runs 3, 404..412, p"
+            },
+            {
+              "name": "layout shift",
+              "value": "0.000",
+              "verdict": "PASS",
+              "note": "runs 3, 0.000..0.000; at load 0.000"
+            },
+            {
+              "name": "modules loaded, never mounted",
+              "value": 0,
+              "verdict": "PASS",
+              "note": ""
+            },
+            {
+              "name": "broken requests",
+              "value": 0,
+              "verdict": "PASS",
+              "note": ""
+            },
+            {
+              "name": "page height",
+              "value": "2 screens",
+              "verdict": "PASS",
+              "note": "DOM 186 nodes"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "original17Findings": [
+    {
+      "originalCheck": "button-styles",
+      "originalTarget": "(the page)",
+      "originalMessage": "3 button styles on the page: soft, fill #b5355c x2 (\"試試 Demo\"); soft, fill #2e2028, outline #8d6d7b x1 (\"開啟設定\"); soft, fill #2e2028, outline #f472b6 x1 (\"清除姿勢\")",
+      "handling": "fixed-in-workspace",
+      "reason": "API setup and workflow actions now share the same primary and secondary class tokens; raw consistency button-styles passes."
+    },
+    {
+      "originalCheck": "copy-actions",
+      "originalTarget": "div.flex.flex-col > section.w-full.theme-raised:nth-of-type(2) > div.multi-pose-selection > button.inline-flex.items-center \"清除姿勢\"",
+      "originalMessage": "4 actions in the hero (\"試試 Demo\", \"開啟設定\", \"清除姿勢\", \"開始合成\"); at most 2",
+      "handling": "not-applicable-to-workspace",
+      "reason": "Interactive upload, settings, clear and generation actions are separate task controls, not marketing hero conversion links."
+    },
+    {
+      "originalCheck": "off-grid",
+      "originalTarget": "div.flex.flex-col > section.w-full.flex:nth-of-type(3) > details.multi-style-browser > summary.theme-ink \"選擇合成風格\"",
+      "originalMessage": "left edge at 289px, 9px off a common edge of its section at 280px (3 elements)",
+      "handling": "fixed-in-workspace",
+      "reason": "Disclosure markers no longer offset summary text; the raw off-grid check passes."
+    },
+    {
+      "originalCheck": "section-height",
+      "originalTarget": "div#root > div.min-h-svh.text-gray-100 > footer.tool-footer \"開源 · MIT在 GitHub 貢獻\"",
+      "originalMessage": "the section is 89px tall (0.1 screens), 811px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+      "handling": "not-applicable-to-workspace",
+      "reason": "A composition form and compact legal footer follow their content; forcing 900px sections would obstruct upload and generation."
+    },
+    {
+      "originalCheck": "section-height",
+      "originalTarget": "main#main-content > div.tool-page.w-full \"多人 合成上傳兩張人物照，依參考姿勢合成，保留兩人的外貌。前往經典情侶／團體寫真\"",
+      "originalMessage": "the section starts at 109px, 109px below the screen grid (0 x 900px): sections start on whole screens (SR-2)",
+      "handling": "not-applicable-to-workspace",
+      "reason": "A composition form and compact legal footer follow their content; forcing 900px sections would obstruct upload and generation."
+    },
+    {
+      "originalCheck": "one-section",
+      "originalTarget": "div#root > div.min-h-svh.text-gray-100 > footer.tool-footer \"開源 · MIT在 GitHub 貢獻\"",
+      "originalMessage": "the screen at scroll 705px (the top of section 2) shows 89px of section 2 and the content of 2 sections, over 24px each beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+      "handling": "not-applicable-to-workspace",
+      "reason": "The compact footer may share a viewport with the completed form."
+    },
+    {
+      "originalCheck": "one-section",
+      "originalTarget": "main#main-content > div.tool-page.w-full \"多人 合成上傳兩張人物照，依參考姿勢合成，保留兩人的外貌。前往經典情侶／團體寫真\"",
+      "originalMessage": "a <div> sits directly in <main>: every part of <main> is a <section> (SR-4)",
+      "handling": "fixed-in-workspace",
+      "reason": "The route now renders a section directly within main, replacing the nested page div shell."
+    },
+    {
+      "originalCheck": "one-heading",
+      "originalTarget": "div.flex.flex-col > section.w-full.theme-raised:nth-of-type(1) > div.flex.flex-wrap > h2.text-base.font-semibold \"1.人物照（2 張）\"",
+      "originalMessage": "the hero holds an h2 (3): its heading is the h1, and an h2 opens the next section (SR-5)",
+      "handling": "not-applicable-to-workspace",
+      "reason": "Each task step has its own h2 within the working application."
+    },
+    {
+      "originalCheck": "container-edges",
+      "originalTarget": "main#main-content > div.tool-page.w-full \"多人 合成上傳兩張人物照，依參考姿勢合成，保留兩人的外貌。前往經典情侶／團體寫真\"",
+      "originalMessage": "the content of section 1 runs 272px from the left and 272px from the right (read from its outermost blocks: no .wrap): the page's container starts at 120px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+      "handling": "fixed-in-workspace",
+      "reason": "Removed nested max-width/gutters and centered headings; actual workspace/main edges and desktop columns are verified in browser."
+    },
+    {
+      "originalCheck": "container-edges",
+      "originalTarget": "div.tool-page.w-full > div.flex.flex-col > section.w-full.flex:nth-of-type(3) > h2.text-base.font-semibold \"3. 合成風格\"",
+      "originalMessage": "1 text block starts on a left line at x 527, 407px from the container's left: text starts on the container's left, or on one split line (x 630, 732, 834) (SR-6)",
+      "handling": "fixed-in-workspace",
+      "reason": "Removed nested max-width/gutters and centered headings; actual workspace/main edges and desktop columns are verified in browser."
+    },
+    {
+      "originalCheck": "container-edges",
+      "originalTarget": "main#main-content > div.tool-page.w-full > div.flex.flex-col > p.text-sm.theme-ink-muted \"再上傳 2 張人物照。\"",
+      "originalMessage": "1 text block starts on a left line at x 503, 383px from the container's left: text starts on the container's left, or on one split line (x 630, 732, 834) (and 7 more like it: x 478, x 249, x 141) (SR-6)",
+      "handling": "fixed-in-workspace",
+      "reason": "Removed nested max-width/gutters and centered headings; actual workspace/main edges and desktop columns are verified in browser."
+    },
+    {
+      "originalCheck": "container-edges",
+      "originalTarget": "main#main-content > div.tool-page.w-full > div.flex.flex-col > aside.tool-key-notice \"可先試離線 Demo（內建範例），或到「設定」貼上 Google AI Stud\"",
+      "originalMessage": "a box over half the container wide runs 384-1056px, not on the container's lines at 272-1168px (SR-6)",
+      "handling": "fixed-in-workspace",
+      "reason": "Removed nested max-width/gutters and centered headings; actual workspace/main edges and desktop columns are verified in browser."
+    },
+    {
+      "originalCheck": "row-lines",
+      "originalTarget": "div.tool-page.w-full > div.flex.flex-col > section.w-full.theme-raised:nth-of-type(1) > ul.grid.grid-cols-2 \"照片 1新增照片照片 2新增照片\"",
+      "originalMessage": "a row of 2 items: its first item starts at 293px, the container's left line at 272px; its last item ends at 1147px, the container's right line at 1168px (2px either way) (SR-7)",
+      "handling": "not-applicable-to-workspace",
+      "reason": "Portrait slots have intentional inner card padding; they align to their panel, not the global navigation margin."
+    },
+    {
+      "originalCheck": "off-grid",
+      "originalTarget": "div.tool-page.w-full > div.flex.flex-col > header.flex.flex-col > h1.tool-page-title.text-2xl \"多人 合成\"",
+      "originalMessage": "left edge at 24px, 8px off the page margin at 16px (6 elements, like img); 3 more in this section off the grid too (p.tool-page-subtitle.text-sm at 24px, a.text-sm.theme-ink-muted at 24px, summary.theme-ink at 33px)",
+      "handling": "fixed-in-workspace",
+      "reason": "Disclosure markers no longer offset summary text; the raw off-grid check passes."
+    },
+    {
+      "originalCheck": "edge-left",
+      "originalTarget": "header.flex.flex-col p.tool-page-subtitle.max-w-[60ch] \"上傳兩張人物照，依參考姿勢合成，保留兩人的外貌。\"",
+      "originalMessage": "starts at x 280; the lines are 120 and the column starts",
+      "handling": "fixed-in-workspace",
+      "reason": "The header and generation/readiness area now align to the shared left content edge."
+    },
+    {
+      "originalCheck": "edge-left",
+      "originalTarget": "footer.tool-footer a.tool-footer-link \"在 GitHub 貢獻\"",
+      "originalMessage": "starts at x 1197.1; the lines are 120 and the column starts",
+      "handling": "not-applicable-to-workspace",
+      "reason": "The contribution link intentionally ends at the right content edge of the two-sided footer."
+    },
+    {
+      "originalCheck": "edge-left",
+      "originalTarget": "div.tool-page.w-full p.text-xs.text-gray-400 \"約 US$0.03\"",
+      "originalMessage": "starts at x 105; the lines are 16 and the column starts",
+      "handling": "fixed-in-workspace",
+      "reason": "The header and generation/readiness area now align to the shared left content edge."
+    }
+  ],
+  "rawDesignDiagnostic": {
+    "role": "Informational marketing-page diagnostic; not represented as a passing raw Taste gate.",
+    "counts": {
+      "FAIL": 19,
+      "WARN": 9
+    },
+    "checks": {
+      "assets": "PASS",
+      "shader-lint": "PASS",
+      "gl-fallback": "PASS",
+      "empty-visual": "PASS",
+      "hero-fill": "PASS",
+      "flush": "PASS",
+      "placeholder": "PASS",
+      "sample-label": "PASS",
+      "caption": "PASS",
+      "credit-wall": "PASS",
+      "nav": "WARN",
+      "nav-covers": "PASS",
+      "spill": "PASS",
+      "off-viewport": "PASS",
+      "fold-card": "PASS",
+      "hover-spill": "not checked",
+      "overlap-text": "PASS",
+      "collide": "PASS",
+      "tap-size": "PASS",
+      "row-gap": "PASS",
+      "cut-text": "PASS",
+      "fold-cut": "FAIL",
+      "marquee": "PASS",
+      "scroll-linked": "not checked",
+      "scroll-reveal": "not checked",
+      "pinned": "PASS",
+      "loop-pause": "not checked",
+      "reduced-motion": "not checked",
+      "hidden-content": "PASS",
+      "webgl": "PASS",
+      "no-visual": "PASS",
+      "text-only": "PASS",
+      "card-visual": "PASS",
+      "hidden-visual": "not checked",
+      "card-family": "PASS",
+      "card-layout": "PASS",
+      "nesting": "PASS",
+      "effect-repeat": "PASS",
+      "ui-fit": "PASS",
+      "ui-centre": "PASS",
+      "dark-ground": "PASS",
+      "button-styles": "PASS",
+      "button-shape": "PASS",
+      "same-action": "PASS",
+      "button-picture": "PASS",
+      "cta": "PASS",
+      "pricing-tiers": "PASS",
+      "copy-headline": "FAIL",
+      "copy-fact": "PASS",
+      "copy-headings": "PASS",
+      "copy-buttons": "WARN",
+      "copy-actions": "FAIL",
+      "heading-scale": "PASS",
+      "stagger": "PASS",
+      "top-stagger": "PASS",
+      "off-grid": "PASS",
+      "col-edge": "PASS",
+      "right-edge": "PASS",
+      "centre-axis": "PASS",
+      "tilt": "PASS",
+      "contrast": "PASS",
+      "text-contrast": "PASS",
+      "body-size": "PASS",
+      "busy-ground": "PASS",
+      "section-gaps": "PASS",
+      "proximity": "PASS",
+      "hole": "PASS",
+      "links": "PASS",
+      "forms": "not checked",
+      "photo-upscale": "PASS",
+      "photo-set": "PASS",
+      "photo-credit": "PASS",
+      "nav-family": "PASS",
+      "nav-labels": "PASS",
+      "link-styles": "PASS",
+      "heading-align": "PASS",
+      "label-centre": "PASS",
+      "fake-button": "PASS",
+      "stranded-action": "PASS",
+      "orphan": "PASS",
+      "unit-break": "PASS",
+      "tab-wrap": "PASS",
+      "effects-fit": "PASS",
+      "fade-cut": "PASS",
+      "photo-weight": "PASS",
+      "copy-length": "PASS",
+      "nav-current": "PASS",
+      "progress-bar": "PASS",
+      "photo-repeat": "PASS",
+      "button-contrast": "PASS",
+      "photo-print": "PASS",
+      "grounds": "PASS",
+      "split-align": "PASS",
+      "fact-agree": "PASS",
+      "fold-action": "WARN",
+      "action-count": "PASS",
+      "one-screen": "PASS",
+      "hover": "not checked",
+      "hover-move": "not checked",
+      "product-shown": "PASS",
+      "same-object": "PASS",
+      "font-load": "PASS",
+      "visual-caption": "PASS",
+      "visual-empty": "PASS",
+      "effect-kind": "PASS",
+      "hero-enter": "PASS",
+      "moment-none": "WARN",
+      "street-number": "PASS",
+      "postcode": "PASS",
+      "coordinates": "PASS",
+      "company-number": "PASS",
+      "phone-number": "PASS",
+      "hero-screen": "FAIL",
+      "section-height": "FAIL",
+      "section-air": "PASS",
+      "one-section": "FAIL",
+      "one-heading": "FAIL",
+      "container-edges": "FAIL",
+      "row-lines": "FAIL",
+      "split-pair": "PASS",
+      "motion-layer": "PASS",
+      "count-text": "PASS",
+      "loop-cycle": "PASS",
+      "section-tile": "PASS",
+      "empty-area": "PASS",
+      "a11y-name": "PASS",
+      "img-alt": "PASS",
+      "field-label": "PASS",
+      "heading-order": "PASS",
+      "tabindex": "PASS",
+      "focus-ring": "FAIL",
+      "focus-visible": "PASS",
+      "focus-hidden": "PASS",
+      "skip-link": "WARN",
+      "menu-toggle": "PASS",
+      "lang": "PASS",
+      "page-meta": "PASS",
+      "share-meta": "PASS",
+      "action-repeat": "PASS",
+      "map-link": "PASS",
+      "open-now": "PASS",
+      "assumed": "PASS",
+      "run-on": "PASS",
+      "form-fields": "PASS",
+      "form-send": "PASS"
+    },
+    "findings": [
+      {
+        "width": 1440,
+        "findings": [
+          {
+            "check": "copy-headline",
+            "sev": "FAIL",
+            "sel": "section.multi-person-workspace.theme-surface > div.multi-person-workflow > header.multi-person-heading > h1.tool-page-title.text-2xl",
+            "text": "多人 合成",
+            "msg": "\"多人 合成\" does not name what is sold (ai two person photo composition, person, photo, composition, from flags)",
+            "stop": 0,
+            "crop": "1440-01-copy-headline.jpg",
+            "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words"
+          },
+          {
+            "check": "copy-actions",
+            "sev": "FAIL",
+            "sel": "div.multi-person-workflow > section.w-full.theme-raised:nth-of-type(2) > div.multi-pose-selection > button.inline-flex.items-center",
+            "text": "清除姿勢",
+            "msg": "4 actions in the hero (\"試試 Demo\", \"開啟設定\", \"清除姿勢\", \"開始合成\"); at most 2",
+            "stop": 0,
+            "crop": "1440-02-copy-actions.jpg",
+            "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close"
+          },
+          {
+            "check": "focus-ring",
+            "sev": "FAIL",
+            "sel": ".focus\\:outline-none:focus",
+            "text": "",
+            "msg": "\".focus\\:outline-none:focus\" in index-B6dH3Up7.css removes the focus outline and sets nothing in its place",
+            "stop": null,
+            "fix": "keep the kit's :focus-visible ring, or put a change of the same strength (a 2px line in --action) in the rule that removes it"
+          },
+          {
+            "check": "nav",
+            "sev": "WARN",
+            "sel": "header.tool-header.nav > nav.wrap.tool-shell-wrap > div.tool-header__actions > button.tool-control.tool-button:nth-of-type(5)",
+            "text": "所有照片工具",
+            "stop": 0,
+            "msg": "the nav is lopsided: its last item ends 11px inside the content's edge (1320px), while its first starts on the other edge",
+            "fix": "start the nav's first item and end its last on the content's two edges",
+            "crop": "1440-03-nav.jpg"
+          },
+          {
+            "check": "copy-headline",
+            "sev": "WARN",
+            "sel": "section.multi-person-workspace.theme-surface > div.multi-person-workflow > header.multi-person-heading > h1.tool-page-title.text-2xl",
+            "text": "多人 合成",
+            "msg": "the h1 has 0 words (2 to 8 read at a glance)",
+            "stop": 0,
+            "crop": "1440-04-copy-headline.jpg",
+            "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words"
+          },
+          {
+            "check": "copy-buttons",
+            "sev": "WARN",
+            "sel": "header.tool-header.nav > nav.wrap.tool-shell-wrap > div.tool-header__actions > button.tool-control.tool-button:nth-of-type(1)",
+            "text": "搜尋工具與素材 ⌘ K",
+            "msg": "\"搜尋工具與素材 ⌘ K\" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: \"試試 Demo\")",
+            "stop": 0,
+            "crop": "1440-05-copy-buttons.jpg",
+            "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")"
+          },
+          {
+            "check": "fold-action",
+            "sev": "WARN",
+            "sel": "section.multi-person-workspace.theme-surface > div.multi-person-workflow > div.multi-generation-actions > button.inline-flex.items-center",
+            "text": "",
+            "msg": "the hero's second button \"開始合成\" starts 75px below the first screen (900px tall): it is not seen on load",
+            "stop": 1,
+            "crop": "1440-06-fold-action.jpg",
+            "fix": "bring the hero's buttons onto the first screen: a shorter headline or line, the picture under the buttons"
+          },
+          {
+            "check": "moment-none",
+            "sev": "WARN",
+            "sel": "(the page)",
+            "text": "",
+            "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+            "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+            "stop": null
+          },
+          {
+            "check": "skip-link",
+            "sev": "WARN",
+            "sel": "div#root > div.min-h-svh.text-gray-100:nth-of-type(2) > a.skip-link",
+            "text": "跳至主要內容",
+            "msg": "the first Tab stop is \"跳至主要內容\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+            "stop": null,
+            "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>"
+          },
+          {
+            "check": "hero-screen",
+            "sev": "FAIL",
+            "sel": "main#main-content > section.multi-person-workspace.theme-surface",
+            "text": "多人 合成上傳兩張人物照，依參考姿勢合成，保留兩人的外貌。前往經典情侶／團體寫真",
+            "msg": "the hero ends at 1019px on a 900px screen, 119px below the fold: it ends at the fold, 1px either way (SR-1)",
+            "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+            "rule": "SR-1 T1",
+            "crop": "1440-rhythm-01-hero-screen.jpg"
+          },
+          {
+            "check": "section-height",
+            "sev": "FAIL",
+            "sel": "div#root > div.min-h-svh.text-gray-100 > footer.tool-footer",
+            "text": "開源 · MIT在 GitHub 貢獻",
+            "msg": "the section is 89px tall (0.1 screens), 811px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+            "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+            "rule": "SR-2 T-height",
+            "crop": "1440-rhythm-02-section-height.jpg"
+          },
+          {
+            "check": "section-height",
+            "sev": "FAIL",
+            "sel": "div#root > div.min-h-svh.text-gray-100 > footer.tool-footer",
+            "text": "開源 · MIT在 GitHub 貢獻",
+            "msg": "the section starts at 1059px, 159px below the screen grid (1 x 900px): sections start on whole screens (SR-2)",
+            "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+            "rule": "SR-2 T-grid"
+          },
+          {
+            "check": "section-height",
+            "sev": "FAIL",
+            "sel": "main#main-content > section.multi-person-workspace.theme-surface",
+            "text": "多人 合成上傳兩張人物照，依參考姿勢合成，保留兩人的外貌。前往經典情侶／團體寫真",
+            "msg": "the section starts at 109px, 109px below the screen grid (0 x 900px): sections start on whole screens (SR-2)",
+            "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+            "rule": "SR-2 T-grid"
+          },
+          {
+            "check": "section-height",
+            "sev": "FAIL",
+            "sel": "div#root > div.min-h-svh.text-gray-100 > footer.tool-footer",
+            "text": "開源 · MIT在 GitHub 貢獻",
+            "msg": "the section's content does not fit it: its lowest content ends 73px below its top, past 17px (the section less 72px of bottom padding) (SR-2)",
+            "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+            "rule": "SR-2 T-fit"
+          },
+          {
+            "check": "one-section",
+            "sev": "FAIL",
+            "sel": "div#root > div.min-h-svh.text-gray-100 > footer.tool-footer",
+            "text": "開源 · MIT在 GitHub 貢獻",
+            "msg": "the screen at scroll 248px (the top of section 2) shows 89px of section 2 and the content of 2 sections, over 24px each beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+            "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+            "rule": "SR-4 T-views",
+            "crop": "1440-rhythm-03-one-section.jpg"
+          },
+          {
+            "check": "one-section",
+            "sev": "FAIL",
+            "sel": "main#main-content > section.multi-person-workspace.theme-surface > div.multi-person-workflow > aside.tool-key-notice",
+            "text": "可先試離線 Demo（內建範例），或到「設定」貼上 Google AI Stud",
+            "msg": "a band: a box 100% of the section wide on a ground of its own that holds only text: the section's own ground is the band (SR-4)",
+            "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+            "rule": "SR-4 T-dom"
+          },
+          {
+            "check": "one-heading",
+            "sev": "FAIL",
+            "sel": "div.multi-person-workflow > section.w-full.theme-raised:nth-of-type(1) > div.flex.flex-wrap > h2.text-base.font-semibold",
+            "text": "1. 人物照（2 張）",
+            "msg": "the hero holds an h2 (3): its heading is the h1, and an h2 opens the next section (SR-5)",
+            "fix": "give each section one h2, first in its .wrap, and the hero only its h1",
+            "rule": "SR-5 T1",
+            "crop": "1440-rhythm-04-one-heading.jpg"
+          },
+          {
+            "check": "container-edges",
+            "sev": "FAIL",
+            "sel": "div#root",
+            "text": "跳至主要內容BloomRenderAI 試衣參考素材搜尋工具與素材⌘ K0中EN",
+            "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+            "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+            "rule": "SR-6 T1-structure",
+            "crop": "1440-rhythm-05-container-edges.jpg"
+          },
+          {
+            "check": "container-edges",
+            "sev": "FAIL",
+            "sel": "main#main-content > section.multi-person-workspace.theme-surface",
+            "text": "多人 合成上傳兩張人物照，依參考姿勢合成，保留兩人的外貌。前往經典情侶／團體寫真",
+            "msg": "the section needs exactly one in-flow child .wrap (it has 1 in-flow child, 0 .wrap) (SR-6)",
+            "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+            "rule": "SR-6 T1-structure"
+          },
+          {
+            "check": "container-edges",
+            "sev": "FAIL",
+            "sel": "section.multi-person-workspace.theme-surface > div.multi-person-workflow > section.w-full.theme-raised:nth-of-type(2) > h2.text-base.font-semibold",
+            "text": "2. 姿勢參考",
+            "msg": "the h2 starts 633px right of the container's left: every h1 and h2 starts on it, 2px either way (SR-6)",
+            "fix": "start the text on the container's left, or on the one split line every split shares",
+            "rule": "SR-6 T3-left-lines"
+          },
+          {
+            "check": "container-edges",
+            "sev": "FAIL",
+            "sel": "section.multi-person-workspace.theme-surface > div.multi-person-workflow > section.w-full.flex:nth-of-type(3) > h2.text-base.font-semibold",
+            "text": "3. 合成風格",
+            "msg": "the h2 starts 612px right of the container's left: every h1 and h2 starts on it, 2px either way (SR-6)",
+            "fix": "start the text on the container's left, or on the one split line every split shares",
+            "rule": "SR-6 T3-left-lines"
+          },
+          {
+            "check": "container-edges",
+            "sev": "FAIL",
+            "sel": "div.multi-person-workflow > section.w-full.theme-raised:nth-of-type(1) > div.flex.flex-wrap > h2.text-base.font-semibold",
+            "text": "1. 人物照（2 張）",
+            "msg": "the h2 starts 21px right of the container's left: every h1 and h2 starts on it, 2px either way (and 1 more like it: x 137) (SR-6)",
+            "fix": "start the text on the container's left, or on the one split line every split shares",
+            "rule": "SR-6 T3-left-lines"
+          },
+          {
+            "check": "row-lines",
+            "sev": "FAIL",
+            "sel": "main#main-content > section.multi-person-workspace.theme-surface > div.multi-person-workflow",
+            "text": "多人 合成上傳兩張人物照，依參考姿勢合成，保留兩人的外貌。前往經典情侶／團體寫真",
+            "msg": "a row of 2 items: its items are 338/264px tall, not one height (2px either way) (SR-7)",
+            "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+            "rule": "SR-7 T-rows",
+            "crop": "1440-rhythm-06-row-lines.jpg"
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "findings": [
+          {
+            "check": "fold-cut",
+            "sev": "FAIL",
+            "sel": "section.multi-person-workspace.theme-surface > div.multi-person-workflow > section.w-full.theme-raised:nth-of-type(2) > h2.text-base.font-semibold",
+            "text": "2. 姿勢參考",
+            "msg": "a 16px line is sliced by the bottom of the first screen (7px of it below the fold)",
+            "stop": 0,
+            "crop": "390-01-fold-cut.jpg",
+            "fix": "size the hero so the heading ends above the fold, or starts below it"
+          },
+          {
+            "check": "copy-actions",
+            "sev": "FAIL",
+            "sel": "div.multi-person-workflow > section.w-full.theme-raised:nth-of-type(2) > div.multi-pose-selection > button.inline-flex.items-center",
+            "text": "清除姿勢",
+            "msg": "4 actions in the hero (\"試試 Demo\", \"開啟設定\", \"清除姿勢\", \"開始合成\"); at most 2",
+            "stop": 1,
+            "crop": "390-03-copy-actions.jpg",
+            "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close"
+          },
+          {
+            "check": "nav",
+            "sev": "WARN",
+            "sel": "header.tool-header.nav > nav.wrap.tool-shell-wrap > div.tool-header__actions > button.tool-control.tool-button:nth-of-type(5)",
+            "text": "所有照片工具",
+            "stop": 0,
+            "msg": "the nav is lopsided: its last item ends 12px inside the content's edge (374px), while its first starts on the other edge",
+            "fix": "start the nav's first item and end its last on the content's two edges",
+            "crop": "390-02-nav.jpg"
+          },
+          {
+            "check": "fold-action",
+            "sev": "WARN",
+            "sel": "div.multi-person-workflow > section.w-full.theme-raised:nth-of-type(2) > div.multi-pose-selection > button.inline-flex.items-center",
+            "text": "",
+            "msg": "the hero's second button \"清除姿勢\" starts 302px below the first screen (844px tall): it is not seen on load",
+            "stop": 1,
+            "crop": "390-04-fold-action.jpg",
+            "fix": "bring the hero's buttons onto the first screen: a shorter headline or line, the picture under the buttons"
+          },
+          {
+            "check": "fold-action",
+            "sev": "WARN",
+            "sel": "section.multi-person-workspace.theme-surface > div.multi-person-workflow > div.multi-generation-actions > button.inline-flex.items-center",
+            "text": "",
+            "msg": "the hero's second button \"開始合成\" starts 639px below the first screen (844px tall): it is not seen on load",
+            "stop": 1,
+            "crop": "390-05-fold-action.jpg",
+            "fix": "bring the hero's buttons onto the first screen: a shorter headline or line, the picture under the buttons"
+          }
+        ]
+      }
+    ],
+    "notChecked": [
+      "scroll-linked (stepping)",
+      "scroll-reveal (the reveal walk; IntersectionObserver reveals are read)",
+      "hover-spill",
+      "hidden-visual",
+      "loop-pause",
+      "forms",
+      "reduced-motion",
+      "the dead-IntersectionObserver walk (hidden content is read with scripts off and under reduced motion)",
+      "hover-move"
+    ],
+    "scopeNote": "This raw quick consistency run precedes the final generation-panel placement and optional-heading copy refinement. It is retained as diagnostic evidence, not claimed to be a final full gate or equated with the old deduplicated 17. Final geometry, touch, keyboard, accessibility and request tests cover the final workspace."
+  },
+  "screenshots": [
+    "output/qa/duo-workflow/workflow-320.png",
+    "output/qa/duo-workflow/workflow-390.png",
+    "output/qa/duo-workflow/workflow-768.png",
+    "output/qa/duo-workflow/workflow-1024.png",
+    "output/qa/duo-workflow/workflow-1440.png"
+  ]
+}

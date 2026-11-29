@@ -59,6 +59,7 @@ test.describe('Wave Y — style collage + multi-person', () => {
     await expect(page.getByTestId('multi-person-page')).toBeVisible();
     await expect(page.getByTestId('multi-person-upload')).toBeVisible();
     await expect(page.getByTestId('multi-person-templates')).toBeVisible();
+    await page.locator('.multi-style-browser summary').click();
     await expect(page.getByTestId('multi-person-template-couple-portrait')).toBeVisible();
     await expect(page.getByTestId('multi-person-generate')).toBeEnabled({ timeout: 15_000 });
     await page.getByTestId('multi-person-generate').click();

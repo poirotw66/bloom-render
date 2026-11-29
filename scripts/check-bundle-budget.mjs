@@ -65,10 +65,53 @@ export function checkBundleBudget(manifest, readAsset) {
   };
 }
 
+/** Enforce the decoded JavaScript limit for the paired workflow, including its locale.
+ * @param {Record<string, {file: string, name?: string, imports?: string[]}>} manifest
+ * @param {(file: string) => Uint8Array} readAsset
+ */
+export function checkMultiPersonBundle(manifest, readAsset) {
+  const budgetBytes = 900 * 1024;
+  const parsedBytesByLanguage = Object.fromEntries(
+    ['en', 'zh-TW'].map((language) => {
+      const seen = new Set();
+      function visit(key) {
+        if (seen.has(key)) return;
+        const chunk = manifest[key];
+        if (!chunk) throw new Error(`Missing multi-person build boundary: ${key}`);
+        seen.add(key);
+        for (const imported of chunk.imports ?? []) visit(imported);
+      }
+      for (const key of [
+        'index.html',
+        'features/multi-person/MultiPersonPage.tsx',
+        `locales/${language}.ts`,
+      ])
+        visit(key);
+      if ([...seen].some((key) => manifest[key].name === 'tryOnMaterials'))
+        throw new Error(
+          'The full material catalog must remain deferred from multi-person composition.',
+        );
+      const bytes = [...seen].reduce(
+        (total, key) => total + readAsset(manifest[key].file).byteLength,
+        0,
+      );
+      if (bytes > budgetBytes)
+        throw new Error(
+          `Multi-person parsed JavaScript budget exceeded (${language}): ${bytes} > ${budgetBytes}`,
+        );
+      return [language, bytes];
+    }),
+  );
+  return { parsedBytesByLanguage, budgetBytes };
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const directory = resolve(process.argv[2] ?? 'dist');
     const manifest = JSON.parse(readFileSync(resolve(directory, '.vite/manifest.json'), 'utf8'));
+    console.log(
+      `Multi-person bundle budget passed: ${JSON.stringify(checkMultiPersonBundle(manifest, (file) => readFileSync(resolve(directory, file))))}`,
+    );
     console.log(
       `Bundle budget passed: ${JSON.stringify(checkBundleBudget(manifest, (file) => readFileSync(resolve(directory, file))))}`,
     );

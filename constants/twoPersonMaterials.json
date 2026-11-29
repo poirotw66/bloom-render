@@ -1,0 +1,1102 @@
+[
+  {
+    "id": "pose-neutral-pair60-p001",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p001",
+      "posture": "standing",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two adults facing each other with hands linked, one lifting a bent knee for a balance exercise while both retain their own standing space",
+    "titleZh": "雙人面對面屈膝平衡",
+    "description": "two adults facing each other with hands linked, one lifting a bent knee for a balance exercise while both retain their own standing space. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人面對面屈膝平衡，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p001.webp",
+    "prompt": "Follow this pose: two adults facing each other with hands linked, one lifting a bent knee for a balance exercise while both retain their own standing space. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-005-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p002",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p002",
+      "posture": "seated",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two adults seated side by side with legs parallel, one gently leaning a shoulder toward the other",
+    "titleZh": "雙人並坐靠肩",
+    "description": "two adults seated side by side with legs parallel, one gently leaning a shoulder toward the other. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人並坐靠肩，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p002.webp",
+    "prompt": "Follow this pose: two adults seated side by side with legs parallel, one gently leaning a shoulder toward the other. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-005-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p003",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p003",
+      "posture": "seated",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: one seated adult extending a leg while a standing partner gently supports the ankle for a comfortable stretch",
+    "titleZh": "雙人扶踝伸展",
+    "description": "one seated adult extending a leg while a standing partner gently supports the ankle for a comfortable stretch. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人扶踝伸展，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p003.webp",
+    "prompt": "Follow this pose: one seated adult extending a leg while a standing partner gently supports the ankle for a comfortable stretch. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-005-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p004",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p004",
+      "posture": "seated",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two adults seated side by side, one extending both legs onto a low neutral bench",
+    "titleZh": "雙人並坐伸腿",
+    "description": "two adults seated side by side, one extending both legs onto a low neutral bench. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人並坐伸腿，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p004.webp",
+    "prompt": "Follow this pose: two adults seated side by side, one extending both legs onto a low neutral bench. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-005-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p005",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p005",
+      "posture": "standing",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two standing adults, one making a small backward lean while the other supports the upper back and forearm",
+    "titleZh": "雙人扶背平衡",
+    "description": "two standing adults, one making a small backward lean while the other supports the upper back and forearm. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人扶背平衡，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p005.webp",
+    "prompt": "Follow this pose: two standing adults, one making a small backward lean while the other supports the upper back and forearm. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-005-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p006",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p006",
+      "posture": "standing",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two adults standing back to back with arms extended overhead in a relaxed partner stretch",
+    "titleZh": "雙人背靠背伸展",
+    "description": "two adults standing back to back with arms extended overhead in a relaxed partner stretch. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人背靠背伸展，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p006.webp",
+    "prompt": "Follow this pose: two adults standing back to back with arms extended overhead in a relaxed partner stretch. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-005-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p007",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p007",
+      "posture": "standing",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: one adult standing with hands on knees in a gentle forward lean, the partner standing to the side with a relaxed upright posture",
+    "titleZh": "雙人站立前傾研究",
+    "description": "one adult standing with hands on knees in a gentle forward lean, the partner standing to the side with a relaxed upright posture. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人站立前傾研究，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p007.webp",
+    "prompt": "Follow this pose: one adult standing with hands on knees in a gentle forward lean, the partner standing to the side with a relaxed upright posture. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-005-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p008",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p008",
+      "posture": "seated",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two adults seated facing each other with knees bent, feet on the floor and hands linked for balance",
+    "titleZh": "雙人對坐牽手",
+    "description": "two adults seated facing each other with knees bent, feet on the floor and hands linked for balance. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人對坐牽手，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p008.webp",
+    "prompt": "Follow this pose: two adults seated facing each other with knees bent, feet on the floor and hands linked for balance. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-005-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p009",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p009",
+      "posture": "seated",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: one adult seated upright on a chair, a partner standing behind with hands lightly resting on the shoulders",
+    "titleZh": "雙人坐姿扶肩",
+    "description": "one adult seated upright on a chair, a partner standing behind with hands lightly resting on the shoulders. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人坐姿扶肩，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p009.webp",
+    "prompt": "Follow this pose: one adult seated upright on a chair, a partner standing behind with hands lightly resting on the shoulders. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-005-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p010",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p010",
+      "posture": "seated",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two adults seated side by side, one resting the head near the partner's shoulder, arms comfortably around the upper backs",
+    "titleZh": "雙人側坐靠肩",
+    "description": "two adults seated side by side, one resting the head near the partner's shoulder, arms comfortably around the upper backs. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人側坐靠肩，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p010.webp",
+    "prompt": "Follow this pose: two adults seated side by side, one resting the head near the partner's shoulder, arms comfortably around the upper backs. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-005-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p011",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p011",
+      "posture": "seated",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two adults seated side by side with legs extended and each person's own ankles crossed",
+    "titleZh": "雙人並坐交叉腳踝",
+    "description": "two adults seated side by side with legs extended and each person's own ankles crossed. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人並坐交叉腳踝，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p011.webp",
+    "prompt": "Follow this pose: two adults seated side by side with legs extended and each person's own ankles crossed. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-005-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p013",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p013",
+      "posture": "kneeling",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two adults kneeling side by side with hands on their own thighs and upright spines",
+    "titleZh": "雙人跪坐研究",
+    "description": "two adults kneeling side by side with hands on their own thighs and upright spines. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人跪坐研究，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p013.webp",
+    "prompt": "Follow this pose: two adults kneeling side by side with hands on their own thighs and upright spines. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-005-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p014",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p014",
+      "posture": "lying",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: one adult in a hands-supported plank, a kneeling partner to the side demonstrating a neutral arm position without lifting the body",
+    "titleZh": "雙人支撐姿態研究",
+    "description": "one adult in a hands-supported plank, a kneeling partner to the side demonstrating a neutral arm position without lifting the body. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人支撐姿態研究，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p014.webp",
+    "prompt": "Follow this pose: one adult in a hands-supported plank, a kneeling partner to the side demonstrating a neutral arm position without lifting the body. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-005-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p015",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p015",
+      "posture": "kneeling",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two adults on hands and knees side by side, parallel bodies and neutral spines",
+    "titleZh": "雙人平行四足支撐",
+    "description": "two adults on hands and knees side by side, parallel bodies and neutral spines. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人平行四足支撐，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p015.webp",
+    "prompt": "Follow this pose: two adults on hands and knees side by side, parallel bodies and neutral spines. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-005-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p016",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p016",
+      "posture": "seated",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two adults seated beside each other, one resting extended legs on a low footrest while the partner rests hands on their own chair arms",
+    "titleZh": "雙人坐姿腳凳休息",
+    "description": "two adults seated beside each other, one resting extended legs on a low footrest while the partner rests hands on their own chair arms. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人坐姿腳凳休息，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p016.webp",
+    "prompt": "Follow this pose: two adults seated beside each other, one resting extended legs on a low footrest while the partner rests hands on their own chair arms. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-005-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p017",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p017",
+      "posture": "standing",
+      "view": "front",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two standing adults in a relaxed upper-back embrace with all four feet grounded",
+    "titleZh": "雙人站立擁抱",
+    "description": "two standing adults in a relaxed upper-back embrace with all four feet grounded. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人站立擁抱，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p017.webp",
+    "prompt": "Follow this pose: two standing adults in a relaxed upper-back embrace with all four feet grounded. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-005-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p018",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p018",
+      "posture": "seated",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two adults seated back to back on the floor with legs comfortably bent",
+    "titleZh": "雙人背靠背坐姿",
+    "description": "two adults seated back to back on the floor with legs comfortably bent. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人背靠背坐姿，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p018.webp",
+    "prompt": "Follow this pose: two adults seated back to back on the floor with legs comfortably bent. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-005-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p019",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p019",
+      "posture": "squatting",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: one adult in a comfortable squat, a standing partner beside them offering light shoulder support",
+    "titleZh": "雙人蹲站平衡",
+    "description": "one adult in a comfortable squat, a standing partner beside them offering light shoulder support. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人蹲站平衡，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p019.webp",
+    "prompt": "Follow this pose: one adult in a comfortable squat, a standing partner beside them offering light shoulder support. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-005-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p020",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p020",
+      "posture": "standing",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two standing adults performing a gentle side stretch, one arm overhead and hands lightly linked",
+    "titleZh": "雙人站立側伸展",
+    "description": "two standing adults performing a gentle side stretch, one arm overhead and hands lightly linked. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人站立側伸展，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p020.webp",
+    "prompt": "Follow this pose: two standing adults performing a gentle side stretch, one arm overhead and hands lightly linked. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-005-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p021",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p021",
+      "posture": "lying",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two adults lying on their sides facing each other with a comfortable gap and separate parallel legs",
+    "titleZh": "雙人平行側躺",
+    "description": "two adults lying on their sides facing each other with a comfortable gap and separate parallel legs. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人平行側躺，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p021.webp",
+    "prompt": "Follow this pose: two adults lying on their sides facing each other with a comfortable gap and separate parallel legs. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-005-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p022",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p022",
+      "posture": "standing",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two adults standing facing each other with both pairs of hands joined at shoulder height",
+    "titleZh": "雙人舉手牽掌",
+    "description": "two adults standing facing each other with both pairs of hands joined at shoulder height. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人舉手牽掌，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p022.webp",
+    "prompt": "Follow this pose: two adults standing facing each other with both pairs of hands joined at shoulder height. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-006-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p023",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p023",
+      "posture": "seated",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two adults seated on separate chairs facing each other, hands linked and feet grounded",
+    "titleZh": "雙人對坐牽手研究",
+    "description": "two adults seated on separate chairs facing each other, hands linked and feet grounded. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人對坐牽手研究，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p023.webp",
+    "prompt": "Follow this pose: two adults seated on separate chairs facing each other, hands linked and feet grounded. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-006-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p024",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p024",
+      "posture": "lying",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: one adult performing a small floor bridge, a partner kneeling beside the upper body with open hands demonstrating support",
+    "titleZh": "雙人橋式旁側支援",
+    "description": "one adult performing a small floor bridge, a partner kneeling beside the upper body with open hands demonstrating support. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人橋式旁側支援，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p024.webp",
+    "prompt": "Follow this pose: one adult performing a small floor bridge, a partner kneeling beside the upper body with open hands demonstrating support. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-006-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p025",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p025",
+      "posture": "seated",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: one adult seated on a chair making a gentle forward lean, a standing partner beside them with one hand at the upper back",
+    "titleZh": "雙人坐姿扶背",
+    "description": "one adult seated on a chair making a gentle forward lean, a standing partner beside them with one hand at the upper back. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人坐姿扶背，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p025.webp",
+    "prompt": "Follow this pose: one adult seated on a chair making a gentle forward lean, a standing partner beside them with one hand at the upper back. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-006-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p026",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p026",
+      "posture": "standing",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: one standing adult leaning back slightly while the partner supports the forearm and upper back, both people's feet grounded",
+    "titleZh": "雙人站姿後傾支援",
+    "description": "one standing adult leaning back slightly while the partner supports the forearm and upper back, both people's feet grounded. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人站姿後傾支援，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p026.webp",
+    "prompt": "Follow this pose: one standing adult leaning back slightly while the partner supports the forearm and upper back, both people's feet grounded. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-006-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p030",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p030",
+      "posture": "standing",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two standing adults with hands linked and arms extended, making a small balanced lean away from each other",
+    "titleZh": "雙人牽手後傾平衡",
+    "description": "two standing adults with hands linked and arms extended, making a small balanced lean away from each other. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人牽手後傾平衡，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p030.webp",
+    "prompt": "Follow this pose: two standing adults with hands linked and arms extended, making a small balanced lean away from each other. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-006-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p031",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p031",
+      "posture": "seated",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: one adult seated on the floor and another kneeling beside them, both turning their heads toward each other",
+    "titleZh": "雙人坐跪互動",
+    "description": "one adult seated on the floor and another kneeling beside them, both turning their heads toward each other. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人坐跪互動，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p031.webp",
+    "prompt": "Follow this pose: one adult seated on the floor and another kneeling beside them, both turning their heads toward each other. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-006-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p032",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p032",
+      "posture": "seated",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two adults seated side by side with legs crossed independently and hands resting on their own knees",
+    "titleZh": "雙人並坐盤腿",
+    "description": "two adults seated side by side with legs crossed independently and hands resting on their own knees. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人並坐盤腿，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p032.webp",
+    "prompt": "Follow this pose: two adults seated side by side with legs crossed independently and hands resting on their own knees. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-006-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p034",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p034",
+      "posture": "kneeling",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two adults sitting on their own heels facing each other with a comfortable gap, hands on their own thighs",
+    "titleZh": "雙人對面跪坐",
+    "description": "two adults sitting on their own heels facing each other with a comfortable gap, hands on their own thighs. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人對面跪坐，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p034.webp",
+    "prompt": "Follow this pose: two adults sitting on their own heels facing each other with a comfortable gap, hands on their own thighs. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-006-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p036",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p036",
+      "posture": "seated",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two adults seated side by side with hands supporting on the floor behind, both pairs of legs extended parallel",
+    "titleZh": "雙人伸腿後撐",
+    "description": "two adults seated side by side with hands supporting on the floor behind, both pairs of legs extended parallel. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人伸腿後撐，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p036.webp",
+    "prompt": "Follow this pose: two adults seated side by side with hands supporting on the floor behind, both pairs of legs extended parallel. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-006-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p037",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p037",
+      "posture": "standing",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: one adult standing with a bent knee while a partner faces them and lightly supports the raised ankle",
+    "titleZh": "雙人站立扶踝",
+    "description": "one adult standing with a bent knee while a partner faces them and lightly supports the raised ankle. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人站立扶踝，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p037.webp",
+    "prompt": "Follow this pose: one adult standing with a bent knee while a partner faces them and lightly supports the raised ankle. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-006-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p040",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p040",
+      "posture": "standing",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two standing adults in a calm affectionate pose, foreheads lightly near each other and hands joined at waist height",
+    "titleZh": "雙人站姿額前靠近",
+    "description": "two standing adults in a calm affectionate pose, foreheads lightly near each other and hands joined at waist height. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人站姿額前靠近，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p040.webp",
+    "prompt": "Follow this pose: two standing adults in a calm affectionate pose, foreheads lightly near each other and hands joined at waist height. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-006-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p041",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p041",
+      "posture": "kneeling",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two adults kneeling side by side with palms on a low bench and arms extending forward in a gentle stretch",
+    "titleZh": "雙人跪姿扶凳伸展",
+    "description": "two adults kneeling side by side with palms on a low bench and arms extending forward in a gentle stretch. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人跪姿扶凳伸展，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p041.webp",
+    "prompt": "Follow this pose: two adults kneeling side by side with palms on a low bench and arms extending forward in a gentle stretch. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-006-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p042",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p042",
+      "posture": "seated",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two adults sitting cross-legged side by side, each with one arm around the other's upper back",
+    "titleZh": "雙人盤腿側抱",
+    "description": "two adults sitting cross-legged side by side, each with one arm around the other's upper back. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人盤腿側抱，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p042.webp",
+    "prompt": "Follow this pose: two adults sitting cross-legged side by side, each with one arm around the other's upper back. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-006-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p043",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p043",
+      "posture": "seated",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two adults seated side by side, each with one leg extended and one knee bent, hands holding their own ankle",
+    "titleZh": "雙人坐姿扶踝研究",
+    "description": "two adults seated side by side, each with one leg extended and one knee bent, hands holding their own ankle. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人坐姿扶踝研究，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p043.webp",
+    "prompt": "Follow this pose: two adults seated side by side, each with one leg extended and one knee bent, hands holding their own ankle. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-006-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p044",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p044",
+      "posture": "standing",
+      "view": "front",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two standing adults with one behind the other in a light shoulder embrace, hands remaining at shoulder height",
+    "titleZh": "雙人背後扶肩擁抱",
+    "description": "two standing adults with one behind the other in a light shoulder embrace, hands remaining at shoulder height. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人背後扶肩擁抱，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p044.webp",
+    "prompt": "Follow this pose: two standing adults with one behind the other in a light shoulder embrace, hands remaining at shoulder height. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-006-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p045",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p045",
+      "posture": "standing",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: one adult in a gentle standing forward fold reaching toward the floor, a partner standing beside them with one hand on their own hip",
+    "titleZh": "雙人站立前彎研究",
+    "description": "one adult in a gentle standing forward fold reaching toward the floor, a partner standing beside them with one hand on their own hip. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人站立前彎研究，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p045.webp",
+    "prompt": "Follow this pose: one adult in a gentle standing forward fold reaching toward the floor, a partner standing beside them with one hand on their own hip. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-006-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p046",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p046",
+      "posture": "seated",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two adults seated on the floor with legs extended forward and shoulders lightly touching",
+    "titleZh": "雙人並坐伸腿靠肩",
+    "description": "two adults seated on the floor with legs extended forward and shoulders lightly touching. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人並坐伸腿靠肩，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p046.webp",
+    "prompt": "Follow this pose: two adults seated on the floor with legs extended forward and shoulders lightly touching. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-006-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p047",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p047",
+      "posture": "seated",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: one adult seated with ankles crossed and the partner seated cross-legged beside them, hands on their own knees",
+    "titleZh": "雙人不同坐姿研究",
+    "description": "one adult seated with ankles crossed and the partner seated cross-legged beside them, hands on their own knees. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人不同坐姿研究，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p047.webp",
+    "prompt": "Follow this pose: one adult seated with ankles crossed and the partner seated cross-legged beside them, hands on their own knees. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-006-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p048",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p048",
+      "posture": "lying",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: one adult lying prone with one knee gently bent, a kneeling partner beside them lightly guiding the lower leg",
+    "titleZh": "雙人俯躺屈膝支援",
+    "description": "one adult lying prone with one knee gently bent, a kneeling partner beside them lightly guiding the lower leg. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人俯躺屈膝支援，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p048.webp",
+    "prompt": "Follow this pose: one adult lying prone with one knee gently bent, a kneeling partner beside them lightly guiding the lower leg. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-006-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p049",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p049",
+      "posture": "standing",
+      "view": "front",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two standing adults in a friendly side embrace with feet grounded and legs separate",
+    "titleZh": "雙人站立側抱",
+    "description": "two standing adults in a friendly side embrace with feet grounded and legs separate. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人站立側抱，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p049.webp",
+    "prompt": "Follow this pose: two standing adults in a friendly side embrace with feet grounded and legs separate. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-007-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p050",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p050",
+      "posture": "standing",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: one adult standing on tiptoes with one foot raised behind, a partner beside them offering forearm support for balance",
+    "titleZh": "雙人踮腳舞步平衡",
+    "description": "one adult standing on tiptoes with one foot raised behind, a partner beside them offering forearm support for balance. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人踮腳舞步平衡，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p050.webp",
+    "prompt": "Follow this pose: one adult standing on tiptoes with one foot raised behind, a partner beside them offering forearm support for balance. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-007-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p051",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p051",
+      "posture": "standing",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two standing adults, one leaning near the other's ear as if whispering, with a comfortable gap and a light hand on the partner's forearm",
+    "titleZh": "雙人耳邊低語",
+    "description": "two standing adults, one leaning near the other's ear as if whispering, with a comfortable gap and a light hand on the partner's forearm. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人耳邊低語，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p051.webp",
+    "prompt": "Follow this pose: two standing adults, one leaning near the other's ear as if whispering, with a comfortable gap and a light hand on the partner's forearm. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-007-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p052",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p052",
+      "posture": "standing",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two standing adults with palms meeting overhead in a relaxed partner stretch, no gripping or restraint",
+    "titleZh": "雙人舉掌伸展",
+    "description": "two standing adults with palms meeting overhead in a relaxed partner stretch, no gripping or restraint. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人舉掌伸展，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p052.webp",
+    "prompt": "Follow this pose: two standing adults with palms meeting overhead in a relaxed partner stretch, no gripping or restraint. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-007-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p053",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p053",
+      "posture": "standing",
+      "view": "front",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two standing adults in a light back-to-front embrace, hands resting on shoulders and upper arms",
+    "titleZh": "雙人背後上臂擁抱",
+    "description": "two standing adults in a light back-to-front embrace, hands resting on shoulders and upper arms. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人背後上臂擁抱，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p053.webp",
+    "prompt": "Follow this pose: two standing adults in a light back-to-front embrace, hands resting on shoulders and upper arms. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-007-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p054",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p054",
+      "posture": "standing",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: one standing adult safely carrying the partner across the arms, supporting upper back and bent knees, both figures fully visible",
+    "titleZh": "雙人抱起支撐研究",
+    "description": "one standing adult safely carrying the partner across the arms, supporting upper back and bent knees, both figures fully visible. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人抱起支撐研究，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p054.webp",
+    "prompt": "Follow this pose: one standing adult safely carrying the partner across the arms, supporting upper back and bent knees, both figures fully visible. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-007-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p055",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p055",
+      "posture": "seated",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: one adult seated on a chair lifting a bent knee, a standing partner beside them offering forearm support",
+    "titleZh": "雙人坐姿抬膝平衡",
+    "description": "one adult seated on a chair lifting a bent knee, a standing partner beside them offering forearm support. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人坐姿抬膝平衡，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p055.webp",
+    "prompt": "Follow this pose: one adult seated on a chair lifting a bent knee, a standing partner beside them offering forearm support. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-007-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p056",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p056",
+      "posture": "kneeling",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two adults kneeling side by side with forearms supported on a low bench and heads turned toward each other",
+    "titleZh": "雙人前臂扶凳轉頭",
+    "description": "two adults kneeling side by side with forearms supported on a low bench and heads turned toward each other. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人前臂扶凳轉頭，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p056.webp",
+    "prompt": "Follow this pose: two adults kneeling side by side with forearms supported on a low bench and heads turned toward each other. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-007-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p057",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p057",
+      "posture": "lying",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two adults lying side by side with heads aligned, separate parallel bodies and arms resting on their own sides",
+    "titleZh": "雙人平行躺姿休息",
+    "description": "two adults lying side by side with heads aligned, separate parallel bodies and arms resting on their own sides. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人平行躺姿休息，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p057.webp",
+    "prompt": "Follow this pose: two adults lying side by side with heads aligned, separate parallel bodies and arms resting on their own sides. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-007-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p058",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p058",
+      "posture": "seated",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: one adult seated on the floor with chin on one hand and the partner seated cross-legged beside them",
+    "titleZh": "雙人坐姿托腮",
+    "description": "one adult seated on the floor with chin on one hand and the partner seated cross-legged beside them. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人坐姿托腮，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p058.webp",
+    "prompt": "Follow this pose: one adult seated on the floor with chin on one hand and the partner seated cross-legged beside them. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-007-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p059",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p059",
+      "posture": "seated",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two adults seated beside each other, each comfortably hugging their own knees",
+    "titleZh": "雙人坐姿各自抱膝",
+    "description": "two adults seated beside each other, each comfortably hugging their own knees. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人坐姿各自抱膝，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p059.webp",
+    "prompt": "Follow this pose: two adults seated beside each other, each comfortably hugging their own knees. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-007-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p060",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p060",
+      "posture": "lying",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two adults lying on their backs side by side with a gap, each bringing their own bent knees toward the torso",
+    "titleZh": "雙人仰躺屈膝研究",
+    "description": "two adults lying on their backs side by side with a gap, each bringing their own bent knees toward the torso. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人仰躺屈膝研究，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p060.webp",
+    "prompt": "Follow this pose: two adults lying on their backs side by side with a gap, each bringing their own bent knees toward the torso. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-007-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p061",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p061",
+      "posture": "standing",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: one standing adult leaning forward with hands on their own knees, the partner standing beside them with a hand at the upper back",
+    "titleZh": "雙人前傾扶背研究",
+    "description": "one standing adult leaning forward with hands on their own knees, the partner standing beside them with a hand at the upper back. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人前傾扶背研究，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p061.webp",
+    "prompt": "Follow this pose: one standing adult leaning forward with hands on their own knees, the partner standing beside them with a hand at the upper back. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-007-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p062",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p062",
+      "posture": "standing",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two standing adults facing each other, lightly supporting each other's forearms with feet grounded",
+    "titleZh": "雙人面對面扶肘",
+    "description": "two standing adults facing each other, lightly supporting each other's forearms with feet grounded. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人面對面扶肘，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p062.webp",
+    "prompt": "Follow this pose: two standing adults facing each other, lightly supporting each other's forearms with feet grounded. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-007-manifest.json"
+  },
+  {
+    "id": "pose-neutral-pair60-p063",
+    "role": "pose",
+    "pose": {
+      "groupId": "pose-neutral-pair60-p063",
+      "posture": "seated",
+      "view": "three-quarter",
+      "cameraHeight": "eye-level",
+      "framing": "full-body"
+    },
+    "subjectCount": 2,
+    "title": "Two-person pose: two adults seated back to back with knees comfortably bent and lower legs parallel",
+    "titleZh": "雙人背靠背屈膝坐姿",
+    "description": "two adults seated back to back with knees comfortably bent and lower legs parallel. Original single-view synthetic pose reference; not measured depth.",
+    "descriptionZh": "雙人背靠背屈膝坐姿，單一機位合成人台姿勢參考，非實測深度。",
+    "image": "images/tryon-materials/pose-neutral-pair60-p063.webp",
+    "prompt": "Follow this pose: two adults seated back to back with knees comfortably bent and lower legs parallel. Transfer only pose, limb structure, silhouette and camera framing. Do not transfer the mannequin, bodysuit, background or rendering style. This is a single-view visual pose reference, not measured depth.",
+    "license": "LicenseRef-AI-Generated",
+    "source": "https://github.com/poirotw66/bloom-render/blob/main/public/images/tryon-materials/neutral-128-batch-007-manifest.json"
+  }
+]

@@ -150,3 +150,86 @@
   outline: 2px solid var(--tool-focus, var(--brand-primary));
   outline-offset: 3px;
 }
+
+/* The tool uses the shared application's content edges, without nested page gutters. */
+.multi-person-workspace {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+}
+.multi-person-workflow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  width: 100%;
+}
+.multi-person-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: left;
+}
+.multi-person-workflow > * {
+  min-width: 0;
+  width: 100%;
+}
+.multi-person-workflow .tool-key-notice {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+.multi-generation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+}
+.multi-generation-actions [data-testid='cost-estimate'] {
+  text-align: left;
+}
+.multi-pose-browser summary,
+.multi-style-browser summary {
+  list-style: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.multi-pose-browser summary::-webkit-details-marker,
+.multi-style-browser summary::-webkit-details-marker {
+  display: none;
+}
+.multi-pose-filters label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+@media (min-width: 1024px) {
+  .multi-person-workflow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    grid-auto-flow: row dense;
+  }
+  .multi-person-workflow > * {
+    grid-column: 1 / -1;
+  }
+  .multi-person-workflow > .multi-generation-panel,
+  .multi-person-workflow > [data-testid='multi-person-upload'] {
+    grid-column: 1;
+  }
+  .multi-person-workflow > [data-testid='multi-person-pose'],
+  .multi-person-workflow > [data-testid='multi-person-templates'] {
+    grid-column: 2;
+  }
+}
+
+.multi-pose-instructions {
+  display: grid;
+  gap: 8px;
+}
+
+.multi-generation-panel {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}

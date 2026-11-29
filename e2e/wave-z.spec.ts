@@ -46,6 +46,7 @@ test.describe('Wave Z — viral polish', () => {
 
   test('multi-person lists Wave Z scene templates', async ({ page }) => {
     await page.goto('/multi-person');
+    await page.locator('.multi-style-browser summary').click();
     await expect(page.getByTestId('multi-person-template-graduation-group')).toBeVisible();
     await expect(page.getByTestId('multi-person-template-christmas-party')).toBeVisible();
   });

@@ -4,7 +4,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { checkBundleBudget } from './check-bundle-budget.mjs';
+import { checkBundleBudget, checkMultiPersonBundle } from './check-bundle-budget.mjs';
 
 function manifest() {
   return Object.fromEntries([
@@ -50,5 +50,33 @@ describe('production bundle budget', () => {
       bytes[index] = seed >>> 24;
     }
     expect(() => checkBundleBudget(manifest(), () => bytes)).toThrow('budget exceeded');
+  });
+});
+
+describe('multi-person parsed JavaScript boundary', () => {
+  function pairedManifest(): Parameters<typeof checkMultiPersonBundle>[0] {
+    return {
+      ...manifest(),
+      'features/multi-person/MultiPersonPage.tsx': { file: 'paired.js', imports: ['vendor'] },
+    };
+  }
+  it('includes the active locale and deduplicates shared transitive imports', () => {
+    const result = checkMultiPersonBundle(pairedManifest(), () => new Uint8Array(10));
+    expect(result.parsedBytesByLanguage).toEqual({ en: 40, 'zh-TW': 40 });
+  });
+  it('rejects a full-catalog dependency even if compressed bytes would fit', () => {
+    const build = pairedManifest();
+    build.vendor.name = 'tryOnMaterials';
+    expect(() => checkMultiPersonBundle(build, () => new Uint8Array(1))).toThrow(
+      'full material catalog',
+    );
+  });
+  it('rejects a large locale in the decoded graph', () => {
+    expect(() =>
+      checkMultiPersonBundle(
+        pairedManifest(),
+        (file) => new Uint8Array(file === 'locales/zh-TW.ts' ? 950_000 : 1),
+      ),
+    ).toThrow('Multi-person parsed JavaScript budget exceeded (zh-TW)');
   });
 });

@@ -13,7 +13,6 @@ import DemoModeBanner from '../../components/DemoModeBanner';
 import ProgressIndicator from '../../components/ProgressIndicator';
 import ResultActions from '../../components/ResultActions';
 import VersionSwitcher from '../../components/VersionSwitcher';
-import ViralTemplateBanner from '../../components/ViralTemplateBanner';
 import { ROUTES } from '../../constants/routes';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useSettings } from '../../contexts/SettingsContext';
@@ -24,7 +23,6 @@ import {
   UI_BTN_SECONDARY,
   UI_CHIP_ACTIVE,
   UI_CHIP_INACTIVE,
-  UI_PAGE,
   UI_SUBTITLE,
   UI_TITLE,
   getPageSurface,
@@ -41,15 +39,18 @@ const MultiPersonPage: React.FC = () => {
   const { theme } = useTheme();
   const { isDemoMode } = useSettings();
   const mp = useMultiPerson();
-  const [styleExpanded, setStyleExpanded] = useState(!mp.selectedPose);
+  const [styleExpanded, setStyleExpanded] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const replacementRef = useRef<HTMLInputElement>(null);
   const styleBrowserRef = useRef<HTMLDetailsElement>(null);
   const [replaceIndex, setReplaceIndex] = useState<number | null>(null);
   return (
-    <div className={`${UI_PAGE} ${getPageSurface(theme)}`} data-testid="multi-person-page">
-      <div className="flex flex-col items-center gap-6 animate-fade-in w-full max-w-4xl mx-auto">
-        <header className="flex flex-col items-center gap-2 text-center px-2">
+    <section
+      className={`multi-person-workspace ${getPageSurface(theme)}`}
+      data-testid="multi-person-page"
+    >
+      <div className="multi-person-workflow">
+        <header className="multi-person-heading">
           <h1 className={UI_TITLE}>
             {t('multi_person.title_part1')}{' '}
             <span className={getTitleAccent(theme)}>{t('multi_person.title_part2')}</span>
@@ -63,13 +64,13 @@ const MultiPersonPage: React.FC = () => {
           </p>
           <Link
             to={ROUTES.COUPLE_GROUP}
-            className="text-sm theme-ink-muted underline-offset-2 hover:underline"
+            className="inline-flex min-h-11 items-center text-sm theme-ink-muted underline-offset-2 hover:underline"
           >
             {t('multi_person.link_couple_group')}
           </Link>
         </header>
 
-        <ApiKeyNotice />
+        <ApiKeyNotice workspace />
         <DemoModeBanner />
 
         <section
@@ -78,7 +79,7 @@ const MultiPersonPage: React.FC = () => {
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-base font-semibold theme-ink">
-              1.
+              {'1. '}
               {mp.selectedPose
                 ? zh
                   ? '人物照（2 張）'
@@ -90,14 +91,9 @@ const MultiPersonPage: React.FC = () => {
             </p>
           </div>
 
-          <ul
-            className={`grid grid-cols-2 ${mp.max === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-4'} gap-3 list-none p-0 m-0`}
-          >
+          <ul className="grid grid-cols-2 gap-3 list-none p-0 m-0">
             {Array.from({
-              length: Math.max(
-                mp.files.length,
-                Math.min(mp.max, Math.max(mp.min, mp.files.length + 1)),
-              ),
+              length: Math.max(mp.min, mp.files.length),
             }).map((_, index) => {
               const url = mp.previewUrls[index];
               return (
@@ -174,6 +170,17 @@ const MultiPersonPage: React.FC = () => {
             })}
           </ul>
 
+          {!isDemoMode && mp.files.length >= mp.min && mp.files.length < mp.max && (
+            <button
+              type="button"
+              className={`${UI_BTN_SECONDARY} self-start`}
+              data-testid="multi-person-add"
+              disabled={mp.loading}
+              onClick={() => inputRef.current?.click()}
+            >
+              {zh ? '新增另一位人物' : 'Add another portrait'}
+            </button>
+          )}
           <input
             ref={replacementRef}
             type="file"
@@ -210,28 +217,8 @@ const MultiPersonPage: React.FC = () => {
             data-testid="multi-person-pose"
           >
             <h2 className="text-base font-semibold theme-ink">
-              {zh ? '2. 姿勢參考' : '2. Pose reference'}
+              {zh ? '2. 姿勢參考（選填）' : '2. Pose reference (optional)'}
             </h2>
-            <label htmlFor="multi-person-pose-select" className="text-base font-semibold theme-ink">
-              {zh ? '雙人姿勢（選填）' : 'Two-person pose (optional)'}
-            </label>
-            <select
-              id="multi-person-pose-select"
-              className="w-full min-w-0 max-w-full min-h-11 rounded-lg border theme-border theme-raised theme-ink px-3"
-              value={mp.poseId}
-              disabled={mp.loading}
-              onChange={(event) => mp.setPoseId(event.target.value)}
-            >
-              <option value="">{zh ? '使用範本安排姿勢' : 'Use template arrangement'}</option>
-              {mp.poseInvalid && (
-                <option value={mp.poseId}>{zh ? '此姿勢無法使用' : 'Pose unavailable'}</option>
-              )}
-              {mp.poseOptions.map((pose) => (
-                <option key={pose.id} value={pose.id}>
-                  {zh ? pose.titleZh : pose.title}
-                </option>
-              ))}
-            </select>
             <TwoPersonPoseBrowser
               poses={mp.poseOptions}
               selectedId={mp.poseId}
@@ -245,12 +232,22 @@ const MultiPersonPage: React.FC = () => {
                   src={publicAssetUrl(mp.selectedPose.image)}
                   alt={zh ? mp.selectedPose.titleZh : mp.selectedPose.title}
                   className="multi-pose-preview"
+                  width={128}
+                  height={128}
+                  loading="lazy"
                 />
-                <p className="text-sm theme-ink-muted">
-                  {zh
-                    ? '照片 1 對應左側人物、照片 2 對應右側；前後重疊時依前、後對應。用箭頭交換順序。'
-                    : 'Photo 1 maps left, photo 2 maps right. For overlapping figures, use front then back. Swap with the arrows.'}
-                </p>
+                <div className="multi-pose-instructions">
+                  <p className="theme-ink font-semibold">
+                    {zh
+                      ? mp.selectedPose.titleZh
+                      : mp.selectedPose.title.replace(/^Two-person pose: /, '')}
+                  </p>
+                  <p className="text-sm theme-ink-muted">
+                    {zh
+                      ? '照片 1 對應左側人物、照片 2 對應右側；前後重疊時依前、後對應。用箭頭交換順序。'
+                      : 'Photo 1 maps left, photo 2 maps right. For overlapping figures, use front then back. Swap with the arrows.'}
+                  </p>
+                </div>
                 <button
                   type="button"
                   className={`${UI_BTN_SECONDARY} multi-pose-clear`}
@@ -262,11 +259,21 @@ const MultiPersonPage: React.FC = () => {
               </div>
             )}
             {mp.poseInvalid && (
-              <p role="alert" className="text-sm text-red-300">
-                {zh
-                  ? '找不到雙人姿勢，請重新選擇或清除。'
-                  : 'Choose another two-person pose or clear this selection.'}
-              </p>
+              <div>
+                <p role="alert" className="text-sm text-red-300">
+                  {zh
+                    ? '找不到雙人姿勢，請重新選擇或清除。'
+                    : 'Choose another two-person pose or clear this selection.'}
+                </p>
+                <button
+                  type="button"
+                  className={UI_BTN_SECONDARY}
+                  disabled={mp.loading}
+                  onClick={() => mp.setPoseId('')}
+                >
+                  {zh ? '清除姿勢' : 'Clear pose'}
+                </button>
+              </div>
             )}
             {mp.selectedPose && mp.files.length > 2 && (
               <p role="alert" className="text-sm text-red-300">
@@ -278,14 +285,6 @@ const MultiPersonPage: React.FC = () => {
           </section>
         )}
 
-        {mp.templateId && !mp.selectedPose && (
-          <ViralTemplateBanner
-            templateId={mp.templateId}
-            hintKey="viral.upload_for_template"
-            testId="viral-template-banner-multiperson"
-          />
-        )}
-
         {!mp.providerOk && (
           <p className="text-sm text-amber-200/90 text-center px-3" role="status">
             {t('multi_person.error_provider')}
@@ -293,12 +292,18 @@ const MultiPersonPage: React.FC = () => {
         )}
 
         <section className="w-full flex flex-col gap-3" data-testid="multi-person-templates">
-          <h2 className="text-base font-semibold theme-ink text-center">
+          <h2 className="text-base font-semibold theme-ink">
             {zh ? '3. 合成風格' : '3. Composition style'}
           </h2>
-          {mp.selectedPose && mp.selectedTemplate && (
+          {mp.selectedTemplate && (
             <div className="multi-selected-style theme-raised theme-border">
-              <img src={publicAssetUrl(mp.selectedTemplate.thumbnail)} alt="" />
+              <img
+                src={publicAssetUrl(mp.selectedTemplate.thumbnail)}
+                alt=""
+                width={64}
+                height={64}
+                loading="lazy"
+              />
               <p className="theme-ink">{t(mp.selectedTemplate.titleKey)}</p>
             </div>
           )}
@@ -353,42 +358,52 @@ const MultiPersonPage: React.FC = () => {
           </details>
         </section>
 
-        <p className="text-sm theme-ink-muted" role="status" data-testid="multi-person-readiness">
-          {mp.loading
-            ? t('multi_person.generating')
-            : mp.poseInvalid
-              ? zh
-                ? '重新選擇或清除無法使用的姿勢。'
-                : 'Choose another pose or clear the unavailable selection.'
-              : mp.selectedPose && mp.files.length > 2
-                ? zh
-                  ? '請保留兩張人物照。'
-                  : 'Keep exactly two portraits.'
-                : mp.files.length < mp.min
-                  ? zh
-                    ? `再上傳 ${mp.min - mp.files.length} 張人物照。`
-                    : `Add ${mp.min - mp.files.length} more portrait${mp.min - mp.files.length === 1 ? '' : 's'}.`
-                  : mp.providerLimitExceeded
-                    ? zh
-                      ? '目前供應商無法同時處理這些參考圖，請更換供應商。'
-                      : 'Choose a provider that supports this number of references.'
-                    : !mp.providerOk
-                      ? t('multi_person.error_provider')
-                      : zh
-                        ? '人物照與風格已備妥，可以生成。'
-                        : 'Portraits and style are ready to generate.'}
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <CostEstimateBadge quantity={1} />
-          <button
-            type="button"
-            data-testid="multi-person-generate"
-            className={UI_BTN_PRIMARY}
-            disabled={!mp.canGenerate}
-            onClick={() => void mp.generate()}
+        <div className="multi-generation-panel">
+          <p
+            className="text-sm theme-ink-muted"
+            role="status"
+            id="multi-person-readiness"
+            data-testid="multi-person-readiness"
           >
-            {mp.loading ? t('multi_person.generating') : t('multi_person.generate')}
-          </button>
+            {mp.loading
+              ? t('multi_person.generating')
+              : mp.poseInvalid
+                ? zh
+                  ? '重新選擇或清除無法使用的姿勢。'
+                  : 'Choose another pose or clear the unavailable selection.'
+                : mp.selectedPose && mp.files.length > 2
+                  ? zh
+                    ? '請保留兩張人物照。'
+                    : 'Keep exactly two portraits.'
+                  : mp.files.length < mp.min
+                    ? zh
+                      ? `再上傳 ${mp.min - mp.files.length} 張人物照。`
+                      : `Add ${mp.min - mp.files.length} more portrait${mp.min - mp.files.length === 1 ? '' : 's'}.`
+                    : mp.providerLimitExceeded
+                      ? zh
+                        ? '目前供應商無法同時處理這些參考圖，請更換供應商。'
+                        : 'Choose a provider that supports this number of references.'
+                      : !mp.providerOk
+                        ? t('multi_person.error_provider')
+                        : !mp.hasApiKey
+                          ? t('multi_person.error_need_key')
+                          : zh
+                            ? '人物照與風格已備妥，可以生成。'
+                            : 'Portraits and style are ready to generate.'}
+          </p>
+          <div className="multi-generation-actions">
+            <CostEstimateBadge quantity={1} />
+            <button
+              type="button"
+              data-testid="multi-person-generate"
+              aria-describedby="multi-person-readiness"
+              className={UI_BTN_PRIMARY}
+              disabled={!mp.canGenerate}
+              onClick={() => void mp.generate()}
+            >
+              {mp.loading ? t('multi_person.generating') : t('multi_person.generate')}
+            </button>
+          </div>
         </div>
 
         {mp.error && (
@@ -463,7 +478,7 @@ const MultiPersonPage: React.FC = () => {
           </section>
         )}
       </div>
-    </div>
+    </section>
   );
 };
 
