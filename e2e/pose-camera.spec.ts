@@ -1,4 +1,5 @@
 import { openWorkspace as command } from './helpers/workspace';
+import { MATERIAL_CLOTHING_COUNT } from './helpers/materials';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { test, expect, type Page } from '@playwright/test';
@@ -69,7 +70,10 @@ for (const theme of ['bloom', 'night', 'newyear']) {
         .getByRole('combobox', { name: 'Material type', exact: true })
         .selectOption('clothing');
       await expect(page.getByTestId('pose-posture-filter')).toHaveCount(0);
-      await expect(page.locator('[data-testid^="basket-add-"]')).toHaveCount(3);
+      await expect(page.locator('[data-testid^="basket-add-"]')).toHaveCount(24);
+      await expect(page.getByRole('status').first()).toHaveText(
+        `${MATERIAL_CLOTHING_COUNT} references · Showing 1–24`,
+      );
     });
   }
 }

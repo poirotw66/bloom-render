@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { openWorkspace } from './helpers/workspace';
 
 const catalogCount = JSON.parse(
@@ -8,6 +8,7 @@ const catalogCount = JSON.parse(
 
 const cards = 'article[data-material-group]';
 test.beforeEach(async ({ page }) => {
+  mkdirSync('output/qa/material-discovery', { recursive: true });
   await page.addInitScript(() => {
     localStorage.setItem('bloom_language', 'en');
   });

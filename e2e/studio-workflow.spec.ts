@@ -12,7 +12,9 @@ test('pose selection groups actions and applies the exact chosen camera and repr
   await page.goto('/try-on');
   await page.getByRole('button', { name: 'Choose pose', exact: true }).click();
   const picker = page.getByRole('dialog', { name: 'Reference library', exact: true });
-  await expect(picker.locator('[data-material-group]')).toHaveCount(6);
+  await expect(picker.locator('[data-material-group]')).toHaveCount(24);
+  // Find the paired study through the same search used by a person; the catalog is paginated.
+  await picker.getByLabel('Search references', { exact: true }).fill('Seated study');
   const seated = picker.locator('[data-material-group="seated-study:seated:eye-level:full-body"]');
   await seated.getByRole('button', { name: 'Back', exact: true }).click();
   await seated.locator('summary').click();

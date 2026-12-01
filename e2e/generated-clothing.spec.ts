@@ -3,6 +3,9 @@ import { expect, test, type Page } from '@playwright/test';
 import { openWorkspace } from './helpers/workspace';
 import JSZip from 'jszip';
 import { MATERIAL_CLOTHING_COUNT } from './helpers/materials';
+const catalog = JSON.parse(
+  readFileSync(new URL('../constants/tryOnMaterials.json', import.meta.url), 'utf8'),
+) as Array<{ id: string; title: string }>;
 
 const SAMPLE = readFileSync(new URL('./fixtures/sample.png', import.meta.url));
 const IDS = [
@@ -38,8 +41,14 @@ test('all twelve generated garments load in the catalog with public original PNG
   await seed(page);
   await page.goto('/materials');
   await page.getByRole('combobox', { name: 'Material type', exact: true }).selectOption('clothing');
-  await expect(page.locator('article[data-material-group]')).toHaveCount(MATERIAL_CLOTHING_COUNT);
+  await expect(page.locator('article[data-material-group]')).toHaveCount(24);
+  await expect(page.getByRole('status').first()).toHaveText(
+    `${MATERIAL_CLOTHING_COUNT} references · Showing 1–24`,
+  );
   for (const id of IDS) {
+    await page
+      .getByLabel('Search materials', { exact: true })
+      .fill(catalog.find((item) => item.id === id)!.title);
     const card = page.locator(`article[data-material-group="${id}"]`);
     const image = card.locator('img').first();
     await image.scrollIntoViewIfNeeded();
@@ -120,6 +129,9 @@ test('batch ZIP exports the selected generated PNG without changing its bytes', 
 }) => {
   await seed(page);
   await page.goto('/materials');
+  await page
+    .getByLabel('Search materials', { exact: true })
+    .fill(catalog.find((item) => item.id === 'beige-trench-coat')!.title);
   await page.getByRole('button', { name: 'Batch selection', exact: true }).click();
   await page.getByTestId('material-batch-toggle-beige-trench-coat').click();
   const download = page.waitForEvent('download');

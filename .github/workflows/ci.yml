@@ -97,3 +97,12 @@ jobs:
         env:
           CI: 'true'
           GITHUB_PAGES: 'false'
+
+      - name: Upload browser failure evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-failures-${{ github.run_id }}-${{ github.job }}
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7

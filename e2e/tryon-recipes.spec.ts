@@ -171,7 +171,7 @@ test('material details can apply a reference and demo stays sample-only', async 
   await page.goto('/materials/white-oxford-shirt');
   await expect(page.getByRole('heading', { name: 'Oxford shirt', exact: true })).toBeVisible();
   await expect(
-    page.getByText('Original BloomRender reference illustration, provided under CC0 1.0.'),
+    page.getByText('Original BloomRender reference, provided under CC0 1.0.'),
   ).toBeVisible();
   await page.getByRole('button', { name: 'Use in try-on', exact: true }).click();
   await openWorkspace(page, 'Reference library');

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   copyFileSync,
+  constants,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -52,7 +53,7 @@ function copyPoseStudy(assetDir: string) {
     ]) {
       const target = path.join(assetDir, relative);
       mkdirSync(path.dirname(target), { recursive: true });
-      copyFileSync(path.resolve('public', relative), target);
+      copyFileSync(path.resolve('public', relative), target, constants.COPYFILE_FICLONE);
     }
   }
 }
@@ -65,7 +66,7 @@ function copyGeneratedClothing(assetDir: string) {
     ]) {
       const target = path.join(assetDir, relative);
       mkdirSync(path.dirname(target), { recursive: true });
-      copyFileSync(path.resolve('public', relative), target);
+      copyFileSync(path.resolve('public', relative), target, constants.COPYFILE_FICLONE);
     }
   }
 }
@@ -109,7 +110,9 @@ afterEach(() =>
   temporary.splice(0).forEach((root) => rmSync(root, { recursive: true, force: true })),
 );
 
-describe('material source and CSP build guard', () => {
+// Integration coverage copies and hashes the complete asset library, including all generated batches.
+// Hosted runner disk throughput varies; keep this bound scoped to these real-file tests.
+describe('material source and CSP build guard', { timeout: 30_000 }, () => {
   it('validates the actual catalog files and reports optional text-only travel scenes', () => {
     const result = checkMaterialSources();
     expect(result.errors).toEqual([]);
@@ -160,7 +163,7 @@ describe('material source and CSP build guard', () => {
     expect(validateGeneratedClothing(root).join('\n')).toContain(
       'image hash differs from manifest',
     );
-    copyGeneratedClothing(path.join(root, 'public'));
+    copyFileSync(path.resolve('public/images/tryon-materials/white-crew-neck-tee.png'), image);
     rmSync(path.join(root, 'public', CLOTHING_GENERATION_MANIFEST));
     expect(validateGeneratedClothing(root).join('\n')).toContain(
       'cannot verify generation provenance',
@@ -177,7 +180,7 @@ describe('material source and CSP build guard', () => {
     expect(validateGeneratedClothing(root).join('\n')).toContain(
       'original PNG hash and verified distribution fidelity are required',
     );
-    copyGeneratedClothing(path.join(root, 'public'));
+    copyFileSync(path.resolve('public', batch.manifest), file);
     const image = path.join(root, 'public', manifest.images[0].image);
     writeFileSync(image, Buffer.concat([readFileSync(image), Buffer.from('tampered')]));
     const errors = validateGeneratedClothing(root).join('\n');
@@ -215,7 +218,7 @@ describe('material source and CSP build guard', () => {
     expect(validateGeneratedClothing(root).join('\n')).toContain(
       'cannot verify generation provenance',
     );
-    copyGeneratedClothing(path.join(root, 'public'));
+    copyFileSync(path.resolve('public/images/tryon-materials/pose-full-single-p061.png'), image);
     rmSync(path.join(root, 'public', REFERENCE_GENERATION_MANIFEST));
     expect(validateGeneratedClothing(root).join('\n')).toContain(REFERENCE_GENERATION_MANIFEST);
     expect(validateGeneratedClothing(root).join('\n')).toContain(

@@ -3,7 +3,7 @@ import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 
-import { MATERIAL_GROUP_COUNT } from './helpers/materials';
+import { MATERIAL_PICKER_GROUP_COUNT } from './helpers/materials';
 
 async function openTryOn(page: Page, theme = 'bloom') {
   await page.addInitScript((selectedTheme) => {
@@ -200,7 +200,13 @@ for (const width of [320, 390, 768, 1024, 1440]) {
     const materialImages = page
       .getByRole('dialog', { name: 'Reference library', exact: true })
       .getByRole('img');
-    await expect(materialImages).toHaveCount(MATERIAL_GROUP_COUNT);
+    await expect(materialImages).toHaveCount(24);
+    await expect(
+      page
+        .getByRole('dialog', { name: 'Reference library', exact: true })
+        .getByRole('status')
+        .first(),
+    ).toHaveText(`${MATERIAL_PICKER_GROUP_COUNT} references · Showing 1–24`);
     for (const image of await materialImages.all()) {
       await image.scrollIntoViewIfNeeded();
       await expect

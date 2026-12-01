@@ -150,7 +150,10 @@ test('malformed material preferences recover without breaking the material libra
   await seed(page);
   await page.addInitScript(() => localStorage.setItem('bloom_material_preferences', '{broken'));
   await page.goto('/materials');
-  await expect(page.locator('[data-testid^="basket-add-"]')).toHaveCount(MATERIAL_GROUP_COUNT);
+  await expect(page.locator('[data-testid^="basket-add-"]')).toHaveCount(24);
+  await expect(page.getByRole('status').first()).toHaveText(
+    `${MATERIAL_GROUP_COUNT} references · Showing 1–24`,
+  );
   await page.getByTestId('favorite-material-white-oxford-shirt').click();
   await expect(page.getByTestId('favorite-material-white-oxford-shirt')).toHaveAttribute(
     'aria-pressed',

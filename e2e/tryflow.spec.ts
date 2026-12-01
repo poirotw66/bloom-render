@@ -60,8 +60,8 @@ test.describe('Viral try-this flow', () => {
     await page.getByTestId('viral-apply-graduation-group').click();
     await expect(page).toHaveURL(/\/multi-person/);
     await expect(page.getByTestId('multi-person-page')).toBeVisible();
-    await expect(page.getByTestId('viral-template-banner-multiperson')).toBeVisible();
-    await expect(page.getByTestId('viral-template-banner-title')).toHaveText('畢業合照');
+    await expect(page.locator('.multi-selected-style')).toHaveText('畢業合照');
+    await page.getByText('選擇合成風格', { exact: true }).click();
     await expect(page.getByTestId('multi-person-template-graduation-group')).toHaveAttribute(
       'aria-pressed',
       'true',

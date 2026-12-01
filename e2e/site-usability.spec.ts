@@ -319,9 +319,10 @@ test.describe('Keyboard file pickers and result controls', () => {
     await page.setViewportSize({ width: 390, height: 900 });
     await prepare(page);
     await page.goto('/couple-group');
-    await page.getByRole('button', { name: 'Upload an Image', exact: true }).focus();
+    const upload = page.getByRole('button', { name: 'Upload an Image', exact: true });
+    await expect(upload).toBeEnabled();
     const first = page.waitForEvent('filechooser');
-    await page.keyboard.press('Enter');
+    await upload.press('Enter');
     await (await first).setFiles({ name: 'person-one.png', mimeType: 'image/png', buffer: SAMPLE });
     await expect(page.getByRole('img', { name: 'Person 1', exact: true })).toBeVisible();
     const second = page.waitForEvent('filechooser');
@@ -342,11 +343,8 @@ for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await prepare(page);
     await page.goto('/multi-person');
-    await expect(
-      page
-        .getByTestId('multi-person-templates')
-        .getByRole('button', { name: 'Selected', exact: true }),
-    ).toBeAttached();
+    await expect(page.locator('.multi-selected-style')).toBeVisible();
+    await expect(page.getByText('Choose composition style', { exact: true })).toBeVisible();
     await expect(page.locator('main h1')).toBeInViewport();
     await expect(page.getByTestId('multi-person-upload')).toBeInViewport();
     expect(await page.evaluate(() => window.scrollY)).toBeLessThanOrEqual(1);
