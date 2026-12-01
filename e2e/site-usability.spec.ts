@@ -46,10 +46,11 @@ for (const theme of ['bloom', 'night', 'newyear']) {
         await prepare(page, theme);
         await page.goto(route);
         await expect(page.locator('main h1').first()).toBeVisible();
-        if (route === '/') {
-          await expect(page.getByTestId('viral-templates')).toBeVisible();
+        if (route === '/') await expect(page.getByTestId('viral-templates')).toBeVisible();
+        // Both routes use the animated upload hero. Wait for its entrance to start
+        // before collecting animations, otherwise axe can sample transitional opacity.
+        if (route === '/' || route === '/edit')
           await expect(page.locator('.home-hero')).toHaveClass(/is-entered/);
-        }
         await page.evaluate(async () => {
           await document.fonts.ready;
           await Promise.all(
