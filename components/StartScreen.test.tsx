@@ -329,7 +329,8 @@ describe('StartScreen text-to-image batches', () => {
     sessionStorage.setItem('bloom_openai_api_key', 'mock-openai-key');
     vi.mocked(runImageGeneration).mockResolvedValue(imageUrl(0));
     const { switchProvider } = await renderGenerate(1);
-    fireEvent.click(screen.getByRole('checkbox'));
+    fireEvent.click(screen.getByRole('button', { name: /^Image settings/ }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Compare two models' }));
     expect(screen.getByRole('button', { name: 'Generate & Compare' })).toBeTruthy();
     await act(async () => switchProvider('openai'));
     fireEvent.click(await screen.findByRole('button', { name: 'Generate Image' }));
@@ -347,7 +348,8 @@ describe('StartScreen text-to-image batches', () => {
       .mockRejectedValueOnce(new Error('error.quota_exceeded'))
       .mockResolvedValueOnce(imageUrl(1));
     await renderGenerate();
-    fireEvent.click(screen.getByRole('checkbox'));
+    fireEvent.click(screen.getByRole('button', { name: /^Image settings/ }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Compare two models' }));
     fireEvent.click(screen.getByRole('button', { name: 'Generate & Compare' }));
     await screen.findByText('Generated 1 of 2 images');
     const calls = vi.mocked(runImageGeneration).mock.calls;
@@ -375,7 +377,8 @@ describe('StartScreen text-to-image batches', () => {
       () => new Promise((resolve) => pending.push(resolve)),
     );
     await renderGenerate();
-    fireEvent.click(screen.getByRole('checkbox'));
+    fireEvent.click(screen.getByRole('button', { name: /^Image settings/ }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Compare two models' }));
     fireEvent.click(screen.getByRole('button', { name: 'Generate & Compare' }));
     await waitFor(() => expect(runImageGeneration).toHaveBeenCalledTimes(2));
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));

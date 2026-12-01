@@ -96,9 +96,6 @@
 .studio-home .home-preview__bar {
   padding-inline: 20px;
 }
-.studio-home .home-preview__hint {
-  display: none;
-}
 .studio-home .home-preview__body {
   grid-template-columns: 1fr;
   grid-template-rows: 52px minmax(0, 1fr);
@@ -182,6 +179,8 @@
   }
   .studio-home .home-hero__content {
     gap: 24px;
+    flex: 1;
+    min-height: 0;
   }
   .studio-home .home-hero__text > .home-eyebrow {
     margin-bottom: 16px;
@@ -219,6 +218,9 @@
     min-height: 0;
     max-height: none;
     border-radius: 12px;
+  }
+  .studio-home .home-preview[data-preview='tryon'] {
+    flex: 0 1 376px;
   }
   .studio-home .home-preview__bar {
     height: 44px;

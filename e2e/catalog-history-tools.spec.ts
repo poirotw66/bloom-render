@@ -293,6 +293,9 @@ for (const theme of ['bloom', 'night', 'newyear']) {
       await setup(page, theme);
       await history(page);
       await page.goto('/materials');
+      if (width <= 390) {
+        await page.getByRole('button', { name: 'Material tools', exact: true }).click();
+      }
       await page.getByRole('button', { name: 'Batch selection', exact: true }).click();
       await page.getByTestId('material-batch-toggle-white-oxford-shirt').click();
       await page.getByRole('searchbox', { name: 'Search materials', exact: true }).focus();
@@ -302,7 +305,7 @@ for (const theme of ['bloom', 'night', 'newyear']) {
         .boundingBox();
       const suggestionsBox = await page.getByTestId('material-search-suggestions').boundingBox();
       expect(suggestionsBox!.y).toBeGreaterThanOrEqual(searchBox!.y + searchBox!.height);
-      expect(searchBox!.width).toBeGreaterThan(250);
+      expect(suggestionsBox!.width).toBeGreaterThan(250);
       await page.screenshot({ path: `test-results/catalog-search-${theme}-${width}.png` });
       await page.goto(`/materials/${POSE}`);
       await page.getByRole('button', { name: 'View image', exact: true }).click();

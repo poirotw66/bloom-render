@@ -102,6 +102,8 @@ export default function MaterialsPage() {
   const [role, setRole] = useState(initial.role);
   const [clothingCategory, setClothingCategory] = useState(initial.clothingCategory);
   const [clothingFacets, setClothingFacets] = useState(initial.clothingFacets);
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const results = useRef<HTMLDivElement>(null);
   const [batchMode, setBatchMode] = useState(false);
   const [batchIds, setBatchIds] = useState<string[]>([]);
   const [batchExporting, setBatchExporting] = useState(false);
@@ -470,7 +472,6 @@ export default function MaterialsPage() {
           <div
             className={`material-browser-toolbar${role === 'clothing' ? ' material-browser-toolbar--clothing' : ''}`}
           >
-            <MaterialCollectionFilters value={collection} onChange={setCollection} />
             <MaterialSearch
               value={query}
               role={role}
@@ -506,128 +507,152 @@ export default function MaterialsPage() {
             )}
           </div>
           {role === 'pose' && <PoseMaterialFilters value={poseFilters} onChange={setPoseFilters} />}
-          <div className="material-batch" data-testid="material-batch-toolbar">
+          <div className="material-browser-tools">
             <button
               type="button"
-              className={UI_BTN_SECONDARY}
-              aria-pressed={batchMode}
-              onClick={() => {
-                setBatchMode(!batchMode);
-                setBatchIds([]);
-              }}
+              className={`material-browser-tools__toggle ${UI_BTN_SECONDARY}`}
+              aria-expanded={toolsOpen}
+              aria-controls="material-tools-panel"
+              onClick={() => setToolsOpen(!toolsOpen)}
             >
-              {batchMode
-                ? zh
-                  ? '完成批次選取'
-                  : 'Done selecting'
-                : zh
-                  ? '批次選取'
-                  : 'Batch selection'}
+              {zh ? '素材工具' : 'Material tools'}
+              {batchMode &&
+                (zh ? ` · 已選 ${batchIds.length} 項` : ` · ${batchIds.length} selected`)}
+              {collection === 'favorites' && (zh ? ' · 只看收藏' : ' · Favorites only')}
+              {collection === 'recent' && (zh ? ' · 最近使用' : ' · Recently used')}
+              <span aria-hidden="true">{toolsOpen ? '▴' : '▾'}</span>
             </button>
-            {batchMode && (
-              <>
-                <span role="status">
-                  {zh ? `已選 ${batchIds.length} 項` : `${batchIds.length} selected`}
-                </span>
+            <div className="material-browser-tools__panel" id="material-tools-panel">
+              <MaterialCollectionFilters value={collection} onChange={setCollection} />
+              <div className="material-batch" data-testid="material-batch-toolbar">
                 <button
                   type="button"
                   className={UI_BTN_SECONDARY}
-                  disabled={!visibleGroups.length}
-                  onClick={() =>
-                    setBatchIds(
-                      selectVisibleMaterials([
-                        ...batchIds,
-                        ...faces
-                          .slice(pagination.start, pagination.end)
-                          .map((material) => material.id),
-                      ]),
-                    )
-                  }
-                >
-                  {zh ? '全選本頁素材' : 'Select visible'}
-                </button>
-                <button
-                  type="button"
-                  className={UI_BTN_SECONDARY}
-                  disabled={!batchIds.length}
-                  onClick={() => setBatchIds([])}
-                >
-                  {zh ? '取消全選' : 'Deselect all'}
-                </button>
-                <button
-                  type="button"
-                  className={UI_BTN_SECONDARY}
-                  disabled={!batchIds.length}
-                  onClick={() => setMaterialFavorites(batchIds, true)}
-                >
-                  {zh ? '加入收藏' : 'Add favorites'}
-                </button>
-                <button
-                  type="button"
-                  className={UI_BTN_SECONDARY}
-                  disabled={!batchIds.length}
-                  onClick={() => setMaterialFavorites(batchIds, false)}
-                >
-                  {zh ? '移除收藏' : 'Remove favorites'}
-                </button>
-                <button
-                  type="button"
-                  className={UI_BTN_PRIMARY}
-                  disabled={!batchIds.length}
+                  aria-pressed={batchMode}
                   onClick={() => {
-                    if (basket.addMaterials(batchIds).ok) setBatchIds([]);
+                    setBatchMode(!batchMode);
+                    setBatchIds([]);
                   }}
                 >
-                  {zh ? '將所選加入素材籃' : 'Add selected to basket'}
-                </button>
-                <button
-                  type="button"
-                  className={UI_BTN_SECONDARY}
-                  disabled={!batchIds.length || batchExporting}
-                  onClick={() => void exportBatch()}
-                >
-                  {batchExporting
+                  {batchMode
                     ? zh
-                      ? '正在打包…'
-                      : 'Preparing ZIP…'
+                      ? '完成批次選取'
+                      : 'Done selecting'
                     : zh
-                      ? '下載所選 ZIP'
-                      : 'Download selected ZIP'}
+                      ? '批次選取'
+                      : 'Batch selection'}
                 </button>
-                <button
-                  type="button"
-                  className={UI_BTN_SECONDARY}
-                  disabled={!batchIds.length}
-                  onClick={() => void copyBatch()}
-                >
-                  {zh ? '複製所選參考摘要' : 'Copy selected brief'}
-                </button>
-              </>
-            )}
+                {batchMode && (
+                  <>
+                    <span role="status">
+                      {zh ? `已選 ${batchIds.length} 項` : `${batchIds.length} selected`}
+                    </span>
+                    <button
+                      type="button"
+                      className={UI_BTN_SECONDARY}
+                      disabled={!visibleGroups.length}
+                      onClick={() =>
+                        setBatchIds(
+                          selectVisibleMaterials([
+                            ...batchIds,
+                            ...faces
+                              .slice(pagination.start, pagination.end)
+                              .map((material) => material.id),
+                          ]),
+                        )
+                      }
+                    >
+                      {zh ? '全選本頁素材' : 'Select visible'}
+                    </button>
+                    <button
+                      type="button"
+                      className={UI_BTN_SECONDARY}
+                      disabled={!batchIds.length}
+                      onClick={() => setBatchIds([])}
+                    >
+                      {zh ? '取消全選' : 'Deselect all'}
+                    </button>
+                    <button
+                      type="button"
+                      className={UI_BTN_SECONDARY}
+                      disabled={!batchIds.length}
+                      onClick={() => setMaterialFavorites(batchIds, true)}
+                    >
+                      {zh ? '加入收藏' : 'Add favorites'}
+                    </button>
+                    <button
+                      type="button"
+                      className={UI_BTN_SECONDARY}
+                      disabled={!batchIds.length}
+                      onClick={() => setMaterialFavorites(batchIds, false)}
+                    >
+                      {zh ? '移除收藏' : 'Remove favorites'}
+                    </button>
+                    <button
+                      type="button"
+                      className={UI_BTN_PRIMARY}
+                      disabled={!batchIds.length}
+                      onClick={() => {
+                        if (basket.addMaterials(batchIds).ok) setBatchIds([]);
+                      }}
+                    >
+                      {zh ? '將所選加入素材籃' : 'Add selected to basket'}
+                    </button>
+                    <button
+                      type="button"
+                      className={UI_BTN_SECONDARY}
+                      disabled={!batchIds.length || batchExporting}
+                      onClick={() => void exportBatch()}
+                    >
+                      {batchExporting
+                        ? zh
+                          ? '正在打包…'
+                          : 'Preparing ZIP…'
+                        : zh
+                          ? '下載所選 ZIP'
+                          : 'Download selected ZIP'}
+                    </button>
+                    <button
+                      type="button"
+                      className={UI_BTN_SECONDARY}
+                      disabled={!batchIds.length}
+                      onClick={() => void copyBatch()}
+                    >
+                      {zh ? '複製所選參考摘要' : 'Copy selected brief'}
+                    </button>
+                  </>
+                )}
+              </div>
+              <p role="status" data-testid="material-batch-feedback">
+                {batchFeedback}
+              </p>
+              {briefFallback && (
+                <label className="material-batch-brief">
+                  {zh ? '所選參考摘要' : 'Selected reference brief'}
+                  <textarea
+                    className={UI_INPUT}
+                    readOnly
+                    value={briefFallback}
+                    data-testid="material-batch-brief"
+                  />
+                </label>
+              )}
+              {batchMode && (
+                <p className="material-browser-count">
+                  {zh
+                    ? '全選只加入本頁素材；其他頁的選取會保留。變更篩選時會移除不符合條件的選取。'
+                    : 'Select visible adds this page. Other pages stay selected; changing filters removes nonmatching selections.'}
+                </p>
+              )}
+            </div>
           </div>
-          <p role="status" data-testid="material-batch-feedback">
-            {batchFeedback}
-          </p>
-          {briefFallback && (
-            <label className="material-batch-brief">
-              {zh ? '所選參考摘要' : 'Selected reference brief'}
-              <textarea
-                className={UI_INPUT}
-                readOnly
-                value={briefFallback}
-                data-testid="material-batch-brief"
-              />
-            </label>
-          )}
-          {batchMode && (
-            <p className="material-browser-count">
-              {zh
-                ? '全選只加入本頁素材；其他頁的選取會保留。變更篩選時會移除不符合條件的選取。'
-                : 'Select visible adds this page. Other pages stay selected; changing filters removes nonmatching selections.'}
-            </p>
-          )}
-          <MaterialPagination {...pagination} total={groups.length} onChange={pagination.setPage} />
-          <div className="material-browser-grid">
+          <MaterialPagination
+            {...pagination}
+            className="material-pagination--top"
+            total={groups.length}
+            onChange={pagination.setPage}
+          />
+          <div className="material-browser-grid" ref={results} tabIndex={-1}>
             {visibleGroups.map((group, index) => (
               <MaterialGroupCard
                 key={group.id}
@@ -710,7 +735,11 @@ export default function MaterialsPage() {
             <MaterialPagination
               {...pagination}
               total={groups.length}
-              onChange={pagination.setPage}
+              onChange={(page) => {
+                pagination.setPage(page);
+                results.current?.focus({ preventScroll: true });
+                results.current?.scrollIntoView({ block: 'start' });
+              }}
             />
           )}
           {items.length === 0 && (

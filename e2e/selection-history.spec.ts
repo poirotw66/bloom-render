@@ -267,6 +267,9 @@ for (const theme of ['bloom', 'night', 'newyear']) {
       await seed(page, theme);
       await seedHistory(page);
       await page.goto('/materials');
+      if (width === 390) {
+        await page.getByRole('button', { name: 'Material tools', exact: true }).click();
+      }
       await page.getByRole('button', { name: 'Batch selection', exact: true }).click();
       await page
         .getByTestId('material-batch-toolbar')

@@ -125,6 +125,7 @@ describe('start-screen routing compatibility', () => {
       { timeout: 10_000 },
     )) as HTMLTextAreaElement;
     fireEvent.change(prompt, { target: { value: 'Retained draft' } });
+    fireEvent.click(screen.getByRole('button', { name: /^Image settings/ }));
     fireEvent.click(screen.getByRole('button', { name: '2' }));
     fireEvent.click(screen.getByRole('checkbox'));
     fireEvent.click(screen.getByRole('button', { name: 'Open upload tab' }));

@@ -60,6 +60,11 @@ test.describe('Homepage first screen', () => {
       const comparison = hero.getByRole('slider');
       if (height < 760) await comparison.scrollIntoViewIfNeeded();
       await expect(comparison).toBeInViewport({ ratio: 1 });
+      if (width === 390 && height === 844) {
+        const result = hero.getByRole('img', { name: 'After', exact: true });
+        await expect(result).toBeInViewport({ ratio: 1 });
+        expect((await result.boundingBox())?.width).toBeGreaterThanOrEqual(250);
+      }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
         true,
       );
@@ -77,6 +82,48 @@ test.describe('Homepage first screen', () => {
     await expect(menu).toBeFocused();
     await expect(menu).toHaveCSS('outline-style', 'solid');
     await expect(menu).toHaveCSS('outline-width', '2px');
+  });
+  test('the default try-on comparison shows both photos and restoration stays available', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const hero = page.locator('#top');
+    const preview = hero.getByTestId('home-editor-preview');
+    const tryOn = preview.getByRole('button', { name: 'Virtual try-on', exact: true });
+    const restore = preview.getByRole('button', { name: 'Restore photo', exact: true });
+
+    await expect(tryOn).toHaveAttribute('aria-pressed', 'true');
+    await expect(preview.getByText('AI-generated person')).toBeVisible();
+    for (const imageName of ['home-tryon-before.webp', 'home-tryon-after.webp']) {
+      await expect(preview.locator(`img[src$="${imageName}"]`)).toHaveJSProperty(
+        'naturalWidth',
+        768,
+      );
+    }
+
+    await restore.click();
+    await expect(restore).toHaveAttribute('aria-pressed', 'true');
+    await expect(tryOn).toHaveAttribute('aria-pressed', 'false');
+    for (const imageName of ['restore-before.webp', 'restore-after.webp']) {
+      await expect(preview.locator(`img[src$="${imageName}"]`)).toHaveJSProperty(
+        'naturalWidth',
+        960,
+      );
+    }
+    await expect(preview.getByRole('slider')).toBeVisible();
+
+    await page.getByTestId('lang-toggle-zh').click();
+    await expect(preview.getByRole('button', { name: '修復老照片' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    const tryOnZh = preview.getByRole('button', { name: '虛擬試衣' });
+    await tryOnZh.click();
+    await expect(tryOnZh).toHaveAttribute('aria-pressed', 'true');
+    await expect(preview.getByText('AI 生成的人物')).toBeVisible();
+    await expect(preview.getByRole('slider')).toHaveAttribute('aria-valuenow', '50');
+    await hero.getByRole('link', { name: '開始換裝創作' }).click();
+    await expect(page).toHaveURL(/\/try-on$/);
   });
   test('comparison supports keyboard and demo opens an editor sample', async ({ page }) => {
     await page.goto('/');

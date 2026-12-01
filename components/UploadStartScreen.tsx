@@ -15,6 +15,23 @@ import { ErrorDisplay } from './ErrorDisplay';
 import '../styles/studio-home.css';
 
 const ViralTemplatesSection = lazy(() => import('./ViralTemplatesSection'));
+const HOME_PREVIEWS = {
+  tryon: {
+    label: 'home.preview_tryon',
+    subtitle: 'home.preview_synthetic_person',
+    icon: '✧',
+    imageStem: 'home-tryon',
+    ratio: 1,
+  },
+  restore: {
+    label: 'home.preview_restore',
+    subtitle: 'home.preview_studio',
+    icon: '◈',
+    imageStem: 'restore',
+    ratio: 4 / 3,
+  },
+};
+
 const Arrow = () => (
   <svg className="m-arrow" viewBox="0 0 16 16" aria-hidden="true">
     <path d="M2 8h11M9 3l5 5-5 5" />
@@ -36,7 +53,8 @@ function HomePage({ onImageSelected }: { onImageSelected: (file: File) => void }
   const { t, language } = useLanguage();
   const settings = useSettings();
   const [dragging, setDragging] = useState(false);
-  const [preview, setPreview] = useState<'editor' | 'restore'>('editor');
+  const [preview, setPreview] = useState<keyof typeof HOME_PREVIEWS>('tryon');
+  const { subtitle, imageStem, ratio } = HOME_PREVIEWS[preview];
   const { input, error, openingSample, pickFile, startEditing } = useHomeUpload(onImageSelected);
   const dropZone = useRef<HTMLElement>(null);
   useHomeDesign();
@@ -143,15 +161,15 @@ function HomePage({ onImageSelected }: { onImageSelected: (file: File) => void }
             </div>
             <div
               className="home-preview hero__window app-frame"
-              data-ui="bloom-editor"
+              data-ui="bloom-before-after"
+              data-preview={preview}
               data-enter-media
               data-testid="home-editor-preview"
             >
               <div className="home-preview__bar">
                 <span className="home-preview__brand">
-                  BloomRender <span>/ {t('home.preview_studio')}</span>
+                  BloomRender <span>/ {t(subtitle)}</span>
                 </span>
-                <span className="home-preview__hint">{t('home.preview_hint')}</span>
               </div>
               <div className="home-preview__body">
                 <div
@@ -160,28 +178,23 @@ function HomePage({ onImageSelected }: { onImageSelected: (file: File) => void }
                   aria-label={t('home.preview_tools')}
                 >
                   <span className="home-eyebrow">{t('home.preview_tools')}</span>
-                  <button
-                    type="button"
-                    aria-pressed={preview === 'editor'}
-                    onClick={() => setPreview('editor')}
-                  >
-                    <span aria-hidden="true">✧</span>
-                    {t('main.tab_retouch')}
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={preview === 'restore'}
-                    onClick={() => setPreview('restore')}
-                  >
-                    <span aria-hidden="true">◈</span>
-                    {t('home.preview_restore')}
-                  </button>
+                  {(Object.keys(HOME_PREVIEWS) as (keyof typeof HOME_PREVIEWS)[]).map((id) => (
+                    <button
+                      key={id}
+                      type="button"
+                      aria-pressed={preview === id}
+                      onClick={() => setPreview(id)}
+                    >
+                      <span aria-hidden="true">{HOME_PREVIEWS[id].icon}</span>
+                      {t(HOME_PREVIEWS[id].label)}
+                    </button>
+                  ))}
                   <p>{t('home.preview_instruction')}</p>
                 </div>
                 <div
                   style={
                     {
-                      '--compare-ratio': preview === 'editor' ? 720 / 403 : 4 / 3,
+                      '--compare-ratio': ratio,
                     } as import('react').CSSProperties
                   }
                   className="home-preview__canvas"
@@ -189,8 +202,8 @@ function HomePage({ onImageSelected }: { onImageSelected: (file: File) => void }
                 >
                   <CompareSlider
                     key={preview}
-                    originalUrl={asset(`examples/${preview}-before.webp`)}
-                    currentUrl={asset(`examples/${preview}-after.webp`)}
+                    originalUrl={asset(`examples/${imageStem}-before.webp`)}
+                    currentUrl={asset(`examples/${imageStem}-after.webp`)}
                     className="home-compare"
                     imageClassName="home-compare__image"
                   />

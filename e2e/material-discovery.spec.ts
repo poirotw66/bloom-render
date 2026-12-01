@@ -153,11 +153,55 @@ test('selected exact depth pose stays selected across picker pages', async ({ pa
   );
 });
 
+test('mobile catalog shows search, type and the first add action before scrolling', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/materials');
+  const first = page.locator(cards).first();
+  const add = first.getByRole('button', { name: 'Add to basket', exact: true });
+  await expect(page.getByRole('searchbox', { name: 'Search materials' })).toBeInViewport({
+    ratio: 1,
+  });
+  await expect(page.getByRole('combobox', { name: 'Material type' })).toBeInViewport({ ratio: 1 });
+  await expect(first.getByRole('heading', { name: 'Oxford shirt' })).toBeInViewport({ ratio: 1 });
+  await expect(first.getByRole('img')).toBeInViewport({ ratio: 1 });
+  await expect(add).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await add.click();
+  await expect(first.getByRole('button', { name: 'Remove from basket' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+
+  const tools = page.getByRole('button', { name: 'Material tools', exact: true });
+  const batch = page.getByRole('button', { name: 'Batch selection', exact: true });
+  await expect(tools).toHaveAttribute('aria-expanded', 'false');
+  await expect(batch).toBeHidden();
+  await tools.press('Enter');
+  await expect(tools).toHaveAttribute('aria-expanded', 'true');
+  await expect(batch).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Favorites only', exact: true })).toBeVisible();
+  await tools.press('Enter');
+
+  const next = page.getByRole('button', { name: 'Next page', exact: true });
+  await expect(next).toHaveCount(1);
+  await expect(next).not.toBeInViewport();
+  await next.click();
+  await expect(page.getByText(/Page 2 of/).filter({ visible: true })).toBeVisible();
+  await expect(first.getByRole('heading')).toBeInViewport({ ratio: 1 });
+  await page.getByRole('button', { name: 'Previous page', exact: true }).click();
+  await expect(first.getByRole('button', { name: 'Remove from basket' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+});
+
 test('mobile facets and page controls fit the viewport', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/materials');
   await page.getByRole('combobox', { name: 'Material type', exact: true }).selectOption('clothing');
-  expect((await page.locator(`${cards} img`).first().boundingBox())!.y).toBeLessThan(660);
+  await expect(page.getByTestId('basket-add-white-oxford-shirt')).toBeInViewport({ ratio: 1 });
   await expect
     .poll(() =>
       page
