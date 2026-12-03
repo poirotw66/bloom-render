@@ -37,6 +37,7 @@ import {
   UI_BTN_SECONDARY,
   UI_CHIP_ACTIVE,
   UI_CHIP_INACTIVE,
+  UI_SELECT,
 } from '../utils/uiClasses';
 
 const CATEGORIES: Array<ViralTemplateCategory | 'all'> = [
@@ -56,11 +57,12 @@ const CATEGORIES: Array<ViralTemplateCategory | 'all'> = [
 
 /** When viewing “all” on desktop grid, collapse to avoid a tall wall. */
 const ALL_PREVIEW_COUNT = 8;
+const GENERATE_PREVIEW_COUNT = 3;
 
 interface ViralTemplatesSectionProps {
   className?: string;
-  presentation?: 'default' | 'home';
-  /** Compact layout for generate / travel feature pages. */
+  presentation?: 'default' | 'home' | 'generate';
+  /** Compact layout for Travel. */
   compact?: boolean;
   /** Optional starting category filter (e.g. Taiwan scenes on Travel). */
   initialCategory?: ViralTemplateCategory | 'all';
@@ -100,6 +102,7 @@ const ViralTemplatesSection: React.FC<ViralTemplatesSectionProps> = ({
           .filter((e) => category === 'all' || e.category === category);
 
   const home = presentation === 'home';
+  const generate = presentation === 'generate';
   const [phone, setPhone] = useState(() => window.matchMedia('(max-width: 639px)').matches);
   useEffect(() => {
     const query = window.matchMedia('(max-width: 639px)');
@@ -107,8 +110,15 @@ const ViralTemplatesSection: React.FC<ViralTemplatesSectionProps> = ({
     query.addEventListener('change', update);
     return () => query.removeEventListener('change', update);
   }, []);
-  const previewCount = home ? (phone ? 3 : 4) : ALL_PREVIEW_COUNT;
-  const collapseAll = !compact && category === 'all' && !showAll && entries.length > previewCount;
+  const previewCount = generate
+    ? GENERATE_PREVIEW_COUNT
+    : home
+      ? phone
+        ? 3
+        : 4
+      : ALL_PREVIEW_COUNT;
+  const collapseAll =
+    !compact && (generate || category === 'all') && !showAll && entries.length > previewCount;
   const visibleEntries = collapseAll ? entries.slice(0, previewCount) : entries;
 
   const onApply = async (id: string) => {
@@ -127,7 +137,7 @@ const ViralTemplatesSection: React.FC<ViralTemplatesSectionProps> = ({
 
   const onCategory = (value: (typeof CATEGORIES)[number]) => {
     setCategory(value);
-    setShowAll(false);
+    if (!generate) setShowAll(false);
     setCopiedId(null);
   };
 
@@ -421,12 +431,14 @@ const ViralTemplatesSection: React.FC<ViralTemplatesSectionProps> = ({
         >
           {t('viral.section_title')}
         </h2>
-        <p className="text-sm sm:text-base theme-ink-muted max-w-2xl leading-relaxed">
-          {t('viral.section_subtitle')}
-        </p>
+        {!generate && (
+          <p className="text-sm sm:text-base theme-ink-muted max-w-2xl leading-relaxed">
+            {t('viral.section_subtitle')}
+          </p>
+        )}
       </div>
 
-      {!compact && (
+      {!compact && !generate && (
         <div className="mb-3 flex flex-wrap gap-2" data-testid="viral-shelves">
           <button
             type="button"
@@ -476,7 +488,7 @@ const ViralTemplatesSection: React.FC<ViralTemplatesSectionProps> = ({
         </div>
       )}
 
-      {!compact && (
+      {!compact && !generate && (
         <div className="mb-3 flex flex-wrap gap-2 items-center" data-testid="viral-extra-actions">
           <button
             type="button"
@@ -525,39 +537,103 @@ const ViralTemplatesSection: React.FC<ViralTemplatesSectionProps> = ({
         </p>
       )}
 
-      <div
-        className="sticky top-0 z-10 -mx-1 px-1 py-2 mb-3 sm:mb-4 flex flex-nowrap gap-2 overflow-x-auto [scrollbar-width:thin] bg-[color:var(--bg-main)]/92 backdrop-blur-sm"
-        role="group"
-        aria-label={t('viral.filter_label')}
-      >
-        {CATEGORIES.map((value) => (
+      {generate ? (
+        <div className="mb-3 flex flex-wrap items-center gap-2">
+          <label className="flex min-w-0 items-center gap-2 text-sm theme-ink">
+            <span className="shrink-0 whitespace-nowrap">{t('home.choose_category')}</span>
+            <select
+              className={`${UI_SELECT} min-h-11 max-w-40 text-sm`}
+              value={category}
+              onChange={(event) => onCategory(event.target.value as typeof category)}
+            >
+              {CATEGORIES.map((value) => (
+                <option key={value} value={value}>
+                  {t(`viral.filter_${value}`)}
+                </option>
+              ))}
+            </select>
+          </label>
           <button
-            key={value}
             type="button"
-            data-testid={`viral-category-${value}`}
-            aria-pressed={category === value}
-            onClick={() => onCategory(value)}
-            className={`shrink-0 ${category === value ? UI_CHIP_ACTIVE : UI_CHIP_INACTIVE}`}
+            className={`${UI_BTN_SECONDARY} min-h-11 text-sm`}
+            data-testid="viral-show-more"
+            aria-expanded={showAll}
+            aria-controls="generate-template-list"
+            onClick={() => setShowAll((value) => !value)}
           >
-            {t(`viral.filter_${value}`)}
+            {t(
+              showAll
+                ? 'viral.generate_show_less'
+                : collapseAll
+                  ? 'viral.generate_show_all'
+                  : 'viral.generate_show_details',
+            )}
           </button>
-        ))}
-      </div>
+        </div>
+      ) : (
+        <div
+          className="sticky top-0 z-10 -mx-1 px-1 py-2 mb-3 sm:mb-4 flex flex-nowrap gap-2 overflow-x-auto [scrollbar-width:thin] bg-[color:var(--bg-main)]/92 backdrop-blur-sm"
+          role="group"
+          aria-label={t('viral.filter_label')}
+        >
+          {CATEGORIES.map((value) => (
+            <button
+              key={value}
+              type="button"
+              data-testid={`viral-category-${value}`}
+              aria-pressed={category === value}
+              onClick={() => onCategory(value)}
+              className={`shrink-0 ${category === value ? UI_CHIP_ACTIVE : UI_CHIP_INACTIVE}`}
+            >
+              {t(`viral.filter_${value}`)}
+            </button>
+          ))}
+        </div>
+      )}
 
       <ul
+        id={generate ? 'generate-template-list' : undefined}
         className={
-          compact
-            ? 'grid gap-3 sm:gap-4 list-none p-0 m-0 grid-cols-1 sm:grid-cols-2'
-            : 'flex gap-3 list-none p-0 m-0 overflow-x-auto snap-x snap-mandatory pb-2 [scrollbar-width:thin] sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible sm:pb-0 sm:gap-4'
+          generate && !showAll
+            ? 'grid grid-cols-3 gap-2 sm:gap-4 list-none p-0 m-0'
+            : compact || generate
+              ? 'grid gap-3 sm:gap-4 list-none p-0 m-0 grid-cols-1 sm:grid-cols-2'
+              : 'flex gap-3 list-none p-0 m-0 overflow-x-auto snap-x snap-mandatory pb-2 [scrollbar-width:thin] sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible sm:pb-0 sm:gap-4'
         }
       >
         {visibleEntries.map((entry, index) => {
+          if (generate && !showAll)
+            return (
+              <li key={entry.id} className="min-w-0">
+                <button
+                  type="button"
+                  data-testid={`viral-apply-${entry.id}`}
+                  disabled={busyId === entry.id}
+                  onClick={() => void onApply(entry.id)}
+                  className="flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-xl border theme-border theme-raised text-left hover:opacity-90 focus:outline-none focus-visible:brand-ring disabled:opacity-60"
+                >
+                  <img
+                    src={publicAssetUrl(entry.thumbnail)}
+                    alt=""
+                    className="w-full aspect-[4/3] max-h-36 object-cover bg-black/30"
+                    loading="lazy"
+                    decoding="async"
+                    width="480"
+                    height="360"
+                  />
+                  <span className="px-2 py-2.5 text-sm font-semibold leading-tight theme-ink [overflow-wrap:anywhere] sm:px-3">
+                    {busyId === entry.id ? t('viral.applying') : t(entry.titleKey)}
+                  </span>
+                </button>
+              </li>
+            );
+
           const inCollage = collageIds.includes(entry.id);
           return (
             <li
               key={entry.id}
               className={
-                compact
+                compact || generate
                   ? 'theme-raised border theme-border rounded-2xl overflow-hidden flex flex-col'
                   : 'theme-raised border theme-border rounded-2xl overflow-hidden flex flex-col min-w-[min(72vw,260px)] snap-start sm:min-w-0'
               }
@@ -566,7 +642,7 @@ const ViralTemplatesSection: React.FC<ViralTemplatesSectionProps> = ({
                 src={publicAssetUrl(entry.thumbnail)}
                 alt={t(entry.thumbnailAltKey)}
                 className="w-full aspect-[4/3] object-cover bg-black/30"
-                loading={index < 4 ? 'eager' : 'lazy'}
+                loading={!generate && index < 4 ? 'eager' : 'lazy'}
                 decoding="async"
               />
               <div className="flex flex-col gap-1.5 p-3.5 sm:p-4 flex-1">
@@ -635,7 +711,7 @@ const ViralTemplatesSection: React.FC<ViralTemplatesSectionProps> = ({
         })}
       </ul>
 
-      {collapseAll && (
+      {!generate && collapseAll && (
         <div className="mt-4 flex justify-center">
           <button
             type="button"

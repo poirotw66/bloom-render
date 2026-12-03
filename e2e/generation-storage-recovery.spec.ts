@@ -127,6 +127,7 @@ test('quota failure retains downloadable images and retries saves without regene
     .getByRole('link', { name: 'Generate Image', exact: true })
     .click();
   await page.getByTestId('generate-prompt').fill('Two red balloons');
+  await page.getByRole('button', { name: /^Image settings/ }).click();
   await page.getByRole('button', { name: '2', exact: true }).click();
   await page.getByRole('button', { name: 'Generate Image', exact: true }).click();
   const notice = page.getByRole('main').getByTestId('history-storage-notice');

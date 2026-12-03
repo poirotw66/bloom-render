@@ -8,6 +8,7 @@ export default function MaterialPagination({
   start,
   end,
   onChange,
+  className,
 }: {
   page: number;
   pages: number;
@@ -15,11 +16,15 @@ export default function MaterialPagination({
   start: number;
   end: number;
   onChange: (page: number) => void;
+  className?: string;
 }) {
   const { language } = useLanguage();
   const zh = language === 'zh-TW';
   return (
-    <nav className="material-pagination" aria-label={zh ? '素材分頁' : 'Material pages'}>
+    <nav
+      className={className ? `material-pagination ${className}` : 'material-pagination'}
+      aria-label={zh ? '素材分頁' : 'Material pages'}
+    >
       <p role="status" className="material-browser-count">
         {zh
           ? `共 ${total} 組，顯示 ${total ? start + 1 : 0}–${end} 組`

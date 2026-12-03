@@ -322,8 +322,7 @@
 .home-preview__brand {
   font-weight: 500;
 }
-.home-preview__brand span,
-.home-preview__hint {
+.home-preview__brand span {
   color: var(--home-muted);
 }
 .home-preview__body {
@@ -865,9 +864,6 @@
   .home-preview__bar {
     height: 44px;
     padding-inline: 16px;
-  }
-  .home-preview__hint {
-    display: none;
   }
   .home-preview__body {
     grid-template-columns: 1fr;

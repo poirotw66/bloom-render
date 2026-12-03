@@ -23,6 +23,7 @@ export const OPENROUTER_KEY_CONSOLE_URL = 'https://openrouter.ai/keys';
 interface ApiKeyNoticeProps {
   className?: string;
   compact?: boolean;
+  inline?: boolean;
   workspace?: boolean;
 }
 
@@ -63,9 +64,13 @@ const btnGetKey: Record<ThemeType, string> = {
     'text-yellow-100 border border-yellow-400/50 hover:bg-red-800/50 focus-visible:ring-yellow-400',
 };
 
+const inlineAction =
+  'min-h-11 cursor-pointer rounded-sm text-sm font-semibold theme-ink underline underline-offset-4 focus-visible:brand-ring';
+
 const ApiKeyNotice: React.FC<ApiKeyNoticeProps> = ({
   className = '',
   compact = true,
+  inline = false,
   workspace = false,
 }) => {
   const { t } = useLanguage();
@@ -94,41 +99,57 @@ const ApiKeyNotice: React.FC<ApiKeyNoticeProps> = ({
     return (
       <aside
         data-testid="api-key-notice"
-        className={`tool-key-notice ${className}`}
+        className={
+          inline
+            ? `flex flex-wrap items-center gap-x-4 gap-y-1 ${className}`
+            : `tool-key-notice ${className}`
+        }
         aria-label={t('apikey.notice_title')}
       >
-        <p>{hint}</p>
-        <div className="tool-key-notice-actions">
+        <p className={inline ? 'text-sm theme-ink-muted' : undefined}>
+          {inline ? t('apikey.generate_notice') : hint}
+        </p>
+        <div className={inline ? 'flex flex-wrap items-center gap-x-3' : 'tool-key-notice-actions'}>
           <button
             type="button"
             data-testid="try-demo-button"
             onClick={() => settings.enableDemoMode()}
-            className={workspace ? UI_BTN_PRIMARY : 'tool-button tool-button-primary'}
+            className={
+              inline ? inlineAction : workspace ? UI_BTN_PRIMARY : 'tool-button tool-button-primary'
+            }
           >
             {t('demo.try_demo')}
           </button>
           <button
             type="button"
             onClick={openSettingsPanel}
-            className={workspace ? UI_BTN_SECONDARY : 'tool-button tool-button-secondary'}
+            className={
+              inline
+                ? inlineAction
+                : workspace
+                  ? UI_BTN_SECONDARY
+                  : 'tool-button tool-button-secondary'
+            }
           >
             {t('apikey.open_settings')}
           </button>
         </div>
-        <details>
-          <summary>{t('settings.provider_section')}</summary>
-          <div className="tool-key-notice-actions">
-            {!isOpenAI && <OpenRouterSignInButton compact />}
-            <a
-              href={getKeyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={workspace ? UI_BTN_SECONDARY : 'tool-button tool-button-secondary'}
-            >
-              {t('apikey.get_key')}
-            </a>
-          </div>
-        </details>
+        {!inline && (
+          <details>
+            <summary>{t('settings.provider_section')}</summary>
+            <div className="tool-key-notice-actions">
+              {!isOpenAI && <OpenRouterSignInButton compact />}
+              <a
+                href={getKeyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={workspace ? UI_BTN_SECONDARY : 'tool-button tool-button-secondary'}
+              >
+                {t('apikey.get_key')}
+              </a>
+            </div>
+          </details>
+        )}
       </aside>
     );
 

@@ -26,6 +26,10 @@ silently presented as successful examples. The UI identifies the person as
 synthetic; applying a case keeps the visitor's uploaded person and does not
 start paid generation. See [the evaluation procedure and results](../../docs/TRYON_EVALUATION.md).
 
+The home slider uses 768 × 768 WebP copies of the full `synthetic-person.png`
+and `spring-layers.png` frames (`home-tryon-before.webp` and
+`home-tryon-after.webp`, respectively).
+
 ## Original screenshot-derived examples
 
 | File                   | Cropped from                 | Shown as                          |

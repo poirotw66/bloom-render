@@ -57,6 +57,7 @@ test('partial generation keeps successful images and retries only the missing hi
   });
   await page.goto('/generate');
   await page.getByTestId('generate-prompt').fill('A red balloon');
+  await page.getByRole('button', { name: /^Image settings/ }).click();
   await page.getByRole('button', { name: '4', exact: true }).click();
   await page.getByRole('button', { name: 'Generate Image', exact: true }).click();
   await expect(page.getByText('Generated 3 of 4 images')).toBeVisible();

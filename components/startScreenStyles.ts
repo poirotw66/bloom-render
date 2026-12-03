@@ -16,7 +16,6 @@ export const themeStyles = {
     inputFocus: 'focus-visible:brand-ring focus:brand-border',
     cardIcon: 'brand-bg-tint brand-border-soft',
     cardIconText: 'brand-text',
-    generateBtn: 'brand-bg-strong hover:opacity-95 focus-visible:brand-ring',
     titleAccent: 'brand-text-soft',
   },
   night: {
@@ -29,7 +28,6 @@ export const themeStyles = {
     inputFocus: 'focus-visible:ring-blue-500 focus:border-blue-500/50',
     cardIcon: 'bg-blue-500/20 border-blue-400/30',
     cardIconText: 'text-cyan-300',
-    generateBtn: 'bg-blue-600 hover:bg-blue-500 focus-visible:ring-blue-500',
     titleAccent: 'text-cyan-300',
   },
   newyear: {
@@ -42,7 +40,6 @@ export const themeStyles = {
     inputFocus: 'focus-visible:ring-red-500 focus:border-red-500/50',
     cardIcon: 'bg-red-500/20 border-red-400/30',
     cardIconText: 'text-amber-300',
-    generateBtn: 'bg-red-600 hover:bg-red-500 focus-visible:ring-red-500',
     titleAccent: 'text-amber-300',
   },
 } as const satisfies Record<ThemeType, Record<string, string>>;

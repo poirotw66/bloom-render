@@ -5,7 +5,7 @@
 
 import React, { Suspense, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { UploadIcon, MagicWandIcon, DownloadIcon, EditIcon } from './icons';
+import { ChevronDownIcon, UploadIcon, MagicWandIcon, DownloadIcon, EditIcon } from './icons';
 import { generateImageFromText } from '../services/geminiService';
 import { buildGeneratePrompt } from '../services/gemini/generate';
 import { TRYON_MATERIALS, type TryOnMaterial } from '../constants/tryOnMaterials';
@@ -24,7 +24,9 @@ import { useGenerationFailures, type IndexedGenerationTask } from '../hooks/useG
 import { useGenerationAttempt } from '../hooks/useGenerationAttempt';
 import { useHistory } from '../hooks/useHistory';
 import { fileFromSourceUrl, useHistoryReplay } from '../hooks/useHistoryReplay';
+import ApiKeyNotice from './ApiKeyNotice';
 import CostEstimateBadge from './CostEstimateBadge';
+import DemoModeBanner from './DemoModeBanner';
 import ResultActions from './ResultActions';
 import ResultImage from './ResultImage';
 import { SUPPORTED_MODELS, MODEL_LABEL_KEYS } from '../constants/models';
@@ -50,7 +52,9 @@ import {
   UI_BTN_PRIMARY,
   UI_BTN_SECONDARY,
   UI_BTN_SUCCESS,
+  UI_CARD,
   UI_FILE_PICKER,
+  UI_INPUT,
   UI_LABEL_HINT,
   UI_PAGE,
   getPageSurface,
@@ -67,7 +71,7 @@ interface CompareSlotResult {
 
 /** Shared shape for the aspect-ratio / image-count segmented controls. */
 const OPTION_BTN =
-  'px-5 py-2.5 rounded-lg text-sm font-medium transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-800 disabled:cursor-not-allowed disabled:opacity-50';
+  'min-h-11 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-800 disabled:cursor-not-allowed disabled:opacity-50';
 
 const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: boolean }> = ({
   onImageSelected,
@@ -97,6 +101,7 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
     () => galleryPreset?.aspectRatio ?? '1:1',
   );
   const [numberOfImages, setNumberOfImages] = useState<number>(() => galleryPreset?.quantity ?? 1);
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   useEffect(() => {
     if (!galleryPreset) return;
@@ -178,6 +183,7 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
       if (typeof opts.numberOfImages === 'number') setNumberOfImages(opts.numberOfImages);
       setReferenceFile(uploaded);
       setMaterialReferences(restored);
+      if (uploaded || restored.length) setSettingsOpen(true);
     };
     void restore()
       .catch((cause: unknown) => {
@@ -215,6 +221,7 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
         if (controller.signal.aborted) return;
         setMaterialReferences(references);
         setBasketReady(true);
+        setSettingsOpen(true);
         setGenerationPrompt((current) =>
           current.trim()
             ? current
@@ -592,6 +599,12 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
   }, [active, generationAttempts, cancelGenerationRun, compareAttempts, cancelComparisonRun]);
 
   if (!active) return null;
+  const referenceCount = materialReferences.length + Number(Boolean(referenceFile));
+  const outputSummary = compareEnabled
+    ? t('start.generate_compare_summary')
+    : t(numberOfImages === 1 ? 'start.generate_count_one' : 'start.generate_count_many', {
+        count: numberOfImages,
+      });
   return (
     <div className={`${UI_PAGE} ${getPageSurface(theme)}`}>
       <div className="flex flex-col items-center gap-8 max-[640px]:gap-3 animate-fade-in">
@@ -796,9 +809,7 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
             )}
           </div>
         ) : (
-          <div
-            className={`flex flex-col items-center gap-6 w-full max-w-4xl animate-fade-in bg-gray-800/40 p-8 md:p-10 rounded-2xl border ${s.borderCard}`}
-          >
+          <div className={`${UI_CARD} animate-fade-in w-full max-w-4xl space-y-4 p-4 sm:p-6`}>
             {viralTemplateId && (
               <ViralTemplateBanner
                 templateId={viralTemplateId}
@@ -806,280 +817,337 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
                 testId="viral-template-banner-generate"
               />
             )}
-            <textarea
-              id="generate-prompt"
-              value={generationPrompt}
-              onChange={(e) => setGenerationPrompt(e.target.value)}
-              placeholder={t('start.prompt_placeholder')}
-              aria-label={t('start.prompt_placeholder')}
-              className={`w-full h-40 md:h-44 bg-gray-900/50 border border-gray-600 rounded-xl p-5 text-gray-100 placeholder-gray-500 focus:outline-none focus-visible:ring-2 resize-none transition-colors duration-200 text-base ${s.inputFocus}`}
-              disabled={busy}
-              data-testid="generate-prompt"
-            />
+            <div className="space-y-2">
+              <label htmlFor="generate-prompt" className="block text-sm font-semibold theme-ink">
+                {t('start.generate_prompt_label')}
+              </label>
+              <textarea
+                id="generate-prompt"
+                value={generationPrompt}
+                onChange={(e) => setGenerationPrompt(e.target.value)}
+                placeholder={t('start.prompt_placeholder')}
+                className={`${UI_INPUT} block min-h-28 resize-y text-base sm:min-h-32`}
+                disabled={busy}
+                rows={4}
+                data-testid="generate-prompt"
+              />
+            </div>
+            <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-4">
+              <button
+                type="button"
+                onClick={compareEnabled ? handleCompareGenerateClick : handleGenerateClick}
+                disabled={anyRunning || !generationPrompt.trim()}
+                aria-busy={busy}
+                className={`${UI_BTN_PRIMARY} min-h-12 w-full sm:w-auto`}
+              >
+                {busy ? (
+                  <>
+                    <BloomFlowerLoader size={24} className="shrink-0" />{' '}
+                    {compareEnabled ? t('start.compare_generating') : t('start.generating')}
+                  </>
+                ) : (
+                  <>
+                    <MagicWandIcon className="w-6 h-6" />{' '}
+                    {compareEnabled
+                      ? t('start.compare_generate_button')
+                      : t('start.generate_button')}
+                  </>
+                )}
+              </button>
+              <CostEstimateBadge
+                quantity={compareEnabled ? 2 : numberOfImages}
+                imageSize="1K"
+                className="theme-ink-muted sm:text-left"
+              />
+            </div>
+            {error && <ErrorDisplay message={error} className="w-full" />}
 
+            {((settings.imageProvider === 'gemini' &&
+              settings.model === 'gemini-nano-banana-2.1') ||
+              (compareEnabled && effectiveCompareModel === 'gemini-nano-banana-2.1')) && (
+              <p className="text-sm theme-ink-muted">{t('start.generate_pro_slow_hint')}</p>
+            )}
+
+            <ApiKeyNotice inline />
+            <div className="rounded-xl border theme-border">
+              <button
+                type="button"
+                className="flex min-h-12 w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left focus:outline-none focus-visible:brand-ring sm:px-4"
+                aria-expanded={settingsOpen}
+                aria-controls="generate-settings"
+                onClick={() => setSettingsOpen((open) => !open)}
+              >
+                <span className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-0.5">
+                  <span className="text-sm font-semibold theme-ink">
+                    {t('start.generate_settings')}
+                  </span>
+                  <span className="text-sm theme-ink-muted">
+                    {aspectRatio} · {outputSummary}
+                    {referenceCount > 0 && (
+                      <>
+                        {' '}
+                        ·{' '}
+                        {t(
+                          referenceCount === 1
+                            ? 'start.generate_reference_one'
+                            : 'start.generate_reference_many',
+                          { count: referenceCount },
+                        )}
+                      </>
+                    )}
+                  </span>
+                </span>
+                <ChevronDownIcon
+                  className={`h-4 w-4 shrink-0 theme-ink-muted ${settingsOpen ? 'rotate-180' : ''}`}
+                />
+              </button>
+              <div id="generate-settings" hidden={!settingsOpen}>
+                <div className="space-y-5 border-t theme-border p-3 sm:p-4">
+                  <div className="w-full flex flex-col lg:flex-row gap-4">
+                    <div className="flex-grow">
+                      <span
+                        id="aspect-ratio-label"
+                        className="block text-left text-sm font-medium theme-ink mb-2"
+                      >
+                        {t('start.aspect_ratio')}
+                      </span>
+                      <div
+                        className="flex flex-wrap gap-2"
+                        role="group"
+                        aria-labelledby="aspect-ratio-label"
+                      >
+                        {(['1:1', '16:9', '9:16', '4:3', '3:4'] as const).map((ratio) => (
+                          <button
+                            key={ratio}
+                            type="button"
+                            onClick={() => setAspectRatio(ratio)}
+                            disabled={busy}
+                            aria-pressed={aspectRatio === ratio}
+                            className={`${OPTION_BTN} ${
+                              aspectRatio === ratio
+                                ? `border  ${s.btnSecondary} text-white`
+                                : 'bg-gray-800 text-gray-300 border border-gray-600 hover:bg-gray-700'
+                            }`}
+                          >
+                            {ratio}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    {!compareEnabled && (
+                      <div className="w-full lg:w-auto">
+                        <span
+                          id="image-count-label"
+                          className="block text-left text-sm font-medium theme-ink mb-2"
+                        >
+                          {t('start.image_count')}
+                        </span>
+                        {/* A segmented control instead of a number field: the range is 1-4,
+                      so there is nothing to type and no invalid state to recover from. */}
+                        <div
+                          className="flex flex-wrap gap-2"
+                          role="group"
+                          aria-labelledby="image-count-label"
+                        >
+                          {[1, 2, 3, 4].map((count) => (
+                            <button
+                              key={count}
+                              type="button"
+                              onClick={() => setNumberOfImages(count)}
+                              disabled={busy}
+                              aria-pressed={numberOfImages === count}
+                              className={`${OPTION_BTN} min-w-[3rem] ${
+                                numberOfImages === count
+                                  ? `border  ${s.btnSecondary} text-white`
+                                  : 'bg-gray-800 text-gray-300 border border-gray-600 hover:bg-gray-700'
+                              }`}
+                            >
+                              {count}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="w-full text-left">
+                    <span className={UI_LABEL_HINT}>{t('start.reference_image_label')}</span>
+                    <p className="text-sm text-gray-400 mb-2">{t('start.reference_image_hint')}</p>
+                    {referenceFile ? (
+                      <div className="flex items-center gap-3">
+                        <div className="w-16 h-16 rounded-xl overflow-hidden border border-gray-600 bg-gray-900 flex-shrink-0">
+                          {referenceUrl && (
+                            <img
+                              src={referenceUrl}
+                              alt={t('start.reference_image_label')}
+                              className="w-full h-full object-cover"
+                            />
+                          )}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setReferenceFile(null)}
+                          disabled={anyRunning}
+                          className="text-sm text-gray-400 hover:text-red-400 transition-colors disabled:opacity-50"
+                        >
+                          {t('start.reference_image_remove')}
+                        </button>
+                      </div>
+                    ) : (
+                      <label
+                        htmlFor="generate-reference-upload"
+                        className={`${UI_FILE_PICKER} focus-within:brand-ring`}
+                      >
+                        <input
+                          id="generate-reference-upload"
+                          type="file"
+                          className="sr-only"
+                          accept="image/*"
+                          disabled={anyRunning}
+                          onChange={handleReferenceFileChange}
+                        />
+                        <UploadIcon className="w-4 h-4" />
+                        {t('start.reference_image_btn')}
+                      </label>
+                    )}
+                  </div>
+
+                  {(referencesLoading || materialReferences.length > 0) && (
+                    <section
+                      className="w-full text-left space-y-3"
+                      aria-label={zh ? '已選參考素材' : 'Selected reference materials'}
+                    >
+                      <h2 className="text-base font-semibold theme-ink">
+                        {zh ? '已選參考素材' : 'Selected reference materials'}
+                      </h2>
+                      {referencesLoading && (
+                        <p role="status" className="text-sm theme-ink-muted">
+                          {zh ? '正在載入參考素材…' : 'Loading reference materials…'}
+                        </p>
+                      )}
+                      <ol className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {materialReferences.map(({ material }, index) => (
+                          <li key={material.id} className="flex items-center gap-3 min-w-0">
+                            <img
+                              src={publicAssetUrl(material.image)}
+                              alt={zh ? material.titleZh : material.title}
+                              className="w-16 h-16 object-contain shrink-0 rounded-lg theme-raised"
+                            />
+                            <div className="min-w-0 flex-1 text-sm">
+                              <p className="theme-ink">
+                                {index + (referenceFile ? 2 : 1)} ·{' '}
+                                {zh ? material.titleZh : material.title}
+                              </p>
+                              <p className="theme-ink-muted">{roleLabels[material.role]}</p>
+                            </div>
+                            <button
+                              type="button"
+                              className={UI_BTN_SECONDARY}
+                              disabled={anyRunning}
+                              onClick={() =>
+                                setMaterialReferences((current) =>
+                                  current.filter(
+                                    (reference) => reference.material.id !== material.id,
+                                  ),
+                                )
+                              }
+                              aria-label={
+                                zh ? `移除${material.titleZh}` : `Remove ${material.title}`
+                              }
+                            >
+                              {zh ? '移除' : 'Remove'}
+                            </button>
+                          </li>
+                        ))}
+                      </ol>
+                      <p className="text-sm theme-ink-muted">
+                        {zh
+                          ? '圖片依顯示順序送出，人物上傳圖會排在最前面。素材籃的原始選擇會保留。'
+                          : 'Images are sent in the displayed order, after your uploaded reference. Your basket selections stay saved.'}
+                      </p>
+                    </section>
+                  )}
+
+                  {/* Opt-in and off by default: a visitor who just wants one image
+                must never silently pay for two API calls. */}
+                  {canCompare && (
+                    <div
+                      className={`w-full rounded-xl border bg-gray-900/30 p-4 text-left ${s.borderCard}`}
+                    >
+                      <div className="flex items-start gap-3">
+                        <input
+                          type="checkbox"
+                          id="compare-models-toggle"
+                          checked={compareEnabled}
+                          onChange={(e) => setCompareEnabled(e.target.checked)}
+                          disabled={anyRunning}
+                          className={`mt-1 w-4 h-4 rounded cursor-pointer bg-gray-800 border-gray-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-800 disabled:cursor-not-allowed disabled:opacity-50 ${s.inputFocus}`}
+                        />
+                        <div className="flex-1 min-w-0">
+                          <label
+                            htmlFor="compare-models-toggle"
+                            className="block text-sm font-bold theme-ink cursor-pointer"
+                          >
+                            {t('start.compare_toggle_label')}
+                          </label>
+                          <p className="text-sm theme-ink-muted mt-1">
+                            {t('start.compare_cost_note')}
+                          </p>
+
+                          {compareEnabled && (
+                            <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+                              <span className="text-gray-400">
+                                {t('start.compare_comparing_label')}
+                              </span>
+                              <span className="px-3 py-1.5 rounded-lg bg-gray-800 border border-gray-600 theme-ink font-medium">
+                                {t(MODEL_LABEL_KEYS[settings.model])}
+                              </span>
+                              <span className="theme-ink-muted" aria-hidden="true">
+                                {t('start.compare_vs')}
+                              </span>
+                              <label htmlFor="compare-second-model" className="sr-only">
+                                {t('start.compare_second_model_label')}
+                              </label>
+                              <select
+                                id="compare-second-model"
+                                value={effectiveCompareModel}
+                                onChange={(e) => setCompareModel(e.target.value as ModelType)}
+                                disabled={anyRunning}
+                                className={`bg-gray-900/50 border border-gray-600 rounded-lg px-3 py-1.5 text-gray-100 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50 ${s.inputFocus}`}
+                              >
+                                {otherModels.map((m) => (
+                                  <option key={m} value={m}>
+                                    {t(MODEL_LABEL_KEYS[m])}
+                                  </option>
+                                ))}
+                              </select>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
             <SavedPromptsBar
               scope="generate"
               value={generationPrompt}
               onApply={setGenerationPrompt}
               disabled={busy}
-              className="w-full -mt-2"
-            />
-
-            <div className="w-full text-left">
-              <span className={UI_LABEL_HINT}>{t('start.reference_image_label')}</span>
-              <p className="text-sm text-gray-400 mb-2">{t('start.reference_image_hint')}</p>
-              {referenceFile ? (
-                <div className="flex items-center gap-3">
-                  <div className="w-16 h-16 rounded-xl overflow-hidden border border-gray-600 bg-gray-900 flex-shrink-0">
-                    {referenceUrl && (
-                      <img
-                        src={referenceUrl}
-                        alt={t('start.reference_image_label')}
-                        className="w-full h-full object-cover"
-                      />
-                    )}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setReferenceFile(null)}
-                    disabled={isGenerating}
-                    className="text-sm text-gray-400 hover:text-red-400 transition-colors disabled:opacity-50"
-                  >
-                    {t('start.reference_image_remove')}
-                  </button>
-                </div>
-              ) : (
-                <label htmlFor="generate-reference-upload" className={UI_FILE_PICKER}>
-                  <input
-                    id="generate-reference-upload"
-                    type="file"
-                    className="hidden"
-                    accept="image/*"
-                    disabled={isGenerating}
-                    onChange={handleReferenceFileChange}
-                  />
-                  <UploadIcon className="w-4 h-4" />
-                  {t('start.reference_image_btn')}
-                </label>
-              )}
-            </div>
-
-            {(referencesLoading || materialReferences.length > 0) && (
-              <section
-                className="w-full text-left space-y-3"
-                aria-label={zh ? '已選參考素材' : 'Selected reference materials'}
-              >
-                <h2 className="text-base font-semibold theme-ink">
-                  {zh ? '已選參考素材' : 'Selected reference materials'}
-                </h2>
-                {referencesLoading && (
-                  <p role="status" className="text-sm theme-ink-muted">
-                    {zh ? '正在載入參考素材…' : 'Loading reference materials…'}
-                  </p>
-                )}
-                <ol className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {materialReferences.map(({ material }, index) => (
-                    <li key={material.id} className="flex items-center gap-3 min-w-0">
-                      <img
-                        src={publicAssetUrl(material.image)}
-                        alt={zh ? material.titleZh : material.title}
-                        className="w-16 h-16 object-contain shrink-0 rounded-lg theme-raised"
-                      />
-                      <div className="min-w-0 flex-1 text-sm">
-                        <p className="theme-ink">
-                          {index + (referenceFile ? 2 : 1)} ·{' '}
-                          {zh ? material.titleZh : material.title}
-                        </p>
-                        <p className="theme-ink-muted">{roleLabels[material.role]}</p>
-                      </div>
-                      <button
-                        type="button"
-                        className={UI_BTN_SECONDARY}
-                        disabled={anyRunning}
-                        onClick={() =>
-                          setMaterialReferences((current) =>
-                            current.filter((reference) => reference.material.id !== material.id),
-                          )
-                        }
-                        aria-label={zh ? `移除${material.titleZh}` : `Remove ${material.title}`}
-                      >
-                        {zh ? '移除' : 'Remove'}
-                      </button>
-                    </li>
-                  ))}
-                </ol>
-                <p className="text-sm theme-ink-muted">
-                  {zh
-                    ? '圖片依顯示順序送出，人物上傳圖會排在最前面。素材籃的原始選擇會保留。'
-                    : 'Images are sent in the displayed order, after your uploaded reference. Your basket selections stay saved.'}
-                </p>
-              </section>
-            )}
-
-            <div className="w-full flex flex-col md:flex-row gap-6">
-              <div className="flex-grow">
-                <span
-                  id="aspect-ratio-label"
-                  className="block text-left text-sm font-medium text-gray-300 mb-3"
-                >
-                  {t('start.aspect_ratio')}
-                </span>
-                <div
-                  className="flex flex-wrap gap-3"
-                  role="group"
-                  aria-labelledby="aspect-ratio-label"
-                >
-                  {(['1:1', '16:9', '9:16', '4:3', '3:4'] as const).map((ratio) => (
-                    <button
-                      key={ratio}
-                      type="button"
-                      onClick={() => setAspectRatio(ratio)}
-                      disabled={busy}
-                      aria-pressed={aspectRatio === ratio}
-                      className={`${OPTION_BTN} ${
-                        aspectRatio === ratio
-                          ? `border  ${s.btnSecondary} text-white`
-                          : 'bg-gray-800 text-gray-300 border border-gray-600 hover:bg-gray-700'
-                      }`}
-                    >
-                      {ratio}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              {!compareEnabled && (
-                <div className="w-full md:w-auto">
-                  <span
-                    id="image-count-label"
-                    className="block text-left text-sm font-medium text-gray-300 mb-3"
-                  >
-                    {t('start.image_count')}
-                  </span>
-                  {/* A segmented control instead of a number field: the range is 1-4,
-                      so there is nothing to type and no invalid state to recover from. */}
-                  <div
-                    className="flex flex-wrap gap-3"
-                    role="group"
-                    aria-labelledby="image-count-label"
-                  >
-                    {[1, 2, 3, 4].map((count) => (
-                      <button
-                        key={count}
-                        type="button"
-                        onClick={() => setNumberOfImages(count)}
-                        disabled={busy}
-                        aria-pressed={numberOfImages === count}
-                        className={`${OPTION_BTN} min-w-[3rem] ${
-                          numberOfImages === count
-                            ? `border  ${s.btnSecondary} text-white`
-                            : 'bg-gray-800 text-gray-300 border border-gray-600 hover:bg-gray-700'
-                        }`}
-                      >
-                        {count}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Opt-in and off by default: a visitor who just wants one image
-                must never silently pay for two API calls. */}
-            {canCompare && (
-              <div
-                className={`w-full rounded-xl border bg-gray-900/30 p-4 text-left ${s.borderCard}`}
-              >
-                <div className="flex items-start gap-3">
-                  <input
-                    type="checkbox"
-                    id="compare-models-toggle"
-                    checked={compareEnabled}
-                    onChange={(e) => setCompareEnabled(e.target.checked)}
-                    disabled={anyRunning}
-                    className={`mt-1 w-4 h-4 rounded cursor-pointer bg-gray-800 border-gray-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-800 disabled:cursor-not-allowed disabled:opacity-50 ${s.inputFocus}`}
-                  />
-                  <div className="flex-1 min-w-0">
-                    <label
-                      htmlFor="compare-models-toggle"
-                      className="block text-sm font-bold text-gray-200 cursor-pointer"
-                    >
-                      {t('start.compare_toggle_label')}
-                    </label>
-                    <p className="text-sm text-gray-300 mt-1">{t('start.compare_cost_note')}</p>
-
-                    {compareEnabled && (
-                      <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-                        <span className="text-gray-400">{t('start.compare_comparing_label')}</span>
-                        <span className="px-3 py-1.5 rounded-lg bg-gray-800 border border-gray-600 text-gray-200 font-medium">
-                          {t(MODEL_LABEL_KEYS[settings.model])}
-                        </span>
-                        <span className="text-gray-500" aria-hidden="true">
-                          {t('start.compare_vs')}
-                        </span>
-                        <label htmlFor="compare-second-model" className="sr-only">
-                          {t('start.compare_second_model_label')}
-                        </label>
-                        <select
-                          id="compare-second-model"
-                          value={effectiveCompareModel}
-                          onChange={(e) => setCompareModel(e.target.value as ModelType)}
-                          disabled={anyRunning}
-                          className={`bg-gray-900/50 border border-gray-600 rounded-lg px-3 py-1.5 text-gray-100 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50 ${s.inputFocus}`}
-                        >
-                          {otherModels.map((m) => (
-                            <option key={m} value={m}>
-                              {t(MODEL_LABEL_KEYS[m])}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {error && <ErrorDisplay message={error} className="mt-2" />}
-
-            {((settings.imageProvider === 'gemini' &&
-              settings.model === 'gemini-nano-banana-2.1') ||
-              (compareEnabled && effectiveCompareModel === 'gemini-nano-banana-2.1')) && (
-              <p className="text-sm text-gray-300">{t('start.generate_pro_slow_hint')}</p>
-            )}
-
-            <button
-              type="button"
-              onClick={compareEnabled ? handleCompareGenerateClick : handleGenerateClick}
-              disabled={anyRunning || !generationPrompt.trim()}
-              aria-busy={busy}
-              className={`w-full mt-2 text-white font-bold py-5 px-8 rounded-xl text-base transition-colors duration-200 ease-in-out hover:-translate-y-px active:scale-95 active: disabled:brand-bg disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-800 ${s.generateBtn}`}
-            >
-              {busy ? (
-                <>
-                  <BloomFlowerLoader size={24} className="shrink-0" />{' '}
-                  {compareEnabled ? t('start.compare_generating') : t('start.generating')}
-                </>
-              ) : (
-                <>
-                  <MagicWandIcon className="w-6 h-6" />{' '}
-                  {compareEnabled ? t('start.compare_generate_button') : t('start.generate_button')}
-                </>
-              )}
-            </button>
-            <CostEstimateBadge
-              quantity={compareEnabled ? 2 : numberOfImages}
-              imageSize="1K"
-              className="mt-1"
+              className="w-full"
             />
           </div>
         )}
+
+        <DemoModeBanner />
 
         {generatedImages.length === 0 &&
           !isGenerating &&
           !(compareEnabled && (compareRun.isRunning || compareResults.length > 0)) && (
             <>
               <Suspense fallback={null}>
-                <ViralTemplatesSection className="mt-6" compact />
+                <ViralTemplatesSection className="max-w-4xl" presentation="generate" />
               </Suspense>
               <ExampleShowcase feature="generate" />
             </>

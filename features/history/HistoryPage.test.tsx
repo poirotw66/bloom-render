@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import React from 'react';
+import { MemoryRouter } from 'react-router-dom';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import HistoryPage from './HistoryPage';
@@ -39,6 +40,32 @@ beforeEach(() => {
   vi.mocked(downloadBatchWithZipFallback).mockReset().mockResolvedValue(undefined);
 });
 afterEach(cleanup);
+
+describe('history empty states', () => {
+  it('links to image generation before any history exists', () => {
+    state.history = [];
+    render(
+      <MemoryRouter>
+        <HistoryPage onImageSelected={vi.fn()} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('link', { name: 'history.create_first' }).getAttribute('href')).toBe(
+      '/generate',
+    );
+    expect(screen.queryByRole('searchbox')).toBeNull();
+    expect(screen.queryByText('history.filter_all')).toBeNull();
+  });
+
+  it('restores all results when both the search and type filters are cleared', () => {
+    render(<HistoryPage onImageSelected={vi.fn()} />);
+    fireEvent.click(screen.getByRole('button', { name: 'history.type.tryon' }));
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'missing' } });
+    expect(screen.getByText('history.no_results')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'history.clear_filters' }));
+    expect(screen.getByRole('searchbox')).toHaveProperty('value', '');
+    expect(screen.getAllByRole('article')).toHaveLength(2);
+  });
+});
 
 describe('history recipe export', () => {
   it('exports and downloads only selected visible records, pruning hidden selections', async () => {
