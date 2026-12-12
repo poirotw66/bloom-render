@@ -16,6 +16,11 @@ import { usePortrait } from './usePortrait';
 
 const addToHistory = vi.fn().mockResolvedValue('history-id');
 
+// jsdom cannot decode the fake image fixture.
+vi.mock('../../utils/imageValidation', () => ({
+  validateImageUploadMessage: vi.fn(async () => null),
+}));
+
 vi.mock('../../hooks/useHistory', () => ({
   useHistory: () => ({
     history: [],
@@ -62,7 +67,7 @@ describe('usePortrait handlePortraitGenerate', () => {
     generateProfessionalPortrait.mockResolvedValue('data:image/png;base64,portrait');
     const { result } = renderHook(() => usePortrait(), { wrapper });
 
-    act(() => {
+    await act(async () => {
       result.current.handleDrop({
         preventDefault: () => undefined,
         dataTransfer: { files: [samplePhoto()] },
@@ -89,7 +94,7 @@ describe('usePortrait handlePortraitGenerate', () => {
     generateProfessionalPortrait.mockRejectedValue(new Error('error.api_key_missing'));
     const { result } = renderHook(() => usePortrait(), { wrapper });
 
-    act(() => {
+    await act(async () => {
       result.current.handleDrop({
         preventDefault: () => undefined,
         dataTransfer: { files: [samplePhoto()] },
@@ -112,7 +117,7 @@ describe('usePortrait handlePortraitGenerate', () => {
       .mockImplementationOnce(() => new Promise((resolve) => (finishOld = resolve)))
       .mockImplementationOnce(() => new Promise((resolve) => (finishNew = resolve)));
     const { result } = renderHook(() => usePortrait(), { wrapper });
-    act(() =>
+    await act(async () =>
       result.current.handleDrop({
         preventDefault() {},
         dataTransfer: { files: [samplePhoto()] },
@@ -152,7 +157,7 @@ describe('usePortrait handlePortraitGenerate', () => {
       () => new Promise((resolve) => (finish = resolve)),
     );
     const { result, unmount } = renderHook(() => usePortrait(), { wrapper });
-    act(() =>
+    await act(async () =>
       result.current.handleDrop({
         preventDefault() {},
         dataTransfer: { files: [samplePhoto()] },

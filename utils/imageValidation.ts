@@ -43,7 +43,16 @@ function loadImageDimensions(file: File): Promise<{ width: number; height: numbe
   });
 }
 
-export async function validateImage(file: File): Promise<ImageValidationResult> {
+// Files are immutable. Reuse the decode across upload, batch slots and retries.
+const checks = new WeakMap<File, Promise<ImageValidationResult>>();
+export function validateImage(file: File): Promise<ImageValidationResult> {
+  const existing = checks.get(file);
+  if (existing) return existing;
+  const check = inspectImage(file);
+  checks.set(file, check);
+  return check;
+}
+async function inspectImage(file: File): Promise<ImageValidationResult> {
   const result: ImageValidationResult = {
     valid: true,
     errors: [],

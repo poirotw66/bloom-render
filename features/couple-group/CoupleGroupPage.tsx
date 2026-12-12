@@ -119,7 +119,7 @@ const CoupleGroupPage: React.FC<CoupleGroupPageProps> = ({ onImageSelected }) =>
               files={coupleGroup.files}
               previewUrls={coupleGroup.previewUrls}
               error={coupleGroup.error}
-              loading={coupleGroup.loading}
+              loading={coupleGroup.loading || coupleGroup.validating}
               isDraggingOver={coupleGroup.isDraggingOver}
               onFileChange={coupleGroup.handleFileChange}
               onGenerate={coupleGroup.handleGenerate}

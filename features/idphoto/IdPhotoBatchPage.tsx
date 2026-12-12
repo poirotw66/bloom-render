@@ -5,6 +5,7 @@
  * Batch ID photo generation page.
  */
 
+import { useImageBatchInput } from '../../hooks/useImageInput';
 import React, { useState, useCallback, useEffect } from 'react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useSettings } from '../../contexts/SettingsContext';
@@ -80,11 +81,16 @@ const IdPhotoBatchPage: React.FC<IdPhotoBatchPageProps> = ({ onImageSelected }) 
     };
   }, [files]);
 
-  const handleFileChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const selectedFiles = Array.from(e.target.files || []);
-    setFiles((prev) => [...prev, ...selectedFiles].slice(0, 10));
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const { add, validating } = useImageBatchInput(setUploadError, settings.isDemoMode);
+  const selectFiles = (files: FileList | null) =>
+    add(Array.from(files ?? []).slice(0, 10), (valid) =>
+      setFiles((prev) => [...prev, ...valid].slice(0, 10)),
+    );
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    selectFiles(e.target.files);
     e.target.value = '';
-  }, []);
+  };
 
   const removeFile = useCallback((index: number) => {
     setFiles((prev) => prev.filter((_, i) => i !== index));
@@ -99,14 +105,11 @@ const IdPhotoBatchPage: React.FC<IdPhotoBatchPageProps> = ({ onImageSelected }) 
     setIsDraggingOver(false);
   }, []);
 
-  const handleDrop = useCallback((e: React.DragEvent) => {
+  const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
     setIsDraggingOver(false);
-    const droppedFiles = Array.from(e.dataTransfer.files).filter((file) =>
-      file.type.startsWith('image/'),
-    );
-    setFiles((prev) => [...prev, ...droppedFiles].slice(0, 10));
-  }, []);
+    selectFiles(e.dataTransfer.files);
+  };
 
   const handleBatchGenerate = useCallback(async () => {
     if (files.length === 0) return;
@@ -234,8 +237,8 @@ const IdPhotoBatchPage: React.FC<IdPhotoBatchPageProps> = ({ onImageSelected }) 
             <BatchUploadSection
               files={files}
               previewUrls={previewUrls}
-              error={null}
-              loading={batch.isProcessing}
+              error={uploadError}
+              loading={batch.isProcessing || validating}
               isDraggingOver={isDraggingOver}
               onFileChange={handleFileChange}
               onGenerate={handleBatchGenerate}

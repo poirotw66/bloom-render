@@ -50,6 +50,7 @@ export default function TryOnPage({ onImageSelected }: TryOnPageProps) {
   const formDisabled =
     tryOn.isRunning ||
     tryOn.loading ||
+    tryOn.validating ||
     tryOn.materialLoading ||
     tryOn.draftStatus === 'loading' ||
     clearingDraft;
@@ -123,7 +124,7 @@ export default function TryOnPage({ onImageSelected }: TryOnPageProps) {
       referencePreviewUrls={tryOn.referencePreviewUrls}
       onKeepBackgroundChange={tryOn.setKeepBackground}
       onKeepPoseChange={tryOn.setKeepPose}
-      onReferenceChange={tryOn.setReference}
+      onReferenceChange={tryOn.handleReferenceChange}
       onChoosePose={() => openMaterials('pose')}
       disabled={formDisabled || isDemoMode}
     />

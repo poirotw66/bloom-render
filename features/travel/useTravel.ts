@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: MIT
  */
 
+import { useImageBatchInput } from '../../hooks/useImageInput';
+import { useTaskActivity } from '../../hooks/useTaskActivity';
 import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
 import * as React from 'react';
 import { generateTravelPhoto, generateOptimizedPrompt } from '../../services/geminiService';
@@ -85,7 +87,7 @@ async function urlToFile(
 export function useTravel() {
   const { t } = useLanguage();
   const settings = useSettings();
-  const { addToHistory } = useHistory();
+  const { addToHistory } = useHistory({ writeOnly: true });
   const run = useGenerationFailures();
   const attempts = useGenerationAttempt();
   const cancelRun = run.cancel;
@@ -239,23 +241,27 @@ export function useTravel() {
     return scene?.prompt ?? customSceneText.trim();
   }, [selectedSceneId, customSceneText, travelScenes]);
 
-  const handleFileChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      const selectedFiles = Array.from(e.target.files || []);
-      if (selectedFiles.length > 0) {
-        if (isGroupMode) {
-          setFiles((prev) => [...prev, ...selectedFiles].slice(0, 4));
-        } else {
-          setFiles([selectedFiles[0]]);
-        }
-        setResult(null);
-        setResults([]);
-        setError(null);
+  const setFilesFromDrop = useCallback(
+    (incoming: File[]) => {
+      if (isGroupMode) {
+        setFiles((prev) => [...prev, ...incoming].slice(0, 4));
+      } else {
+        setFiles([incoming[0]]);
       }
-      e.target.value = '';
+      setResult(null);
+      setResults([]);
+      setError(null);
     },
     [isGroupMode],
   );
+
+  const { add, validating } = useImageBatchInput(setError, isGroupMode);
+  const selectFiles = (files: FileList | null) =>
+    add(Array.from(files ?? []).slice(0, isGroupMode ? 4 : 1), setFilesFromDrop);
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    selectFiles(event.target.files);
+    event.target.value = '';
+  };
 
   const removeFile = useCallback((index: number) => {
     setFiles((prev) => prev.filter((_, i) => i !== index));
@@ -432,9 +438,9 @@ export function useTravel() {
           sceneReferenceImage,
           settings: settings.toServiceSettings(signal),
         })
-          .then((url) => {
+          .then(async (url) => {
             if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
-            addToHistory(
+            await addToHistory(
               'travel',
               url,
               buildHistoryOptions('travel', settings, {
@@ -629,20 +635,6 @@ export function useTravel() {
     }
   }, [attempts, run, t]);
 
-  const setFilesFromDrop = useCallback(
-    (incoming: File[]) => {
-      if (isGroupMode) {
-        setFiles((prev) => [...prev, ...incoming].slice(0, 4));
-      } else {
-        setFiles([incoming[0]]);
-      }
-      setResult(null);
-      setResults([]);
-      setError(null);
-    },
-    [isGroupMode],
-  );
-
   const handleDragOver = useCallback((e: React.DragEvent) => {
     e.preventDefault();
     setIsDraggingOver(true);
@@ -650,21 +642,16 @@ export function useTravel() {
 
   const handleDragLeave = useCallback(() => setIsDraggingOver(false), []);
 
-  const handleDrop = useCallback(
-    (e: React.DragEvent) => {
-      e.preventDefault();
-      setIsDraggingOver(false);
-      const incomingFiles = Array.from(e.dataTransfer.files).filter((f) =>
-        (f as File).type.startsWith('image/'),
-      ) as File[];
-      if (incomingFiles.length > 0) {
-        setFilesFromDrop(incomingFiles);
-      }
-    },
-    [setFilesFromDrop],
-  );
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDraggingOver(false);
+    selectFiles(e.dataTransfer.files);
+  };
+
+  useTaskActivity('history.type.travel', run, cancelGeneration, handleRetryFailed);
 
   return {
+    validating,
     files,
     isGroupMode,
     setIsGroupMode,

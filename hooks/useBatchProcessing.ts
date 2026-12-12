@@ -5,6 +5,7 @@
  * Hook for cancellable batch processing with bounded concurrency.
  */
 
+import { trackControlledTask } from './useTaskActivity';
 import { useState, useCallback, useEffect, useRef } from 'react';
 import type { ServiceSettings } from '../services/gemini/shared';
 import { buildHistoryOptions } from '../utils/historyOptions';
@@ -35,7 +36,7 @@ type BatchRun<TFile> = {
 };
 
 export function useBatchProcessing<TFile = File, TOptions = unknown>() {
-  const { addToHistory } = useHistory();
+  const { addToHistory } = useHistory({ writeOnly: true });
   const activeRun = useRef<BatchRun<TFile> | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [cancelled, setCancelled] = useState(false);
@@ -65,6 +66,7 @@ export function useBatchProcessing<TFile = File, TOptions = unknown>() {
       if (activeRun.current?.promise) return activeRun.current.promise;
       const run: BatchRun<TFile> = { controller: new AbortController(), promise: null };
       activeRun.current = run;
+      const job = trackControlledTask('batch.title', files.length, run.controller.signal, cancel);
       const isCurrent = () => activeRun.current === run && !run.controller.signal.aborted;
       const allResults: BatchItem<TFile>[] = [];
       const allErrors: BatchError<TFile>[] = [];
@@ -109,6 +111,7 @@ export function useBatchProcessing<TFile = File, TOptions = unknown>() {
           // Providers may finish even after a client abort. Ignore stale results.
           if (!isCurrent()) return;
           allResults.push({ file, result, index });
+          job.update(allResults.length);
           allResults.sort((a, b) => a.index - b.index);
           setResults([...allResults]);
           if (options.historyType) {
@@ -144,6 +147,7 @@ export function useBatchProcessing<TFile = File, TOptions = unknown>() {
           if (finished) {
             activeRun.current = null;
             setIsProcessing(false);
+            job.finish(allResults.length);
             options.onComplete?.(allResults);
           }
           return { results: allResults, errors: allErrors, cancelled: !finished };

@@ -63,8 +63,31 @@ describe('OpenAI provider integration', () => {
     expect(googleConstructor).not.toHaveBeenCalled();
   });
 
+  it('rejects invalid inputs before calling the provider', async () => {
+    const fetch = mockImages();
+    await expect(
+      runImageGeneration({
+        prompt: 'test',
+        settings,
+        images: [new File([], 'empty.png', { type: 'image/png' })],
+      }),
+    ).rejects.toThrow('validation.error_file_empty');
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
   it('routes editor references to OpenAI edits without calling Gemini', async () => {
     const fetch = mockImages();
+    vi.stubGlobal(
+      'Image',
+      class {
+        naturalWidth = 512;
+        naturalHeight = 512;
+        onload?: () => void;
+        set src(_url: string) {
+          queueMicrotask(() => this.onload?.());
+        }
+      },
+    );
     const original = new File([Uint8Array.from(atob(png), (c) => c.charCodeAt(0))], 'person.png', {
       type: 'image/png',
     });

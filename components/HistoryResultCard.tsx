@@ -5,6 +5,7 @@
  * Shared history entry card: compare, share/download, edit, generate again.
  */
 
+import ContinueWithImage from './ContinueWithImage';
 import React, { useState } from 'react';
 import { flushSync } from 'react-dom';
 import HistoryResultViewer from './HistoryResultViewer';
@@ -135,6 +136,7 @@ const HistoryResultCard: React.FC<HistoryResultCardProps> = ({
             fileBaseName={`${item.type}-${index + 1}`}
           />
 
+          <ContinueWithImage image={item.blob} afterNavigate={onAfterNavigate} />
           <div className={`flex gap-2 ${compact ? '' : 'flex-wrap'}`}>
             {onEdit && (
               <button

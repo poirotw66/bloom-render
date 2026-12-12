@@ -5,7 +5,8 @@
  * One photo → 4–6 viral styles → labeled collage PNG.
  */
 
-import React, { useRef } from 'react';
+import { useImageInput } from '../../hooks/useImageInput';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import ApiKeyNotice from '../../components/ApiKeyNotice';
 import CostEstimateBadge from '../../components/CostEstimateBadge';
@@ -39,6 +40,8 @@ const StyleCollagePage: React.FC = () => {
   const { theme } = useTheme();
   const { isDemoMode } = useSettings();
   const collage = useStyleCollage();
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const { select, validating } = useImageInput(collage.onFileChange, setUploadError);
   const inputRef = useRef<HTMLInputElement>(null);
 
   return (
@@ -99,8 +102,7 @@ const StyleCollagePage: React.FC = () => {
             disabled={collage.loading}
             data-testid="style-collage-file"
             onChange={(e) => {
-              const file = e.target.files?.[0] ?? null;
-              collage.onFileChange(file);
+              void select(e.target.files?.[0]);
               e.target.value = '';
             }}
           />
@@ -239,7 +241,7 @@ const StyleCollagePage: React.FC = () => {
               type="button"
               data-testid="style-collage-generate"
               className={UI_BTN_PRIMARY}
-              disabled={!collage.canGenerate}
+              disabled={!collage.canGenerate || validating}
               onClick={() => void collage.generateAll()}
             >
               {collage.loading ? t('style_collage.generating') : t('style_collage.generate')}
@@ -247,9 +249,9 @@ const StyleCollagePage: React.FC = () => {
           </div>
         </section>
 
-        {collage.error && (
+        {(uploadError || collage.error) && (
           <p className="text-sm text-red-300 text-center" role="alert">
-            {collage.error}
+            {uploadError || collage.error}
           </p>
         )}
 

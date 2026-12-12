@@ -6,6 +6,7 @@
  */
 
 import React from 'react';
+import ContinueWithImage from '../../components/ContinueWithImage';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useDisplayResult } from '../../hooks/useDisplayResult';
 import { RefreshIcon, EditIcon } from '../../components/icons';
@@ -45,6 +46,7 @@ const TryOnResult: React.FC<TryOnResultProps> = ({
           imageClassName="max-w-full max-h-[420px] w-auto h-auto object-contain"
         />
       </div>
+      <ContinueWithImage image={displayResult} />
       <ResultActions
         result={displayResult}
         originalUrl={originalUrl}

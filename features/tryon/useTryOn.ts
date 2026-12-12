@@ -1,3 +1,6 @@
+import { useTryOnUploads } from './useTryOnUploads';
+import { useTaskActivity } from '../../hooks/useTaskActivity';
+import { useToolImage } from '../../hooks/useToolImage';
 import {
   captureSelection,
   restoreSelection,
@@ -160,7 +163,7 @@ export function useTryOn() {
   const navigate = useNavigate();
   const latestLocation = useRef(location);
   latestLocation.current = location;
-  const { addToHistory } = useHistory();
+  const { addToHistory } = useHistory({ writeOnly: true });
   const run = useGenerationFailures();
   const resetRun = run.reset;
   const cancelRun = run.cancel;
@@ -177,7 +180,7 @@ export function useTryOn() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
-  const [isDraggingOver, setIsDraggingOver] = useState(false);
+
   const [clearedSelection, setClearedSelection] = useState<SelectionSnapshot<
     ReferenceFile,
     TryOnOptionalReferenceRole
@@ -459,6 +462,7 @@ export function useTryOn() {
       });
   });
 
+  useToolImage(setPerson, draftReady && !settings.isDemoMode);
   const routeState = location.state as {
     tryOnRecipe?: unknown;
     fromMaterialBasket?: boolean;
@@ -811,9 +815,9 @@ export function useTryOn() {
       );
       const clothing = current.clothing.map((ref) => ref.file);
       const prepared = prepareTryOnRequest(current.person!, clothing, options);
-      return generateVirtualTryOn(current.person!, clothing, options).then((dataUrl) => {
+      return generateVirtualTryOn(current.person!, clothing, options).then(async (dataUrl) => {
         if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
-        void addToHistory(
+        await addToHistory(
           'tryon',
           dataUrl,
           buildHistoryOptions('tryon', snapshot.metadata, {
@@ -833,7 +837,16 @@ export function useTryOn() {
     [addToHistory],
   );
 
+  const uploads = useTryOnUploads(
+    settings.isDemoMode,
+    setPerson,
+    addClothing,
+    setReference,
+    setError,
+  );
+  const { validating } = uploads;
   const handleGenerate = useCallback(async () => {
+    if (validating) return;
     if (!inputs.person) {
       setError(t('tryon.error_no_person'));
       return;
@@ -874,7 +887,7 @@ export function useTryOn() {
     try {
       let completed = 0;
       const outcome = await run.runBatch(total, (index, signal) =>
-        generateOne(snapshot, index, total, signal).then((dataUrl) => {
+        generateOne(snapshot, index, total, signal).then(async (dataUrl) => {
           if (signal.aborted || !attempt.isCurrent())
             throw new DOMException('Aborted', 'AbortError');
           completed += 1;
@@ -900,7 +913,7 @@ export function useTryOn() {
       }
       attempts.finish(attempt);
     }
-  }, [inputs, materialLoading, settings, attempts, run, resetRun, generateOne, t]);
+  }, [inputs, materialLoading, settings, attempts, run, resetRun, generateOne, t, validating]);
   const handleRetryFailed = useCallback(async () => {
     const snapshot = batch.current;
     if (!snapshot) return;
@@ -939,48 +952,6 @@ export function useTryOn() {
       zipFileName: `try-on-${Date.now()}.zip`,
     });
   }, [result, results]);
-  const handlePersonFileChange = useCallback(
-    (event: React.ChangeEvent<HTMLInputElement>) => {
-      setPerson(event.target.files?.[0] ?? null);
-      event.target.value = '';
-    },
-    [setPerson],
-  );
-  const handleClothingFileChange = useCallback(
-    (event: React.ChangeEvent<HTMLInputElement>) => {
-      addClothing(
-        Array.from(event.target.files ?? []).filter((file) => file.type.startsWith('image/')),
-      );
-      event.target.value = '';
-    },
-    [addClothing],
-  );
-  const handleDragOver = useCallback((event: React.DragEvent) => {
-    event.preventDefault();
-    setIsDraggingOver(true);
-  }, []);
-  const handleDragLeave = useCallback(() => setIsDraggingOver(false), []);
-  const handleDropPerson = useCallback(
-    (event: React.DragEvent) => {
-      event.preventDefault();
-      setIsDraggingOver(false);
-      const file = Array.from(event.dataTransfer.files).find((file) =>
-        file.type.startsWith('image/'),
-      );
-      if (file) setPerson(file);
-    },
-    [setPerson],
-  );
-  const handleDropClothing = useCallback(
-    (event: React.DragEvent) => {
-      event.preventDefault();
-      setIsDraggingOver(false);
-      addClothing(
-        Array.from(event.dataTransfer.files).filter((file) => file.type.startsWith('image/')),
-      );
-    },
-    [addClothing],
-  );
   const recipe = useMemo(() => recipeFor(inputs), [inputs]);
   const automaticPrompt = useMemo(
     () =>
@@ -1011,6 +982,8 @@ export function useTryOn() {
         : [],
     ),
   ];
+  useTaskActivity('history.type.tryon', run, cancelGeneration, handleRetryFailed);
+
   return {
     automaticPrompt,
     resolvedPrompt,
@@ -1055,7 +1028,6 @@ export function useTryOn() {
     loading,
     error,
     progress,
-    isDraggingOver,
     ...inputs.settings,
     setQuantity: useCallback(
       (value: number) => updateSettings('quantity', Math.max(1, Math.min(4, Math.round(value)))),
@@ -1085,12 +1057,7 @@ export function useTryOn() {
       (value: boolean) => updateSettings('keepPose', value),
       [updateSettings],
     ),
-    handlePersonFileChange,
-    handleClothingFileChange,
-    handleDragOver,
-    handleDragLeave,
-    handleDropPerson,
-    handleDropClothing,
+    ...uploads,
     handleGenerate,
     clearResult,
     handleBatchDownload,
@@ -1106,6 +1073,7 @@ export function useTryOn() {
       inputs.clothing.length >= MIN_CLOTHING_IMAGES &&
       inputs.clothing.length <= MAX_CLOTHING_IMAGES &&
       !materialLoading &&
+      !validating &&
       resolvedPrompt.trim(),
     ),
     hasResults: results.length > 0 || result !== null,

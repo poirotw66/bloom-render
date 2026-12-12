@@ -1255,6 +1255,8 @@ export const zhTWMessages: Record<string, string> = {
   'history.no_results': '找不到結果',
   'history.search_placeholder': '依類型或選項搜尋...',
   'history.filter_all': '全部',
+  'history.type.restore': '老照片修復',
+  'restore.retry_upscale': '重試本機 2 倍放大',
   'history.type.generate': '文字生圖',
   'history.type.editor': '編輯器',
   'history.type.portrait': '形象照',

@@ -7,6 +7,7 @@ import { posePreview, stylePreview, styleGalleryPreview } from '../../constants/
  * Multi-person viral synthesis UI (2–4 uploads + multi-person templates).
  */
 
+import { useImageBatchInput } from '../../hooks/useImageInput';
 import React, { useRef, useState, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import ApiKeyNotice from '../../components/ApiKeyNotice';
@@ -42,6 +43,8 @@ const MultiPersonPage: React.FC = () => {
   const { theme } = useTheme();
   const { isDemoMode } = useSettings();
   const mp = useMultiPerson();
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const { add, validating } = useImageBatchInput(setUploadError, isDemoMode);
   const [styleExpanded, setStyleExpanded] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const replacementRef = useRef<HTMLInputElement>(null);
@@ -120,7 +123,7 @@ const MultiPersonPage: React.FC = () => {
                         type="button"
                         className={`${UI_BTN_SECONDARY} multi-photo-replace`}
                         aria-label={zh ? `更換照片 ${index + 1}` : `Replace photo ${index + 1}`}
-                        disabled={isDemoMode || mp.loading}
+                        disabled={isDemoMode || mp.loading || validating}
                         onClick={() => {
                           setReplaceIndex(index);
                           replacementRef.current?.click();
@@ -132,7 +135,7 @@ const MultiPersonPage: React.FC = () => {
                         <button
                           type="button"
                           className={`${UI_BTN_SECONDARY} text-sm`}
-                          disabled={index === 0 || isDemoMode || mp.loading}
+                          disabled={index === 0 || isDemoMode || mp.loading || validating}
                           onClick={() => mp.move(index, -1)}
                           aria-label={`${t('multi_person.move_left')} · ${index + 1}`}
                         >
@@ -141,7 +144,7 @@ const MultiPersonPage: React.FC = () => {
                         <button
                           type="button"
                           className={`${UI_BTN_SECONDARY} multi-person-photo-remove text-sm`}
-                          disabled={isDemoMode || mp.loading}
+                          disabled={isDemoMode || mp.loading || validating}
                           onClick={() => mp.removeAt(index)}
                           aria-label={`${t('multi_person.remove')} · ${index + 1}`}
                         >
@@ -150,7 +153,9 @@ const MultiPersonPage: React.FC = () => {
                         <button
                           type="button"
                           className={`${UI_BTN_SECONDARY} text-sm`}
-                          disabled={index >= mp.files.length - 1 || isDemoMode || mp.loading}
+                          disabled={
+                            index >= mp.files.length - 1 || isDemoMode || mp.loading || validating
+                          }
                           onClick={() => mp.move(index, 1)}
                           aria-label={`${t('multi_person.move_right')} · ${index + 1}`}
                         >
@@ -162,7 +167,7 @@ const MultiPersonPage: React.FC = () => {
                     <button
                       type="button"
                       className="flex-1 text-sm theme-ink-muted hover:theme-ink"
-                      disabled={isDemoMode || mp.files.length >= mp.max || mp.loading}
+                      disabled={isDemoMode || mp.files.length >= mp.max || mp.loading || validating}
                       onClick={() => inputRef.current?.click()}
                     >
                       {t('multi_person.add_photos')}
@@ -178,7 +183,7 @@ const MultiPersonPage: React.FC = () => {
               type="button"
               className={`${UI_BTN_SECONDARY} self-start`}
               data-testid="multi-person-add"
-              disabled={mp.loading}
+              disabled={mp.loading || validating}
               onClick={() => inputRef.current?.click()}
             >
               {zh ? '新增另一位人物' : 'Add another portrait'}
@@ -190,10 +195,11 @@ const MultiPersonPage: React.FC = () => {
             accept="image/*"
             className="hidden"
             data-testid="multi-person-replace-file"
-            disabled={mp.loading}
+            disabled={mp.loading || validating}
             onChange={(event) => {
               const file = event.target.files?.[0];
-              if (file && replaceIndex !== null) mp.replaceAt(replaceIndex, file);
+              if (file && replaceIndex !== null)
+                add([file], () => mp.replaceAt(replaceIndex, file));
               setReplaceIndex(null);
               event.target.value = '';
             }}
@@ -205,10 +211,10 @@ const MultiPersonPage: React.FC = () => {
             multiple
             className="hidden"
             data-testid="multi-person-file"
-            disabled={mp.loading}
+            disabled={mp.loading || validating}
             onChange={(e) => {
               const list = Array.from(e.target.files ?? []);
-              if (list.length) mp.addFiles(list);
+              add(list.slice(0, mp.max - mp.files.length), mp.addFiles);
               e.target.value = '';
             }}
           />
@@ -227,7 +233,7 @@ const MultiPersonPage: React.FC = () => {
               selectedId={mp.poseId}
               onSelect={mp.setPoseId}
               zh={zh}
-              disabled={mp.loading}
+              disabled={mp.loading || validating}
             />
             {mp.selectedPose && (
               <div className="multi-pose-selection">
@@ -254,7 +260,7 @@ const MultiPersonPage: React.FC = () => {
                 <button
                   type="button"
                   className={`${UI_BTN_SECONDARY} multi-pose-clear`}
-                  disabled={mp.loading}
+                  disabled={mp.loading || validating}
                   onClick={() => mp.setPoseId('')}
                 >
                   {zh ? '清除姿勢' : 'Clear pose'}
@@ -271,7 +277,7 @@ const MultiPersonPage: React.FC = () => {
                 <button
                   type="button"
                   className={UI_BTN_SECONDARY}
-                  disabled={mp.loading}
+                  disabled={mp.loading || validating}
                   onClick={() => mp.setPoseId('')}
                 >
                   {zh ? '清除姿勢' : 'Clear pose'}
@@ -342,7 +348,7 @@ const MultiPersonPage: React.FC = () => {
                           data-testid={`multi-person-template-${entry.id}`}
                           className={active ? UI_CHIP_ACTIVE : UI_CHIP_INACTIVE}
                           aria-pressed={active}
-                          disabled={mp.loading}
+                          disabled={mp.loading || validating}
                           onClick={() => {
                             mp.setTemplateId(entry.id);
                             if (mp.selectedPose && styleBrowserRef.current) {
@@ -401,7 +407,7 @@ const MultiPersonPage: React.FC = () => {
               data-testid="multi-person-generate"
               aria-describedby="multi-person-readiness"
               className={UI_BTN_PRIMARY}
-              disabled={!mp.canGenerate}
+              disabled={!mp.canGenerate || validating}
               onClick={() => void mp.generate()}
             >
               {mp.loading ? t('multi_person.generating') : t('multi_person.generate')}
@@ -409,9 +415,9 @@ const MultiPersonPage: React.FC = () => {
           </div>
         </div>
 
-        {mp.error && (
+        {(uploadError || mp.error) && (
           <p className="text-sm text-red-300 text-center" role="alert">
-            {mp.error}
+            {uploadError || mp.error}
           </p>
         )}
 
@@ -435,7 +441,7 @@ const MultiPersonPage: React.FC = () => {
             data-testid="multi-person-result"
           >
             <h2 className="text-base font-semibold theme-ink">{t('multi_person.result_title')}</h2>
-            <fieldset disabled={mp.loading} className="w-full border-0 p-0 m-0">
+            <fieldset disabled={mp.loading || validating} className="w-full border-0 p-0 m-0">
               <VersionSwitcher
                 count={mp.versions.length}
                 activeIndex={mp.activeVersion}

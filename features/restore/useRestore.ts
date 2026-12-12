@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: MIT
  */
 
+import { useToolImage } from '../../hooks/useToolImage';
 import { useCallback, useEffect, useState } from 'react';
 import { generateRestoredPhoto } from '../../services/geminiService';
 import { useSettings } from '../../contexts/SettingsContext';
@@ -14,18 +15,21 @@ import { buildHistoryOptions } from '../../utils/historyOptions';
 import { useHistory } from '../../hooks/useHistory';
 import { useDemoSampleInput } from '../../hooks/useDemoSampleInput';
 import { fileFromSourceUrl, useHistoryReplay } from '../../hooks/useHistoryReplay';
-import { isAbortError, startRandomProgressTicker } from '../../utils/generationHelpers';
+import { useGenerationTask } from '../../hooks/useGenerationTask';
+import { useImageInput } from '../../hooks/useImageInput';
+import { startRandomProgressTicker } from '../../utils/generationHelpers';
 import { buildRemixUrl } from '../../utils/remixLink';
 
 export function useRestore() {
   const { t } = useLanguage();
   const settings = useSettings();
-  const { addToHistory } = useHistory();
+  const { addToHistory } = useHistory({ writeOnly: true });
 
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [result, setResult] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const { loading, run, cancel } = useGenerationTask('restore.title');
+  const [upscaled, setUpscaled] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
   const [isDraggingOver, setIsDraggingOver] = useState(false);
@@ -33,6 +37,7 @@ export function useRestore() {
   const [upscaleAfter, setUpscaleAfter] = useState(false);
   const [upscaling, setUpscaling] = useState(false);
 
+  useToolImage(setFile);
   useDemoSampleInput('restore', setFile);
 
   useHistoryReplay((payload) => {
@@ -55,15 +60,14 @@ export function useRestore() {
     return () => URL.revokeObjectURL(u);
   }, [file]);
 
-  const handleFileChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const f = e.target.files?.[0];
-    if (f) {
-      setFile(f);
-      setResult(null);
-      setError(null);
-    }
+  const { select, validating } = useImageInput((valid) => {
+    setFile(valid);
+    setResult(null);
+  }, setError);
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    void select(e.target.files?.[0]);
     e.target.value = '';
-  }, []);
+  };
 
   const clearResult = useCallback(() => {
     setResult(null);
@@ -77,61 +81,85 @@ export function useRestore() {
     p: colorize ? 'colorize' : 'restore-only',
   });
 
-  const handleGenerate = useCallback(async () => {
-    if (!file) {
+  const handleGenerate = async (retryUpscale = false) => {
+    if (validating) return;
+    if (!file || (retryUpscale && !result)) {
       setError(t('restore.error_no_photo'));
       return;
     }
-    setLoading(true);
-    setError(null);
-    setResult(null);
-    setProgress(5);
-    const stopProgress = startRandomProgressTicker(setProgress);
-    const controller = new AbortController();
-
-    try {
-      let url = await generateRestoredPhoto(file, {
-        colorize,
-        settings: settings.toServiceSettings(controller.signal),
-      });
-
-      if (upscaleAfter) {
-        setUpscaling(true);
-        setProgress(82);
-        try {
-          url = await upscale2x(url, (p) => {
-            setProgress(82 + Math.round((Math.min(100, Math.max(0, p.percent)) / 100) * 15));
-          });
-        } catch (upErr) {
-          logger.error('Restore upscale failed:', upErr);
-          // Keep the restored (non-upscaled) result; surface a soft warning.
-          setError(t('restore.upscale_failed'));
-        } finally {
-          setUpscaling(false);
+    await run(
+      async (attempt) => {
+        setError(null);
+        attempt.onCleanup(() => {
+          if (attempt.signal.aborted) {
+            setUpscaling(false);
+            if (retryUpscale) setError(t('restore.upscale_failed'));
+          }
+        });
+        setUpscaled(false);
+        setProgress(5);
+        const stop = startRandomProgressTicker(setProgress, {
+          maxBeforeDone: 75,
+          randomStepMax: 5,
+        });
+        attempt.onCleanup(stop);
+        let url =
+          retryUpscale && result
+            ? result
+            : await generateRestoredPhoto(file, {
+                colorize,
+                settings: settings.toServiceSettings(attempt.signal),
+              });
+        if (!attempt.isCurrent()) return;
+        stop();
+        let completed = false;
+        if (upscaleAfter) {
+          setUpscaling(true);
+          setProgress(82);
+          try {
+            url = await upscale2x(url, (p) => {
+              if (attempt.isCurrent())
+                setProgress(82 + Math.round((Math.min(100, Math.max(0, p.percent)) / 100) * 15));
+            });
+            completed = true;
+          } catch (error) {
+            if (!attempt.isCurrent()) return;
+            logger.error('Restore upscale failed:', error);
+            setError(t('restore.upscale_failed'));
+          } finally {
+            if (attempt.isCurrent()) setUpscaling(false);
+          }
         }
-      }
-
-      setResult(url);
-      addToHistory(
-        'restore',
-        url,
-        buildHistoryOptions('restore', settings, { colorize, upscaleAfter }),
-        file,
-      );
-      setProgress(100);
-    } catch (err) {
-      if (isAbortError(err)) return;
-      logger.error('Restore failed:', err);
-      setError(formatApiErrorMessage(err, t));
-    } finally {
-      stopProgress();
-      setLoading(false);
-    }
-  }, [addToHistory, colorize, file, settings, t, upscaleAfter]);
+        if (!attempt.isCurrent()) return;
+        if (!retryUpscale || completed) {
+          await addToHistory(
+            'restore',
+            url,
+            buildHistoryOptions('restore', settings, {
+              colorize,
+              upscaleAfter: completed,
+              upscaleRequested: upscaleAfter,
+            }),
+            file,
+          );
+        }
+        if (!attempt.isCurrent()) return;
+        setUpscaled(completed);
+        setResult(url);
+        setProgress(100);
+        if (retryUpscale && !completed) return false;
+      },
+      (err) => setError(formatApiErrorMessage(err, t)),
+    );
+  };
 
   return {
     file,
     setFile,
+    select,
+    validating,
+    upscaled,
+    cancel,
     previewUrl,
     result,
     loading,

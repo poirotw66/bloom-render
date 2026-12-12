@@ -18,6 +18,11 @@ import { cropIdPhotoToSize } from '../../utils/idPhotoCrop';
 
 const addToHistory = vi.fn().mockResolvedValue('history-id');
 
+// jsdom cannot decode the fake image fixture.
+vi.mock('../../utils/imageValidation', () => ({
+  validateImageUploadMessage: vi.fn(async () => null),
+}));
+
 vi.mock('../../hooks/useHistory', () => ({
   useHistory: () => ({
     history: [],
@@ -73,7 +78,7 @@ describe('useIdPhoto handleIdPhotoGenerate', () => {
     generateIdPhoto.mockResolvedValue('data:image/png;base64,idphoto');
     const { result } = renderHook(() => useIdPhoto(), { wrapper });
 
-    act(() => {
+    await act(async () => {
       result.current.handleDrop({
         preventDefault: () => undefined,
         dataTransfer: { files: [samplePhoto()] },
@@ -100,7 +105,7 @@ describe('useIdPhoto handleIdPhotoGenerate', () => {
     generateIdPhoto.mockRejectedValue(new Error('error.api_key_missing'));
     const { result } = renderHook(() => useIdPhoto(), { wrapper });
 
-    act(() => {
+    await act(async () => {
       result.current.handleDrop({
         preventDefault: () => undefined,
         dataTransfer: { files: [samplePhoto()] },
@@ -123,7 +128,7 @@ describe('useIdPhoto handleIdPhotoGenerate', () => {
       () => new Promise((resolve) => (finishCrop = resolve)),
     );
     const { result } = renderHook(() => useIdPhoto(), { wrapper });
-    act(() =>
+    await act(async () =>
       result.current.handleDrop({
         preventDefault() {},
         dataTransfer: { files: [samplePhoto()] },

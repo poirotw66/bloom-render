@@ -5,6 +5,7 @@
  * Multi-style collage: one photo × 4–6 viral templates → tiles + composed image.
  */
 
+import { trackControlledTask } from '../../hooks/useTaskActivity';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import {
@@ -250,6 +251,12 @@ export function useStyleCollage() {
       runRef.current = run;
       const isCurrent = () => mountedRef.current && runRef.current === run;
       const templates = selectedTemplates;
+      const job = trackControlledTask(
+        'style_collage.title_part1',
+        templates.length,
+        run.controller.signal,
+        cancel,
+      );
       let next = 0;
       let settledCount = 0;
       setError(null);
@@ -310,6 +317,7 @@ export function useStyleCollage() {
             );
           }
           settledCount += 1;
+          job.update(slotsRef.current.filter((s) => s.resultUrl).length);
           setProgress((settledCount / templates.length) * 100);
           void rebuildCollage(slotsRef.current);
         }
@@ -341,13 +349,14 @@ export function useStyleCollage() {
           return nextVersions;
         });
       } finally {
+        job.finish(slotsRef.current.filter((s) => s.resultUrl).length);
         if (isCurrent()) {
           runRef.current = null;
           setLoading(false);
         }
       }
     },
-    [publishSlots, rebuildCollage, selectedTemplates, settings, sourceFile, t],
+    [cancel, publishSlots, rebuildCollage, selectedTemplates, settings, sourceFile, t],
   );
 
   const generateAll = useCallback(() => runGeneration(0), [runGeneration]);

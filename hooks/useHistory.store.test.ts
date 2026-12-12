@@ -4,10 +4,12 @@
  * SPDX-License-Identifier: MIT
  */
 
+import { pruneHistoryLabels } from '../utils/historyLabels';
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   clearHistoryItems,
+  countHistoryItems,
   deleteHistoryItems,
   getAllHistoryItems,
   putHistoryItem,
@@ -17,12 +19,14 @@ import {
 vi.mock('../utils/historyDb', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../utils/historyDb')>()),
   MAX_HISTORY_ITEMS: 2,
+  countHistoryItems: vi.fn(async () => 0),
   migrateLegacyHistoryIfNeeded: vi.fn(async () => undefined),
   getAllHistoryItems: vi.fn(async () => []),
   putHistoryItem: vi.fn(async () => undefined),
   deleteHistoryItems: vi.fn(async () => undefined),
   clearHistoryItems: vi.fn(async () => undefined),
 }));
+vi.mock('../utils/historyLabels', () => ({ pruneHistoryLabels: vi.fn() }));
 vi.mock('../utils/logger', () => ({ logger: { error: vi.fn() } }));
 
 const IMAGE = 'data:image/png;base64,eA==';
@@ -46,6 +50,8 @@ function stored(id: string, timestamp: number): StoredHistoryItem {
 
 beforeEach(async () => {
   vi.resetModules();
+  vi.mocked(pruneHistoryLabels).mockClear();
+  vi.mocked(countHistoryItems).mockReset().mockResolvedValue(0);
   vi.mocked(getAllHistoryItems).mockReset().mockResolvedValue([]);
   vi.mocked(putHistoryItem).mockReset().mockResolvedValue(undefined);
   vi.mocked(deleteHistoryItems).mockReset().mockResolvedValue(undefined);
@@ -62,6 +68,68 @@ afterEach(() => {
 });
 
 describe('history store mutations', () => {
+  it('writes without reading the gallery and serializes a concurrent first gallery mount', async () => {
+    const pending = deferred();
+    vi.mocked(putHistoryItem).mockImplementationOnce(() => pending.promise);
+    const writer = renderHook(() => useHistory({ writeOnly: true }));
+    let addition!: Promise<string>;
+    act(() => {
+      addition = writer.result.current.addToHistory('portrait', IMAGE);
+    });
+    await waitFor(() => expect(putHistoryItem).toHaveBeenCalledTimes(1));
+    const [image] = vi.mocked(putHistoryItem).mock.calls[0];
+    vi.mocked(getAllHistoryItems).mockResolvedValue([image]);
+    const gallery = renderHook(() => useHistory());
+    await act(async () => undefined);
+    expect(getAllHistoryItems).not.toHaveBeenCalled();
+    await act(async () => {
+      pending.resolve();
+      await addition;
+    });
+    expect(countHistoryItems).toHaveBeenCalledOnce();
+    expect(getAllHistoryItems).toHaveBeenCalledOnce();
+    expect(gallery.result.current.history.map((row) => row.id)).toEqual([image.id]);
+    expect(writer.result.current.history).toHaveLength(0);
+    expect(URL.createObjectURL).not.toHaveBeenCalled();
+  });
+
+  it('keeps write-only saves within retention without allocating gallery URLs', async () => {
+    const writer = renderHook(() => useHistory({ writeOnly: true }));
+    await act(async () => {
+      await writer.result.current.addToHistory('portrait', IMAGE);
+    });
+    expect(getAllHistoryItems).not.toHaveBeenCalled();
+    expect(countHistoryItems).toHaveBeenCalledOnce();
+    vi.mocked(countHistoryItems).mockResolvedValue(3);
+    vi.mocked(getAllHistoryItems).mockResolvedValue([
+      stored('new', 3),
+      stored('second', 2),
+      stored('old', 1),
+    ]);
+    await act(async () => {
+      await writer.result.current.addToHistory('portrait', IMAGE);
+    });
+    expect(deleteHistoryItems).toHaveBeenCalledWith(['old']);
+    expect(pruneHistoryLabels).toHaveBeenCalledWith(['old']);
+    expect(URL.createObjectURL).not.toHaveBeenCalled();
+  });
+
+  it('creates result and source URLs only when accessed and revokes only allocated URLs', async () => {
+    vi.mocked(getAllHistoryItems).mockResolvedValue([stored('new', 2), stored('old', 1)]);
+    const { result } = renderHook(() => useHistory());
+    await waitFor(() => expect(result.current.history).toHaveLength(2));
+    expect(URL.createObjectURL).not.toHaveBeenCalled();
+    expect(result.current.initialized).toBe(true);
+    const first = result.current.history[0];
+    expect(first.url).toBe(first.url);
+    expect(URL.createObjectURL).toHaveBeenCalledOnce();
+    await act(async () => result.current.clearHistory());
+    expect(URL.createObjectURL).toHaveBeenCalledOnce();
+    expect(URL.revokeObjectURL).toHaveBeenCalledOnce();
+    expect(URL.revokeObjectURL).toHaveBeenCalledWith(first.url);
+    expect(pruneHistoryLabels).toHaveBeenCalledWith(['new', 'old']);
+  });
+
   it('preserves reference blobs through a failed save and recovery', async () => {
     vi.mocked(putHistoryItem).mockRejectedValueOnce(new DOMException('Full', 'QuotaExceededError'));
     const { result } = renderHook(() => ({
@@ -93,6 +161,19 @@ describe('history store mutations', () => {
     await act(async () => undefined);
     expect(getAllHistoryItems).not.toHaveBeenCalled();
     expect(result.current.issue).toBeNull();
+  });
+
+  it('shares the first load failure across concurrent gallery readers', async () => {
+    vi.mocked(getAllHistoryItems).mockRejectedValueOnce(new Error('Disconnected'));
+    const { result } = renderHook(() => ({
+      first: useHistory(),
+      second: useHistory(),
+      status: useHistoryStorageStatus(),
+    }));
+    await waitFor(() => expect(result.current.status.issue?.operation).toBe('load'));
+    expect(getAllHistoryItems).toHaveBeenCalledOnce();
+    expect(result.current.first.initialized).toBe(false);
+    expect(result.current.second.initialized).toBe(false);
   });
 
   it('retries a failed initial read without reloading and restores saved history', async () => {
@@ -235,6 +316,9 @@ describe('history store mutations', () => {
       second = result.current.addToHistory('portrait', IMAGE);
     });
     await waitFor(() => expect(putHistoryItem).toHaveBeenCalledTimes(1));
+    // Simulate the card displaying the optimistic image before the write fails.
+    expect(result.current.history[0].url).toBe('blob:test-1');
+    expect(result.current.history[0].sourceUrl).toBe('blob:test-2');
     await act(async () => {
       pending.reject(new Error('Quota exceeded'));
       await Promise.all([first, second]);
@@ -272,6 +356,7 @@ describe('history store mutations', () => {
         await Promise.all([mutation, addition]);
       });
       expect(result.current.history.map((item) => item.id)).toEqual([await addition, 'old']);
+      expect(pruneHistoryLabels).not.toHaveBeenCalled();
       expect(URL.revokeObjectURL).not.toHaveBeenCalled();
     },
   );
@@ -296,7 +381,8 @@ describe('history store mutations', () => {
     });
     expect(result.current.history).toEqual([]);
     expect(clearHistoryItems).toHaveBeenCalledOnce();
-    expect(URL.revokeObjectURL).toHaveBeenCalledTimes(2);
+    expect(URL.createObjectURL).not.toHaveBeenCalled();
+    expect(URL.revokeObjectURL).not.toHaveBeenCalled();
   });
 
   it('keeps a saved add and usable URLs if retention cleanup fails, then retries cleanup', async () => {
@@ -304,6 +390,10 @@ describe('history store mutations', () => {
     vi.mocked(deleteHistoryItems).mockRejectedValueOnce(new Error('Delete failed'));
     const { result } = renderHook(() => useHistory());
     await waitFor(() => expect(result.current.history).toHaveLength(2));
+    for (const item of result.current.history) {
+      expect(item.url).toBeTruthy();
+      expect(item.sourceUrl).toBeTruthy();
+    }
     let firstId!: string;
     await act(async () => {
       firstId = await result.current.addToHistory('portrait', IMAGE);

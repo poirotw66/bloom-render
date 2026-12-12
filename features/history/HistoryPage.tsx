@@ -3,7 +3,10 @@
  * SPDX-License-Identifier: MIT
  */
 
+import TaskActivity from '../../components/TaskActivity';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { MAX_HISTORY_ITEMS } from '../../utils/historyDb';
+import { useHistoryLabels, setHistoryLabel } from '../../utils/historyLabels';
 import { Link } from 'react-router-dom';
 import { ROUTES } from '../../constants/routes';
 import { useLanguage } from '../../contexts/LanguageContext';
@@ -42,6 +45,7 @@ const HISTORY_TYPES = [
   'couple',
   'group',
   'tryon',
+  'restore',
 ] as const;
 
 type HistoryFilterType = (typeof HISTORY_TYPES)[number];
@@ -56,6 +60,10 @@ const HistoryPage: React.FC<HistoryPageProps> = ({ onImageSelected }) => {
   const { history, removeFromHistory, clearHistory } = useHistory();
   const [searchQuery, setSearchQuery] = useState('');
   const [activeType, setActiveType] = useState<HistoryFilterType>('all');
+  const { labels, failed } = useHistoryLabels();
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [limit, setLimit] = useState(24);
+  useEffect(() => setLimit(24), [searchQuery, activeType, favoritesOnly]);
   const [exporting, setExporting] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [viewerId, setViewerId] = useState<string | null>(null);
@@ -93,15 +101,33 @@ const HistoryPage: React.FC<HistoryPageProps> = ({ onImageSelected }) => {
     const normalizedQuery = searchQuery.trim().toLowerCase();
 
     return history.filter((item) => {
+      const label = labels.get(item.id);
+      if (favoritesOnly && !label?.favorite) return false;
       const matchesType = activeType === 'all' || item.type === activeType;
       const matchesQuery =
-        normalizedQuery.length === 0 || buildHistorySearchText(item).includes(normalizedQuery);
+        normalizedQuery.length === 0 ||
+        buildHistorySearchText(item).includes(normalizedQuery) ||
+        label?.tags.toLowerCase().includes(normalizedQuery);
 
       return matchesType && matchesQuery;
     });
-  }, [activeType, history, searchQuery]);
+  }, [activeType, history, searchQuery, labels, favoritesOnly]);
 
-  const visibleIds = filteredHistory.map((item) => item.id);
+  const sizeMiB = useMemo(
+    () =>
+      (
+        history.reduce(
+          (sum, row) =>
+            sum +
+            row.blob.size +
+            (row.sourceBlob?.size ?? 0) +
+            (row.references?.reduce((n, ref) => n + ref.blob.size, 0) ?? 0),
+          0,
+        ) / 1048576
+      ).toFixed(1),
+    [history],
+  );
+  const visibleIds = filteredHistory.slice(0, limit).map((item) => item.id);
   const selectedVisibleIds = visibleHistorySelection(selectedIds, visibleIds);
   const selectedHistory = filteredHistory.filter((item) => selectedVisibleIds.includes(item.id));
   const selectionKey = JSON.stringify(visibleIds);
@@ -145,6 +171,7 @@ const HistoryPage: React.FC<HistoryPageProps> = ({ onImageSelected }) => {
           <p className={UI_SUBTITLE}>{t('history.subtitle')}</p>
         </div>
 
+        <TaskActivity />
         {history.length === 0 ? (
           <section className="space-y-4 rounded-2xl border theme-border theme-raised px-5 py-12 text-center">
             <h2 className="text-xl font-semibold">{t('history.empty')}</h2>
@@ -256,6 +283,14 @@ const HistoryPage: React.FC<HistoryPageProps> = ({ onImageSelected }) => {
             )}
 
             <div className="flex flex-wrap justify-center gap-3">
+              <button
+                type="button"
+                aria-pressed={favoritesOnly}
+                onClick={() => setFavoritesOnly(!favoritesOnly)}
+                className={favoritesOnly ? UI_CHIP_ACTIVE : UI_CHIP_INACTIVE}
+              >
+                {chinese ? '我的收藏' : 'Favorites'}
+              </button>
               {HISTORY_TYPES.map((type) => {
                 const label = type === 'all' ? t('history.filter_all') : t(`history.type.${type}`);
                 const isActive = activeType === type;
@@ -275,9 +310,22 @@ const HistoryPage: React.FC<HistoryPageProps> = ({ onImageSelected }) => {
             </div>
 
             <p className="text-sm theme-ink-muted">
-              {t('history.count', { count: filteredHistory.length, total: history.length })}
+              {t('history.count', { count: filteredHistory.length, total: history.length })} ·{' '}
+              {sizeMiB} MiB
+              <span className="block">
+                {chinese
+                  ? `此瀏覽器保留最近 ${MAX_HISTORY_ITEMS} 筆，收藏也包含在內。重要作品請先下載。`
+                  : `This browser keeps the latest ${MAX_HISTORY_ITEMS} results, including favorites. Download important work to keep a copy.`}
+              </span>
             </p>
 
+            {failed && (
+              <p role="alert">
+                {chinese
+                  ? '無法儲存收藏與標籤，僅本次有效。'
+                  : 'Favorites and tags could not be saved beyond this session.'}
+              </p>
+            )}
             {filteredHistory.length === 0 ? (
               <div className="space-y-4 rounded-2xl border theme-border theme-raised px-5 py-12 text-center">
                 <p role="status" className="theme-ink-muted">
@@ -289,6 +337,7 @@ const HistoryPage: React.FC<HistoryPageProps> = ({ onImageSelected }) => {
                   onClick={() => {
                     setSearchQuery('');
                     setActiveType('all');
+                    setFavoritesOnly(false);
                     searchInput.current?.focus();
                   }}
                 >
@@ -297,7 +346,7 @@ const HistoryPage: React.FC<HistoryPageProps> = ({ onImageSelected }) => {
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 text-left">
-                {filteredHistory.map((item, index) => (
+                {filteredHistory.slice(0, limit).map((item, index) => (
                   <div key={item.id} className="min-w-0">
                     <label className="flex min-h-11 items-center gap-2 px-2 text-sm theme-ink-muted">
                       <input
@@ -314,6 +363,29 @@ const HistoryPage: React.FC<HistoryPageProps> = ({ onImageSelected }) => {
                       />
                       {chinese ? `選取結果 ${index + 1}` : `Select result ${index + 1}`}
                     </label>
+                    <div className="flex items-center gap-2 mb-2">
+                      <button
+                        type="button"
+                        className={
+                          labels.get(item.id)?.favorite ? UI_CHIP_ACTIVE : UI_CHIP_INACTIVE
+                        }
+                        aria-pressed={!!labels.get(item.id)?.favorite}
+                        aria-label={(chinese ? '收藏作品 ' : 'Favorite result ') + (index + 1)}
+                        onClick={() =>
+                          setHistoryLabel(item.id, { favorite: !labels.get(item.id)?.favorite })
+                        }
+                      >
+                        {labels.get(item.id)?.favorite ? '★' : '☆'} {chinese ? '收藏' : 'Favorite'}
+                      </button>
+                      <input
+                        className={`${UI_INPUT} min-w-0 flex-1`}
+                        maxLength={120}
+                        aria-label={(chinese ? '作品標籤 ' : 'Tags for result ') + (index + 1)}
+                        placeholder={chinese ? '加入標籤，可搜尋' : 'Add searchable tags'}
+                        value={labels.get(item.id)?.tags ?? ''}
+                        onChange={(event) => setHistoryLabel(item.id, { tags: event.target.value })}
+                      />
+                    </div>
                     <HistoryResultCard
                       item={item}
                       index={index}
@@ -324,6 +396,11 @@ const HistoryPage: React.FC<HistoryPageProps> = ({ onImageSelected }) => {
                   </div>
                 ))}
               </div>
+            )}
+            {limit < filteredHistory.length && (
+              <button className={UI_BTN_SECONDARY} onClick={() => setLimit((n) => n + 24)}>
+                {chinese ? '載入更多作品' : 'Load more results'} ({filteredHistory.length - limit})
+              </button>
             )}
           </>
         )}

@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { TRYON_MATERIALS } from '../constants/tryOnMaterials';
+import { TRYON_MATERIAL_IDENTITIES } from '../constants/tryOnMaterialIdentities';
 
 export const MATERIAL_PREFERENCES_STORAGE_KEY = 'bloom_material_preferences';
 export const MATERIAL_RECENT_LIMIT = 12;
@@ -10,7 +10,7 @@ export interface MaterialPreferences {
 interface Snapshot extends MaterialPreferences {
   storageAvailable: boolean;
 }
-const knownIds = new Set(TRYON_MATERIALS.map((material) => material.id));
+const knownIds = new Set(TRYON_MATERIAL_IDENTITIES.map((material) => material.id));
 const empty: Snapshot = { favoriteIds: [], recentIds: [], storageAvailable: true };
 let snapshot = empty;
 let lastRaw: string | null | undefined;

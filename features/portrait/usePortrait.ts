@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: MIT
  */
 
+import { useTaskActivity } from '../../hooks/useTaskActivity';
+import { useImageInput } from '../../hooks/useImageInput';
 import React, { useState, useCallback, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { generateProfessionalPortrait } from '../../services/geminiService';
@@ -29,7 +31,7 @@ export function usePortrait() {
   const { t } = useLanguage();
   const settings = useSettings();
   const [searchParams] = useSearchParams();
-  const { addToHistory } = useHistory();
+  const { addToHistory } = useHistory({ writeOnly: true });
   const run = useGenerationFailures();
   const attempts = useGenerationAttempt();
   const cancelRun = run.cancel;
@@ -96,16 +98,15 @@ export function usePortrait() {
     }
   }, [portraitFile]);
 
-  const handlePortraitFileChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const f = e.target.files?.[0];
-    if (f) {
-      setPortraitFile(f);
-      setPortraitResult(null);
-      setPortraitResults([]);
-      setPortraitError(null);
-    }
+  const { select, validating } = useImageInput((file) => {
+    setPortraitFile(file);
+    setPortraitResult(null);
+    setPortraitResults([]);
+  }, setPortraitError);
+  const handlePortraitFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    void select(e.target.files?.[0]);
     e.target.value = '';
-  }, []);
+  };
 
   const generateOne = useCallback(
     (file: File, variationIndex: number, signal: AbortSignal) =>
@@ -116,9 +117,9 @@ export function usePortrait() {
         settings: settings.toServiceSettings(signal),
         variationIndex,
       })
-        .then((url) => {
+        .then(async (url) => {
           if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
-          addToHistory(
+          await addToHistory(
             'portrait',
             url,
             buildHistoryOptions('portrait', settings, {
@@ -239,12 +240,6 @@ export function usePortrait() {
     });
   }, [portraitResults]);
 
-  const setFileFromDrop = useCallback((file: File) => {
-    setPortraitFile(file);
-    setPortraitResult(null);
-    setPortraitError(null);
-  }, []);
-
   const handleDragOver = useCallback((e: React.DragEvent) => {
     e.preventDefault();
     setIsDraggingOver(true);
@@ -254,17 +249,16 @@ export function usePortrait() {
     setIsDraggingOver(false);
   }, []);
 
-  const handleDrop = useCallback(
-    (e: React.DragEvent) => {
-      e.preventDefault();
-      setIsDraggingOver(false);
-      const file = e.dataTransfer.files?.[0];
-      if (file) setFileFromDrop(file);
-    },
-    [setFileFromDrop],
-  );
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDraggingOver(false);
+    void select(e.dataTransfer.files?.[0]);
+  };
+
+  useTaskActivity('history.type.portrait', run, cancelGeneration, handleRetryFailed);
 
   return {
+    validating,
     portraitFile,
     portraitResult,
     portraitResults,

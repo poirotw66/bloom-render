@@ -115,7 +115,7 @@ const ThemedPage: React.FC<ThemedPageProps> = ({ onImageSelected }) => {
             <ThemedUploadSection
               themedPreviewUrl={themed.themedPreviewUrl}
               themedError={themed.themedError}
-              themedLoading={themed.themedLoading}
+              themedLoading={themed.themedLoading || themed.validating}
               isDraggingOver={themed.isDraggingOver}
               onFileChange={themed.handleThemedFileChange}
               onGenerate={themed.handleThemedGenerate}

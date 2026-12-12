@@ -92,6 +92,7 @@ const EnhancePage: React.FC<EnhancePageProps> = ({ onImageSelected }) => {
           />
         ) : enhance.loading ? (
           <ProgressIndicator
+            onCancel={enhance.cancel}
             progress={enhance.progress?.percent}
             statusMessages={[enhance.progress?.statusKey || 'enhance.status_running']}
             currentStatusIndex={0}
@@ -134,7 +135,7 @@ const EnhancePage: React.FC<EnhancePageProps> = ({ onImageSelected }) => {
               generateButtonKey="enhance.run"
               changePhotoKey="enhance.change_photo"
               icon=""
-              canGenerate={Boolean(enhance.file)}
+              canGenerate={Boolean(enhance.file) && !enhance.validating}
               uploadInputId="enhance-image-upload"
               showCostEstimate={false}
             />

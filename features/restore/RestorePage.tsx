@@ -18,6 +18,7 @@ import GenericResult from '../../components/GenericResult';
 import ProgressIndicator from '../../components/ProgressIndicator';
 import { useRestore } from './useRestore';
 import {
+  UI_BTN_SECONDARY,
   UI_OPTION_ACTIVE,
   UI_OPTION_INACTIVE,
   UI_PAGE,
@@ -62,8 +63,21 @@ const RestorePage: React.FC<RestorePageProps> = ({ onImageSelected }) => {
         {/* GenericResult already shows DemoModeBanner when a result is visible. */}
         {!restore.result && <DemoModeBanner />}
 
-        {restore.result ? (
+        {restore.result && !restore.loading ? (
           <div className="w-full flex flex-col gap-6">
+            {restore.error && (
+              <div className="text-center space-y-2">
+                <p role="alert" className="theme-ink-soft">
+                  {restore.error}
+                </p>
+                <button
+                  className={UI_BTN_SECONDARY}
+                  onClick={() => void restore.handleGenerate(true)}
+                >
+                  {t('restore.retry_upscale')}
+                </button>
+              </div>
+            )}
             <GenericResult
               result={restore.result}
               originalUrl={restore.previewUrl}
@@ -82,7 +96,7 @@ const RestorePage: React.FC<RestorePageProps> = ({ onImageSelected }) => {
                 },
                 {
                   labelKey: 'restore.upscale_label',
-                  value: restore.upscaleAfter ? t('restore.upscale_on') : t('restore.upscale_off'),
+                  value: restore.upscaled ? t('restore.upscale_on') : t('restore.upscale_off'),
                 },
               ]}
               remixUrl={restore.remixUrl}
@@ -90,9 +104,10 @@ const RestorePage: React.FC<RestorePageProps> = ({ onImageSelected }) => {
           </div>
         ) : restore.loading ? (
           <ProgressIndicator
+            onCancel={restore.cancel}
             progress={restore.progress}
             statusMessages={[
-              restore.upscaling ? t('restore.progress_upscale') : t('restore.progress_restore'),
+              restore.upscaling ? 'restore.progress_upscale' : 'restore.progress_restore',
             ]}
           />
         ) : (
@@ -155,17 +170,13 @@ const RestorePage: React.FC<RestorePageProps> = ({ onImageSelected }) => {
               onDrop={(e) => {
                 e.preventDefault();
                 restore.setIsDraggingOver(false);
-                const f = e.dataTransfer.files?.[0];
-                if (f) {
-                  restore.setFile(f);
-                  restore.clearResult();
-                }
+                void restore.select(e.dataTransfer.files?.[0]);
               }}
               uploadHintKey="restore.upload_hint"
               generateButtonKey="restore.generate_btn"
               changePhotoKey="restore.change_photo"
               uploadInputId="restore-image-upload"
-              canGenerate={Boolean(restore.file)}
+              canGenerate={Boolean(restore.file) && !restore.validating}
             />
           </>
         )}

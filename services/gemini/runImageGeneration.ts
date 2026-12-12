@@ -3,6 +3,7 @@
  * Feature modules build prompts / file lists; this helper talks to Gemini or OpenRouter.
  */
 
+import { validateImage } from '../../utils/imageValidation';
 import { lookupImagePriceUsd } from '../../constants/imagePricing';
 import { logger } from '../../utils/logger';
 import { recordSessionSpendUsd } from '../../utils/sessionSpend';
@@ -24,9 +25,13 @@ export interface RunImageGenerationOptions {
   viralTemplateId?: string;
 }
 
-async function filesToImageParts(files: File[]): Promise<ImagePart[]> {
+async function filesToImageParts(files: File[], signal?: AbortSignal): Promise<ImagePart[]> {
   const parts: ImagePart[] = [];
   for (const file of files) {
+    signal?.throwIfAborted();
+    const check = await validateImage(file);
+    if (!check.valid) throw new Error(check.errors[0]);
+    signal?.throwIfAborted();
     const part = await fileToPartAuto(file);
     parts.push({
       mimeType: part.inlineData.mimeType,
@@ -74,8 +79,9 @@ export async function runImageGeneration(options: RunImageGenerationOptions): Pr
     viralTemplateId,
   });
 
-  const imageParts = await filesToImageParts(images);
-  const maskParts = mask ? await filesToImageParts([mask]) : [];
+  const imageParts = await filesToImageParts(images, settings?.abortSignal);
+  const maskParts = mask ? await filesToImageParts([mask], settings?.abortSignal) : [];
+  settings?.abortSignal?.throwIfAborted();
   const provider = getImageProvider(providerId);
   const resolvedModel = providerId === 'demo' ? model || 'demo-samples' : model;
 

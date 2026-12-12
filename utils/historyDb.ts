@@ -305,6 +305,11 @@ function runTransaction<T>(
   );
 }
 
+/** Cheap retention check for generation tools that have never opened the gallery. */
+export function countHistoryItems(): Promise<number> {
+  return runTransaction('readonly', (store) => store.count());
+}
+
 export async function getAllHistoryItems(): Promise<StoredHistoryItem[]> {
   const rows = await runTransaction(
     'readonly',

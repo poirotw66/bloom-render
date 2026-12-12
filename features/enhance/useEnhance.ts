@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: MIT
  */
 
+import { useToolImage } from '../../hooks/useToolImage';
 import { useCallback, useEffect, useState, type ChangeEvent, type DragEvent } from 'react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import {
@@ -11,7 +12,8 @@ import {
   type LocalEnhanceProgress,
   type LocalEnhanceTask,
 } from '../../services/localEnhance';
-import { applyValidatedImageFile } from '../../utils/applyValidatedImageFile';
+import { useImageInput } from '../../hooks/useImageInput';
+import { useGenerationTask } from '../../hooks/useGenerationTask';
 import { logger } from '../../utils/logger';
 
 export function useEnhance() {
@@ -20,11 +22,12 @@ export function useEnhance() {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [result, setResult] = useState<string | null>(null);
   const [task, setTask] = useState<LocalEnhanceTask>('remove-bg');
-  const [loading, setLoading] = useState(false);
+  const { run, cancel, loading } = useGenerationTask('enhance.title');
   const [error, setError] = useState<string | null>(null);
   const [progress, setProgress] = useState<LocalEnhanceProgress | null>(null);
   const [isDraggingOver, setIsDraggingOver] = useState(false);
 
+  useToolImage(setFile);
   useEffect(() => {
     if (!file) {
       setPreviewUrl(null);
@@ -35,22 +38,11 @@ export function useEnhance() {
     return () => URL.revokeObjectURL(url);
   }, [file]);
 
-  const applySelectedFile = useCallback(
-    (selected: File) => {
-      void applyValidatedImageFile(
-        selected,
-        t,
-        (valid) => {
-          setFile(valid);
-          setResult(null);
-          setError(null);
-          setProgress(null);
-        },
-        setError,
-      );
-    },
-    [t],
-  );
+  const { select: applySelectedFile, validating } = useImageInput((valid) => {
+    setFile(valid);
+    setResult(null);
+    setProgress(null);
+  }, setError);
 
   const handleFileChange = useCallback(
     (e: ChangeEvent<HTMLInputElement>) => {
@@ -85,25 +77,29 @@ export function useEnhance() {
       setError(t('enhance.error_no_image'));
       return;
     }
-    setLoading(true);
-    setError(null);
-    setProgress({ percent: 0, statusKey: 'enhance.status_loading_model' });
-    try {
-      const onProgress = (p: LocalEnhanceProgress) => setProgress(p);
-      const dataUrl =
-        task === 'remove-bg'
-          ? await removeBackground(file, onProgress)
-          : await upscale2x(file, onProgress);
-      setResult(dataUrl);
-      setProgress({ percent: 100, statusKey: 'enhance.status_done' });
-    } catch (err) {
-      logger.error('Enhance page failed:', err);
-      setError(t('enhance.error_failed'));
-      setProgress(null);
-    } finally {
-      setLoading(false);
-    }
-  }, [file, t, task]);
+    if (validating) return;
+    await run(
+      async (attempt) => {
+        setError(null);
+        setProgress({ percent: 0, statusKey: 'enhance.status_loading_model' });
+        const onProgress = (p: LocalEnhanceProgress) => {
+          if (attempt.isCurrent()) setProgress(p);
+        };
+        const dataUrl =
+          task === 'remove-bg'
+            ? await removeBackground(file, onProgress)
+            : await upscale2x(file, onProgress);
+        if (!attempt.isCurrent()) return;
+        setResult(dataUrl);
+        setProgress({ percent: 100, statusKey: 'enhance.status_done' });
+      },
+      (err) => {
+        logger.error('Enhance page failed:', err);
+        setError(t('enhance.error_failed'));
+        setProgress(null);
+      },
+    );
+  }, [file, t, task, run, validating]);
 
   const clearResult = useCallback(() => {
     setResult(null);
@@ -118,6 +114,8 @@ export function useEnhance() {
     task,
     setTask,
     loading,
+    cancel,
+    validating,
     error,
     progress,
     isDraggingOver,

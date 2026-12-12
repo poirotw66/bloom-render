@@ -3,15 +3,12 @@
  * SPDX-License-Identifier: MIT
  */
 
+import ContinueWithImage from '../../components/ContinueWithImage';
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { ROUTES } from '../../constants/routes';
 import ReactCrop, { type Crop, type PixelCrop } from 'react-image-crop';
-import {
-  generateEditedImage,
-  generateFilteredImage,
-  generateAdjustedImage,
-} from '../../services/geminiService';
+import { useEditorGeneration } from './useEditorGeneration';
 import Spinner from '../../components/Spinner';
 import CostEstimateBadge from '../../components/CostEstimateBadge';
 import FilterPanel from '../../components/FilterPanel';
@@ -27,13 +24,8 @@ import CompareSlider from '../../components/CompareSlider';
 import ViralTemplateBanner from '../../components/ViralTemplateBanner';
 import { confirmDiscardUnsavedWork, useUnsavedWork } from '../../hooks/useUnsavedWork';
 import { useEditorHistoryShortcuts } from '../../hooks/useEditorHistoryShortcuts';
-import { useHistory as useGenerationHistory } from '../../hooks/useHistory';
 import { useMaskBrush } from '../../hooks/useMaskBrush';
-import { formatApiErrorMessage } from '../../services/gemini/shared';
 import { applyValidatedImageFile } from '../../utils/applyValidatedImageFile';
-import { dataURLtoFile } from '../../utils/fileUtils';
-import { buildHistoryOptions } from '../../utils/historyOptions';
-import { logger } from '../../utils/logger';
 import { consumePendingRemix } from '../../utils/pendingRemix';
 import { remixToEditorPreset } from '../../utils/applyViralTemplate';
 import { getEditorThemeClasses } from '../../utils/themeUtils';
@@ -89,12 +81,10 @@ const EditorPage: React.FC = () => {
   const { t } = useLanguage();
   const settings = useSettings();
   const { theme } = useTheme();
-  const { addToHistory: addToGenerationHistory } = useGenerationHistory();
   const editorTheme = getEditorThemeClasses(theme);
   const [history, setHistory] = useState<File[]>(() => (initialFile ? [initialFile] : []));
   const [historyIndex, setHistoryIndex] = useState<number>(() => (initialFile ? 0 : -1));
   const [prompt, setPrompt] = useState<string>(() => initialGalleryPreset?.prompt ?? '');
-  const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [editHotspot, setEditHotspot] = useState<{ x: number; y: number } | null>(null);
   const [displayHotspot, setDisplayHotspot] = useState<{ x: number; y: number } | null>(null);
@@ -195,152 +185,30 @@ const EditorPage: React.FC = () => {
     }
   }, [currentImage]);
 
-  const handleGenerate = useCallback(async () => {
-    if (!currentImage) {
-      setError(t('main.error_no_image_edit'));
-      return;
-    }
-    if (!prompt.trim()) {
-      setError(t('main.error_no_prompt_edit'));
-      return;
-    }
-
-    let maskFile: File | null = null;
-    if (retouchMode === 'brush') {
-      if (!hasMask) {
-        setError(t('main.error_no_mask'));
-        return;
-      }
-      maskFile = await exportMaskFile();
-      if (!maskFile) {
-        setError(t('main.error_no_mask'));
-        return;
-      }
-    } else if (!editHotspot) {
-      setError(t('main.error_no_hotspot'));
-      return;
-    }
-
-    setIsLoading(true);
-    setError(null);
-
-    try {
-      const editedImageUrl = await generateEditedImage(
-        currentImage,
-        prompt,
-        maskFile ? { mask: maskFile } : { hotspot: editHotspot },
-        settings.toServiceSettings(),
-        { viralTemplateId },
-      );
-      void addToGenerationHistory(
-        'editor',
-        editedImageUrl,
-        buildHistoryOptions('editor', settings, {
-          prompt,
-          tab: 'retouch',
-          ...(maskFile ? { retouchMode: 'brush' } : { hotspot: editHotspot, retouchMode: 'point' }),
-        }),
-        currentImage,
-      );
-      addImageToHistory(dataURLtoFile(editedImageUrl, `edited-${Date.now()}.png`));
-      setPrompt('');
-      setEditHotspot(null);
-      setDisplayHotspot(null);
-      clearMask();
-    } catch (err) {
-      setError(formatApiErrorMessage(err, t, 'edit'));
-      logger.error('Generative edit failed:', err);
-    } finally {
-      setIsLoading(false);
-    }
-  }, [
-    addImageToHistory,
-    addToGenerationHistory,
-    clearMask,
-    currentImage,
-    editHotspot,
-    exportMaskFile,
-    hasMask,
-    prompt,
-    retouchMode,
-    settings,
-    t,
-    viralTemplateId,
-  ]);
-
-  const handleApplyFilter = useCallback(
-    async (filterPrompt: string) => {
-      if (!currentImage) {
-        setError(t('main.error_no_image_filter'));
-        return;
-      }
-
-      setIsLoading(true);
-      setError(null);
-
-      try {
-        const filteredImageUrl = await generateFilteredImage(
-          currentImage,
-          filterPrompt,
-          settings.toServiceSettings(),
-          { viralTemplateId },
-        );
-        void addToGenerationHistory(
-          'editor',
-          filteredImageUrl,
-          buildHistoryOptions('editor', settings, {
-            prompt: filterPrompt,
-            tab: 'filters',
-          }),
-          currentImage,
-        );
-        addImageToHistory(dataURLtoFile(filteredImageUrl, `filtered-${Date.now()}.png`));
-      } catch (err) {
-        setError(formatApiErrorMessage(err, t, 'filter'));
-        logger.error('Filter application failed:', err);
-      } finally {
-        setIsLoading(false);
-      }
-    },
-    [addImageToHistory, addToGenerationHistory, currentImage, settings, t, viralTemplateId],
-  );
-
-  const handleApplyAdjustment = useCallback(
-    async (adjustmentPrompt: string) => {
-      if (!currentImage) {
-        setError(t('main.error_no_image_adjust'));
-        return;
-      }
-
-      setIsLoading(true);
-      setError(null);
-
-      try {
-        const adjustedImageUrl = await generateAdjustedImage(
-          currentImage,
-          adjustmentPrompt,
-          settings.toServiceSettings(),
-          { viralTemplateId },
-        );
-        void addToGenerationHistory(
-          'editor',
-          adjustedImageUrl,
-          buildHistoryOptions('editor', settings, {
-            prompt: adjustmentPrompt,
-            tab: 'adjust',
-          }),
-          currentImage,
-        );
-        addImageToHistory(dataURLtoFile(adjustedImageUrl, `adjusted-${Date.now()}.png`));
-      } catch (err) {
-        setError(formatApiErrorMessage(err, t, 'adjustment'));
-        logger.error('Adjustment application failed:', err);
-      } finally {
-        setIsLoading(false);
-      }
-    },
-    [addImageToHistory, addToGenerationHistory, currentImage, settings, t, viralTemplateId],
-  );
+  const {
+    apply,
+    loading: isLoading,
+    cancel,
+  } = useEditorGeneration(currentImage, viralTemplateId, addImageToHistory, setError);
+  const handleGenerate = () => {
+    if (!prompt.trim()) return setError(t('main.error_no_prompt_edit'));
+    if (!retouchTargetReady)
+      return setError(t(retouchMode === 'brush' ? 'main.error_no_mask' : 'main.error_no_hotspot'));
+    return apply({
+      tab: 'retouch',
+      prompt,
+      hotspot: editHotspot,
+      exportMask: retouchMode === 'brush' ? exportMaskFile : undefined,
+      onSuccess: () => {
+        setPrompt('');
+        setEditHotspot(null);
+        setDisplayHotspot(null);
+        clearMask();
+      },
+    });
+  };
+  const handleApplyFilter = (prompt: string) => apply({ tab: 'filters', prompt });
+  const handleApplyAdjustment = (prompt: string) => apply({ tab: 'adjust', prompt });
 
   const handleApplyCrop = useCallback(() => {
     if (!completedCrop || completedCrop.width === 0 || completedCrop.height === 0) {
@@ -399,8 +267,8 @@ const EditorPage: React.FC = () => {
   }, [canRedo]);
 
   useEditorHistoryShortcuts({
-    canUndo,
-    canRedo,
+    canUndo: canUndo && !isLoading,
+    canRedo: canRedo && !isLoading,
     onUndo: handleUndo,
     onRedo: handleRedo,
   });
@@ -561,6 +429,10 @@ const EditorPage: React.FC = () => {
           {isLoading && (
             <div className="absolute inset-0 bg-black/70 z-30 flex flex-col items-center justify-center gap-4 animate-fade-in">
               <Spinner />
+              <button className={UI_BTN_PRIMARY} type="button" onClick={cancel}>
+                {t('generation.cancel')}
+              </button>
+              <p className="text-xs text-white text-center">{t('generation.cancel_hint')}</p>
               <p className="text-gray-300">{t('main.loading')}</p>
             </div>
           )}
@@ -679,7 +551,9 @@ const EditorPage: React.FC = () => {
           )}
           {activeTab === 'crop' && (
             <CropPanel
-              onApplyCrop={handleApplyCrop}
+              onApplyCrop={() => {
+                if (!isLoading) handleApplyCrop();
+              }}
               onSetAspect={setAspect}
               isLoading={isLoading}
               isCropping={!!completedCrop?.width && completedCrop.width > 0}
@@ -705,10 +579,11 @@ const EditorPage: React.FC = () => {
           )}
         </div>
 
+        {!isLoading && currentImage && <ContinueWithImage image={currentImage} />}
         <div className="flex flex-wrap items-center justify-center gap-3 mt-6">
           <button
             onClick={handleUndo}
-            disabled={!canUndo}
+            disabled={!canUndo || isLoading}
             className="flex items-center justify-center text-center bg-white/10 border border-white/20 text-gray-200 font-semibold py-3 px-5 rounded-md transition-colors duration-200 ease-in-out hover:bg-white/20 hover:border-white/30 active:scale-95 text-base disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-white/5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:brand-ring focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--bg-main)]"
             aria-label="Undo last action"
           >
@@ -717,7 +592,7 @@ const EditorPage: React.FC = () => {
           </button>
           <button
             onClick={handleRedo}
-            disabled={!canRedo}
+            disabled={!canRedo || isLoading}
             className="flex items-center justify-center text-center bg-white/10 border border-white/20 text-gray-200 font-semibold py-3 px-5 rounded-md transition-colors duration-200 ease-in-out hover:bg-white/20 hover:border-white/30 active:scale-95 text-base disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-white/5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:brand-ring focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--bg-main)]"
             aria-label="Redo last action"
           >
@@ -745,7 +620,7 @@ const EditorPage: React.FC = () => {
 
           <button
             onClick={handleReset}
-            disabled={!canUndo}
+            disabled={!canUndo || isLoading}
             className="text-center bg-transparent border border-white/20 text-gray-200 font-semibold py-3 px-5 rounded-md transition-colors duration-200 ease-in-out hover:bg-white/10 hover:border-white/30 active:scale-95 text-base disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-transparent cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:brand-ring focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--bg-main)]"
           >
             {t('main.btn_reset')}

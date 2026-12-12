@@ -3,6 +3,9 @@
  * SPDX-License-Identifier: MIT
  */
 
+import { useTaskActivity } from '../hooks/useTaskActivity';
+import GenerationPresets from './GenerationPresets';
+import ContinueWithImage from './ContinueWithImage';
 import React, { Suspense, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ChevronDownIcon, UploadIcon, MagicWandIcon, DownloadIcon, EditIcon } from './icons';
@@ -17,7 +20,6 @@ import type { HistoryReference } from '../types/tryOnRecipe';
 import { formatApiErrorMessage } from '../services/gemini/shared';
 import { logger } from '../utils/logger';
 import { dataURLtoFile } from '../utils/fileUtils';
-import { downloadBatchWithZipFallback } from '../utils/downloadHelpers';
 import { allFailedError } from '../utils/generationHelpers';
 import { buildHistoryOptions } from '../utils/historyOptions';
 import { useGenerationFailures, type IndexedGenerationTask } from '../hooks/useGenerationFailures';
@@ -27,8 +29,7 @@ import { fileFromSourceUrl, useHistoryReplay } from '../hooks/useHistoryReplay';
 import ApiKeyNotice from './ApiKeyNotice';
 import CostEstimateBadge from './CostEstimateBadge';
 import DemoModeBanner from './DemoModeBanner';
-import ResultActions from './ResultActions';
-import ResultImage from './ResultImage';
+import GenerationResults from './GenerationResults';
 import { SUPPORTED_MODELS, MODEL_LABEL_KEYS } from '../constants/models';
 import type { ModelType } from '../constants/models';
 import BloomFlowerLoader from './BloomFlowerLoader';
@@ -45,13 +46,12 @@ import type { StartScreenProps } from './StartScreen';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useSettings } from '../contexts/SettingsContext';
 import { useTheme } from '../contexts/ThemeContext';
-import { applyValidatedImageFile } from '../utils/applyValidatedImageFile';
+import { useImageInput } from '../hooks/useImageInput';
 import type { GenerateGalleryLocationState } from '../utils/applyPromptGalleryPreset';
 import {
   UI_BTN_GHOST,
   UI_BTN_PRIMARY,
   UI_BTN_SECONDARY,
-  UI_BTN_SUCCESS,
   UI_CARD,
   UI_FILE_PICKER,
   UI_INPUT,
@@ -90,7 +90,7 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
       };
   const settings = useSettings();
   const { theme } = useTheme();
-  const { addToHistory } = useHistory();
+  const { addToHistory } = useHistory({ writeOnly: true });
   const location = useLocation();
   const routerNavigate = useNavigate();
   const s = themeStyles[theme];
@@ -286,9 +286,15 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
   // Only one of the two flows can occupy the button at a time, but flipping
   // the toggle mid-request must not silently swap which flow "isGenerating"
   // is guarding — so anything that can start a new run checks both.
+  const { select, validating } = useImageInput(setReferenceFile, setError);
   const anyRunning =
-    referencesLoading || isGenerating || generationRun.isRunning || compareRun.isRunning;
+    validating ||
+    referencesLoading ||
+    isGenerating ||
+    generationRun.isRunning ||
+    compareRun.isRunning;
   const busy =
+    validating ||
     referencesLoading ||
     (compareEnabled ? compareRun.isRunning : isGenerating || generationRun.isRunning);
 
@@ -296,11 +302,11 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
-    void applyValidatedImageFile(file, t, setReferenceFile, setError);
+    void select(file);
   };
 
   const handleGenerateClick = async () => {
-    if (referencesLoading) return;
+    if (anyRunning) return;
     if (!generationPrompt.trim()) {
       setError(t('start.error_no_prompt'));
       return;
@@ -360,7 +366,7 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
         { viralTemplateId, referenceHints },
       );
       if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
-      void addToHistory(
+      await addToHistory(
         'generate',
         url,
         { ...historyOptions, variationIndex: index },
@@ -395,7 +401,8 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
   };
 
   const handleGenerationRetryFailed = async () => {
-    if (!generationTaskRef.current || generationRun.isRunning) return;
+    if (!generationTaskRef.current || anyRunning) return;
+    setError(null);
     const attempt = generationAttempts.begin();
     if (!attempt.isCurrent()) return;
     try {
@@ -428,9 +435,9 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
       return;
     }
 
+    if (anyRunning) return;
     const attempt = compareAttempts.begin();
     if (!attempt.isCurrent()) return;
-    if (referencesLoading) return;
     const modelsToRun: ModelType[] = [settings.model, effectiveCompareModel];
     const capturedPrompt = generationPrompt;
     const capturedAspectRatio = aspectRatio;
@@ -476,7 +483,7 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
         { referenceHints },
       );
       if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
-      void addToHistory(
+      await addToHistory(
         'generate',
         url,
         buildHistoryOptions(
@@ -567,26 +574,6 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
     link.click();
   };
 
-  const handleSelectGenerated = (url: string, index: number) => {
-    const newFile = dataURLtoFile(url, `generated-${Date.now()}-${index}.png`);
-    onImageSelected(newFile);
-  };
-
-  const handleDownloadOne = (dataUrl: string, index: number) => {
-    const link = document.createElement('a');
-    link.href = dataUrl;
-    link.download = `generated-${index + 1}.png`;
-    link.click();
-  };
-
-  const handleDownloadAllZip = async () => {
-    await downloadBatchWithZipFallback({
-      sources: generatedImages,
-      itemFileName: (i) => `generated-${i + 1}.png`,
-      zipFileName: `generated-images-${Date.now()}.zip`,
-    });
-  };
-
   useEffect(() => {
     if (active) return;
     referenceLoad.current?.abort();
@@ -598,6 +585,23 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
     setIsGenerating(false);
   }, [active, generationAttempts, cancelGenerationRun, compareAttempts, cancelComparisonRun]);
 
+  const cancelGeneration = () => {
+    generationAttempts.cancel();
+    generationRun.cancel();
+    setIsGenerating(false);
+  };
+  useTaskActivity(
+    'history.type.generate',
+    generationRun,
+    cancelGeneration,
+    handleGenerationRetryFailed,
+  );
+  useTaskActivity(
+    'history.type.generate',
+    compareRun,
+    handleCompareCancel,
+    handleCompareRetryFailed,
+  );
   if (!active) return null;
   const referenceCount = materialReferences.length + Number(Boolean(referenceFile));
   const outputSummary = compareEnabled
@@ -609,6 +613,14 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
     <div className={`${UI_PAGE} ${getPageSurface(theme)}`}>
       <div className="flex flex-col items-center gap-8 max-[640px]:gap-3 animate-fade-in">
         <StartScreenIntro />
+        {generationRun.isRunning && (
+          <div className="text-center">
+            <button type="button" className={UI_BTN_SECONDARY} onClick={cancelGeneration}>
+              {t('generation.cancel')}
+            </button>
+            <p className="text-xs theme-ink-muted">{t('generation.cancel_hint')}</p>
+          </div>
+        )}
         {basketReady && generatedImages.length > 0 && (
           <p role="status" className="text-sm theme-ink-muted max-w-2xl">
             {zh
@@ -617,91 +629,14 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
           </p>
         )}
         {generatedImages.length > 0 ? (
-          <div
-            className={`flex flex-col items-center gap-6 w-full max-w-4xl animate-fade-in bg-gray-800/40 p-6 rounded-2xl border ${s.borderCard}`}
-          >
-            <h3 className="text-xl font-bold text-white">{t('start.select_image')}</h3>
-            <GenerationFailureNotice
-              failures={generationRun.failures}
-              requestedCount={generationRun.requestedCount}
-              succeededCount={generationRun.succeededCount}
-              isRetrying={generationRun.isRetrying}
-              onRetry={handleGenerationRetryFailed}
-              context="generation"
-            />
-            <div className="flex flex-wrap items-center justify-center gap-3 w-full">
-              {generatedImages.length > 1 && (
-                <button type="button" onClick={handleDownloadAllZip} className={UI_BTN_SUCCESS}>
-                  <DownloadIcon className="w-5 h-5" />
-                  {t('start.download_all_zip')}
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={handleGenerationReset}
-                disabled={generationRun.isRunning}
-                className={UI_BTN_GHOST}
-              >
-                {t('start.generate_new')}
-              </button>
-            </div>
-            <div
-              className={`grid gap-4 w-full ${generatedImages.length >= 2 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'}`}
-            >
-              {generatedImages.map((url, idx) => (
-                <article
-                  key={idx}
-                  className={`group rounded-xl overflow-hidden border transition-colors duration-200 bg-gray-900 ${
-                    theme === 'newyear'
-                      ? 'border-red-900/40 hover:border-red-400'
-                      : theme === 'bloom'
-                        ? 'brand-border-soft hover:brand-border-soft'
-                        : 'border-slate-700 hover:border-blue-400'
-                  }`}
-                >
-                  <div className="aspect-square flex items-center justify-center bg-gray-950 p-3">
-                    <ResultImage
-                      resultUrl={url}
-                      originalUrl={referenceUrl}
-                      alt={`${t('start.select_image')} ${idx + 1}`}
-                      imageClassName="max-w-full max-h-full w-auto h-auto object-contain"
-                    />
-                  </div>
-                  <div className="p-3 flex flex-col gap-3">
-                    <span className="text-sm font-medium text-gray-300">
-                      {t('start.select_image')} {idx + 1}
-                    </span>
-                    <ResultActions
-                      result={url}
-                      originalUrl={referenceUrl}
-                      fileBaseName={`generated-${idx + 1}`}
-                    />
-                    <div className="flex flex-wrap items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => handleSelectGenerated(url, idx)}
-                        disabled={generationRun.isRunning}
-                        className={UI_BTN_PRIMARY}
-                        aria-label={`${t('start.edit_this')} ${idx + 1}`}
-                      >
-                        <EditIcon className="w-4 h-4" />
-                        {t('start.edit_this')}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleDownloadOne(url, idx)}
-                        className={UI_BTN_SECONDARY}
-                        aria-label={t('start.download_image')}
-                      >
-                        <DownloadIcon className="w-4 h-4" />
-                        {t('start.download_image')}
-                      </button>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
+          <GenerationResults
+            generatedImages={generatedImages}
+            referenceUrl={referenceUrl}
+            generationRun={generationRun}
+            handleGenerationRetryFailed={handleGenerationRetryFailed}
+            handleGenerationReset={handleGenerationReset}
+            onImageSelected={onImageSelected}
+          />
         ) : compareEnabled && (compareRun.isRunning || compareResults.length > 0) ? (
           <div
             className={`flex flex-col items-center gap-6 w-full max-w-4xl animate-fade-in bg-gray-800/40 p-6 rounded-2xl border ${s.borderCard}`}
@@ -767,6 +702,7 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
                               />
                             </div>
                             <div className="p-3 flex flex-wrap items-center justify-end gap-2">
+                              <ContinueWithImage image={result.url} />
                               <button
                                 type="button"
                                 onClick={() => handleCompareSelect(result.url, slotIndex)}
@@ -861,6 +797,9 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
               />
             </div>
             {error && <ErrorDisplay message={error} className="w-full" />}
+            {generationRun.failures.length > 0 && !compareEnabled && (
+              <GenerationFailureNotice {...generationRun} onRetry={handleGenerationRetryFailed} />
+            )}
 
             {((settings.imageProvider === 'gemini' &&
               settings.model === 'gemini-nano-banana-2.1') ||
@@ -1130,6 +1069,16 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
                 </div>
               </div>
             </div>
+            <GenerationPresets
+              current={{ prompt: generationPrompt, ratio: aspectRatio, count: numberOfImages }}
+              disabled={anyRunning || compareEnabled}
+              apply={(preset) => {
+                setGenerationPrompt(preset.prompt);
+                setAspectRatio(preset.ratio);
+                setNumberOfImages(preset.count);
+                setError(null);
+              }}
+            />
             <SavedPromptsBar
               scope="generate"
               value={generationPrompt}

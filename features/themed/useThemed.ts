@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: MIT
  */
 
+import { useTaskActivity } from '../../hooks/useTaskActivity';
+import { useImageInput } from '../../hooks/useImageInput';
 import { useState, useCallback, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { generateThemedPhoto } from '../../services/geminiService';
@@ -29,7 +31,7 @@ export function useThemed() {
   const { t } = useLanguage();
   const settings = useSettings();
   const [searchParams] = useSearchParams();
-  const { addToHistory } = useHistory();
+  const { addToHistory } = useHistory({ writeOnly: true });
   const run = useGenerationFailures();
   const attempts = useGenerationAttempt();
   const cancelRun = run.cancel;
@@ -88,16 +90,15 @@ export function useThemed() {
     }
   }, [themedFile]);
 
-  const handleThemedFileChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const f = e.target.files?.[0];
-    if (f) {
-      setThemedFile(f);
-      setThemedResult(null);
-      setThemedResults([]);
-      setThemedError(null);
-    }
+  const { select, validating } = useImageInput((file) => {
+    setThemedFile(file);
+    setThemedResult(null);
+    setThemedResults([]);
+  }, setThemedError);
+  const handleThemedFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    void select(e.target.files?.[0]);
     e.target.value = '';
-  }, []);
+  };
 
   const generateOne = useCallback(
     (file: File, variationIndex: number, signal: AbortSignal) =>
@@ -108,9 +109,9 @@ export function useThemed() {
         outputSize,
         aspectRatio,
       })
-        .then((url) => {
+        .then(async (url) => {
           if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
-          addToHistory(
+          await addToHistory(
             'themed',
             url,
             buildHistoryOptions('themed', settings, {
@@ -240,18 +241,16 @@ export function useThemed() {
     setIsDraggingOver(false);
   }, []);
 
-  const handleDrop = useCallback((e: React.DragEvent) => {
+  const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
     setIsDraggingOver(false);
-    const file = e.dataTransfer.files?.[0];
-    if (file) {
-      setThemedFile(file);
-      setThemedResult(null);
-      setThemedError(null);
-    }
-  }, []);
+    void select(e.dataTransfer.files?.[0]);
+  };
+
+  useTaskActivity('history.type.themed', run, cancelGeneration, handleRetryFailed);
 
   return {
+    validating,
     themedFile,
     themedResult,
     themedResults,

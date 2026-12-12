@@ -5,6 +5,7 @@
  * 2–4 portraits + a multi-person viral template → one composed photo.
  */
 
+import { trackControlledTask } from '../../hooks/useTaskActivity';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { TWO_PERSON_MATERIALS } from '../../constants/twoPersonMaterials';
@@ -257,6 +258,8 @@ export function useMultiPerson() {
         stop: () => undefined,
       };
       activeRun.current = run;
+      const job = trackControlledTask('multi_person.title_part1', 1, run.controller.signal, cancel);
+      let done = 0;
       run.stop = startRandomProgressTicker((value) => {
         if (activeRun.current === run) setProgress(value);
       });
@@ -299,6 +302,7 @@ export function useMultiPerson() {
           viralTemplateId: full.id,
         });
         if (activeRun.current !== run || run.controller.signal.aborted) return;
+        done = 1;
         setResultUrl(url);
         setVersions((prev) => {
           const next = versionIndex === 0 ? [url] : [...prev, url].slice(-MAX_VERSIONS);
@@ -312,6 +316,7 @@ export function useMultiPerson() {
           setError(formatApiErrorMessage(err, t, 'multi_person'));
         }
       } finally {
+        job.finish(done);
         run.stop();
         if (activeRun.current === run) {
           activeRun.current = null;
@@ -319,7 +324,17 @@ export function useMultiPerson() {
         }
       }
     },
-    [files, providerMax, providerOk, selectedTemplate, selectedPose, poseInvalid, settings, t],
+    [
+      cancel,
+      files,
+      providerMax,
+      providerOk,
+      selectedTemplate,
+      selectedPose,
+      poseInvalid,
+      settings,
+      t,
+    ],
   );
 
   const regenerate = useCallback(() => {

@@ -6,6 +6,7 @@
  */
 
 import React from 'react';
+import ContinueWithImage from './ContinueWithImage';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useSettings } from '../contexts/SettingsContext';
 import { useDisplayResult } from '../hooks/useDisplayResult';
@@ -79,6 +80,7 @@ const GenericResult: React.FC<GenericResultProps> = ({
         }
       />
 
+      <ContinueWithImage image={displayResult} />
       {params.length > 0 && paramsTitleKey && (
         <div className={`w-full p-6 ${UI_CARD}`}>
           <h3 className="text-xl font-semibold theme-ink mb-4">{t(paramsTitleKey)}</h3>

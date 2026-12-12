@@ -83,7 +83,10 @@ export function formatApiErrorMessage(
  * If error.message is already an i18n key (starts with "error."), it is passed through.
  */
 export const normalizeApiError = (error: unknown, _context: string = 'generation'): ApiError => {
-  if (error instanceof Error && error.message.startsWith(I18N_ERROR_PREFIX)) {
+  if (
+    error instanceof Error &&
+    (isI18nErrorKey(error.message) || error.message.startsWith('validation.error_'))
+  ) {
     return {
       type: ApiErrorType.UNKNOWN,
       message: error.message,

@@ -5,6 +5,8 @@
  * Hook for couple/group photo state management and generation logic.
  */
 
+import { useImageBatchInput } from '../../hooks/useImageInput';
+import { useTaskActivity } from '../../hooks/useTaskActivity';
 import { useState, useCallback, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../../contexts/LanguageContext';
@@ -36,7 +38,7 @@ import {
 export function useCoupleGroup() {
   const { t } = useLanguage();
   const settings = useSettings();
-  const { addToHistory } = useHistory();
+  const { addToHistory } = useHistory({ writeOnly: true });
   const run = useGenerationFailures();
   const attempts = useGenerationAttempt();
   const cancelRun = run.cancel;
@@ -126,26 +128,24 @@ export function useCoupleGroup() {
     };
   }, [files]);
 
-  // Handle file change
-  const handleFileChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      const selectedFiles = Array.from(e.target.files || []).filter((file) =>
-        file.type.startsWith('image/'),
-      );
-      e.target.value = '';
-      const limit = mode === 'couple' ? 2 : 6;
-      if (loading || run.isRunning || !selectedFiles.length || files.length >= limit) return;
-      if (selectedFiles.length > limit) {
-        setError(t(`couple_group.error_too_many_${mode}`));
-        return;
-      }
-      setFiles((previous) => [...previous, ...selectedFiles].slice(0, limit));
-      setError(null);
+  const { add, validating } = useImageBatchInput(setError, mode);
+  const selectFiles = (list: FileList | null) => {
+    const limit = mode === 'couple' ? 2 : 6;
+    if (loading || run.isRunning || !list?.length || files.length >= limit) return;
+    if (list.length > limit) {
+      setError(t(`couple_group.error_too_many_${mode}`));
+      return;
+    }
+    add(Array.from(list).slice(0, limit - files.length), (valid) => {
+      setFiles((previous) => [...previous, ...valid].slice(0, limit));
       setResult(null);
       setResults([]);
-    },
-    [mode, files.length, loading, run.isRunning, t],
-  );
+    });
+  };
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    selectFiles(event.target.files);
+    event.target.value = '';
+  };
 
   // Remove file
   const removeFile = useCallback((index: number) => {
@@ -180,26 +180,11 @@ export function useCoupleGroup() {
     setIsDraggingOver(false);
   }, []);
 
-  const handleDrop = useCallback(
-    (e: React.DragEvent) => {
-      e.preventDefault();
-      setIsDraggingOver(false);
-
-      const droppedFiles = Array.from(e.dataTransfer.files).filter((file) =>
-        file.type.startsWith('image/'),
-      );
-
-      const limit = mode === 'couple' ? 2 : 6;
-      if (loading || run.isRunning || !droppedFiles.length || files.length >= limit) return;
-      if (droppedFiles.length > limit) {
-        setError(t(`couple_group.error_too_many_${mode}`));
-        return;
-      }
-      setFiles((previous) => [...previous, ...droppedFiles].slice(0, limit));
-      setError(null);
-    },
-    [mode, files.length, loading, run.isRunning, t],
-  );
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDraggingOver(false);
+    selectFiles(e.dataTransfer.files);
+  };
 
   // Generate handler
   /**
@@ -261,7 +246,7 @@ export function useCoupleGroup() {
           context: mode === 'couple' ? 'couple' : 'group',
         });
         if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
-        addToHistory(
+        await addToHistory(
           mode,
           url,
           buildHistoryOptions(mode, settings, {
@@ -386,7 +371,10 @@ export function useCoupleGroup() {
     });
   }, [results, mode]);
 
+  useTaskActivity('history.type.' + mode, run, cancelGeneration, handleRetryFailed);
+
   return {
+    validating,
     mode,
     setMode: handleModeChange,
     style,

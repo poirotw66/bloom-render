@@ -3,12 +3,14 @@
  * SPDX-License-Identifier: MIT
  */
 
+import TaskActivity from './TaskActivity';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { useDialog } from '../hooks/useDialog';
 import { useHistory, type HistoryItem } from '../hooks/useHistory';
+import { useHistoryLabels } from '../utils/historyLabels';
 import { downloadBatchWithZipFallback } from '../utils/downloadHelpers';
 import HistoryResultCard from './HistoryResultCard';
 import HistoryResultBrowser from './HistoryResultBrowser';
@@ -29,6 +31,7 @@ interface HistoryPanelProps {
   onImageSelected?: (file: File) => void;
 }
 
+const PAGE_SIZE = 12;
 const HISTORY_TYPES = [
   'all',
   'generate',
@@ -40,20 +43,25 @@ const HISTORY_TYPES = [
   'couple',
   'group',
   'tryon',
+  'restore',
 ] as const;
 
 type HistoryFilterType = (typeof HISTORY_TYPES)[number];
 
-function buildHistorySearchText(item: HistoryItem): string {
-  return [item.type, ...Object.values(item.options ?? {}).map(String)].join(' ').toLowerCase();
+function buildHistorySearchText(item: HistoryItem, tags = ''): string {
+  return [item.type, tags, ...Object.values(item.options ?? {}).map(String)]
+    .join(' ')
+    .toLowerCase();
 }
 
 const HistoryPanel: React.FC<HistoryPanelProps> = ({ isOpen, onClose, onImageSelected }) => {
   const { t } = useLanguage();
   const { theme } = useTheme();
-  const { history, removeFromHistory, clearHistory } = useHistory();
+  const { history, removeFromHistory, clearHistory } = useHistory({ writeOnly: !isOpen });
+  const { labels } = useHistoryLabels();
   const panelRef = useDialog<HTMLElement>(isOpen, onClose);
 
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [searchQuery, setSearchQuery] = useState('');
   const [viewerId, setViewerId] = useState<string | null>(null);
   const [activeType, setActiveType] = useState<HistoryFilterType>('all');
@@ -63,6 +71,7 @@ const HistoryPanel: React.FC<HistoryPanelProps> = ({ isOpen, onClose, onImageSel
 
     // Keep the panel focused on the latest user intent.
     setViewerId(null);
+    setVisibleCount(PAGE_SIZE);
     setSearchQuery('');
     setActiveType('all');
   }, [isOpen]);
@@ -82,11 +91,12 @@ const HistoryPanel: React.FC<HistoryPanelProps> = ({ isOpen, onClose, onImageSel
     return history.filter((item) => {
       const matchesType = activeType === 'all' || item.type === activeType;
       const matchesQuery =
-        normalizedQuery.length === 0 || buildHistorySearchText(item).includes(normalizedQuery);
+        normalizedQuery.length === 0 ||
+        buildHistorySearchText(item, labels.get(item.id)?.tags).includes(normalizedQuery);
 
       return matchesType && matchesQuery;
     });
-  }, [activeType, history, searchQuery]);
+  }, [activeType, history, searchQuery, labels]);
 
   const handleRemove = (itemId: string) => {
     if (!window.confirm(t('history.confirm_delete'))) return;
@@ -149,7 +159,10 @@ const HistoryPanel: React.FC<HistoryPanelProps> = ({ isOpen, onClose, onImageSel
           <input
             type="search"
             value={searchQuery}
-            onChange={(event) => setSearchQuery(event.target.value)}
+            onChange={(event) => {
+              setSearchQuery(event.target.value);
+              setVisibleCount(PAGE_SIZE);
+            }}
             placeholder={t('history.search_placeholder')}
             aria-label={t('history.search_placeholder')}
             className={UI_INPUT}
@@ -164,7 +177,10 @@ const HistoryPanel: React.FC<HistoryPanelProps> = ({ isOpen, onClose, onImageSel
                 <button
                   key={type}
                   type="button"
-                  onClick={() => setActiveType(type)}
+                  onClick={() => {
+                    setActiveType(type);
+                    setVisibleCount(PAGE_SIZE);
+                  }}
                   aria-pressed={isActive}
                   className={isActive ? UI_CHIP_ACTIVE : UI_CHIP_INACTIVE}
                 >
@@ -210,6 +226,7 @@ const HistoryPanel: React.FC<HistoryPanelProps> = ({ isOpen, onClose, onImageSel
         </div>
 
         <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-5">
+          <TaskActivity />
           <HistoryStorageNotice onManage={onClose} />
           {history.length === 0 ? (
             <div className="py-16 text-center text-gray-300">{t('history.empty')}</div>
@@ -217,7 +234,7 @@ const HistoryPanel: React.FC<HistoryPanelProps> = ({ isOpen, onClose, onImageSel
             <div className="py-16 text-center text-gray-300">{t('history.no_results')}</div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {filteredHistory.map((item, index) => (
+              {filteredHistory.slice(0, visibleCount).map((item, index) => (
                 <HistoryResultCard
                   key={item.id}
                   item={item}
@@ -229,6 +246,17 @@ const HistoryPanel: React.FC<HistoryPanelProps> = ({ isOpen, onClose, onImageSel
                   onView={setViewerId}
                 />
               ))}
+              {filteredHistory.length > visibleCount && (
+                <button
+                  type="button"
+                  className={`col-span-full ${UI_CHIP_INACTIVE}`}
+                  onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+                >
+                  {t('viral.show_more', {
+                    count: Math.min(PAGE_SIZE, filteredHistory.length - visibleCount),
+                  })}
+                </button>
+              )}
             </div>
           )}
         </div>

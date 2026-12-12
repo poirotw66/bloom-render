@@ -9,6 +9,7 @@ import { useCallback, useEffect, useSyncExternalStore } from 'react';
 import {
   MAX_HISTORY_ITEMS,
   clearHistoryItems,
+  countHistoryItems,
   dataUrlToBlob,
   deleteHistoryItems,
   generateHistoryId,
@@ -22,6 +23,7 @@ import {
   type HistoryStorageErrorKind,
   type StoredHistoryItem,
 } from '../utils/historyDb';
+import { pruneHistoryLabels } from '../utils/historyLabels';
 import { logger } from '../utils/logger';
 import { recordGenerationSuccess } from '../utils/generationSuccess';
 import type { HistoryReference } from '../types/tryOnRecipe';
@@ -36,7 +38,8 @@ export interface HistoryStorageStatus {
 
 let history: HistoryItem[] = [];
 let initialized = false;
-let initPromise: Promise<void> | null = null;
+let snapshotRequested = false;
+let readerPromise: Promise<void> | null = null;
 let mutationQueue: Promise<void> = Promise.resolve();
 let retryPromise: Promise<void> | null = null;
 let storageStatus: HistoryStorageStatus = { issue: null, pendingCount: 0, isRetrying: false };
@@ -44,18 +47,30 @@ let storageStatus: HistoryStorageStatus = { issue: null, pendingCount: 0, isRetr
 const pendingWrites = new Map<string, StoredHistoryItem>();
 const listeners = new Set<() => void>();
 
+// Filtering and counting rows must not allocate object URLs for offscreen images.
+const allocatedUrls = new WeakMap<HistoryItem, { result?: string; source?: string }>();
+
 function withUrl(item: StoredHistoryItem): HistoryItem {
-  return {
+  const urls: { result?: string; source?: string } = {};
+  const row: HistoryItem = {
     ...item,
-    url: URL.createObjectURL(item.blob),
-    sourceUrl: item.sourceBlob ? URL.createObjectURL(item.sourceBlob) : undefined,
+    get url() {
+      return (urls.result ??= URL.createObjectURL(item.blob));
+    },
+    get sourceUrl() {
+      return item.sourceBlob ? (urls.source ??= URL.createObjectURL(item.sourceBlob)) : undefined;
+    },
   };
+  allocatedUrls.set(row, urls);
+  return row;
 }
 
 function revokeAll(items: HistoryItem[]): void {
   for (const item of items) {
-    URL.revokeObjectURL(item.url);
-    if (item.sourceUrl) URL.revokeObjectURL(item.sourceUrl);
+    const urls = allocatedUrls.get(item);
+    if (urls?.result) URL.revokeObjectURL(urls.result);
+    if (urls?.source) URL.revokeObjectURL(urls.source);
+    allocatedUrls.delete(item);
   }
 }
 
@@ -78,29 +93,26 @@ function reportFailure(operation: HistoryStorageOperation, error: unknown): void
   updateStorageStatus({ issue: { operation, kind: getHistoryStorageErrorKind(error) } });
 }
 
-function ensureInitialized(): Promise<void> {
-  if (initialized) return Promise.resolve();
-  if (!initPromise) {
-    initPromise = Promise.resolve()
-      .then(async () => {
-        try {
-          await migrateLegacyHistoryIfNeeded();
-          const loaded = (await getAllHistoryItems()).map(withUrl);
-          const previous = history;
-          setHistory(loaded);
-          revokeAll(previous);
-          initialized = true;
-          if (storageStatus.issue?.operation === 'load') updateStorageStatus({ issue: null });
-        } catch (error) {
-          reportFailure('load', error);
-        }
-      })
-      .finally(() => {
-        // A failed attempt must not prevent recovery without reloading the app.
-        initPromise = null;
-      });
+// Runs inside the same queue as writes so opening the gallery mid-save always
+// sees the committed image and never replaces an optimistic update.
+async function loadSnapshot(): Promise<void> {
+  await migrateLegacyHistoryIfNeeded();
+  const loaded = (await getAllHistoryItems()).map(withUrl);
+  const previous = history;
+  initialized = true;
+  setHistory(loaded);
+  revokeAll(previous);
+  if (storageStatus.issue?.operation === 'load') updateStorageStatus({ issue: null });
+}
+
+async function ensureInitialized(): Promise<void> {
+  snapshotRequested = true;
+  if (initialized) return;
+  try {
+    await loadSnapshot();
+  } catch (error) {
+    reportFailure('load', error);
   }
-  return initPromise;
 }
 
 function subscribe(listener: () => void): () => void {
@@ -118,10 +130,7 @@ function getStorageSnapshot(): HistoryStorageStatus {
 
 /** Serialize optimistic updates, rollbacks and retries with storage writes. */
 function enqueueMutation<T>(mutation: () => Promise<T>): Promise<T> {
-  const next = mutationQueue.then(async () => {
-    await ensureInitialized();
-    return mutation();
-  });
+  const next = mutationQueue.then(mutation);
   mutationQueue = next.then(
     () => undefined,
     () => undefined,
@@ -130,15 +139,20 @@ function enqueueMutation<T>(mutation: () => Promise<T>): Promise<T> {
 }
 
 async function trimHistory(): Promise<void> {
-  const { keep, overflow } = splitOverflow(history, MAX_HISTORY_ITEMS);
-  if (overflow.length === 0) {
-    if (storageStatus.issue?.operation === 'retention') updateStorageStatus({ issue: null });
-    return;
-  }
   try {
-    await deleteHistoryItems(overflow.map((item) => item.id));
-    setHistory(keep);
-    revokeAll(overflow);
+    // Legacy databases have no timestamp index. Only read rows on the first
+    // overflow, when retention actually needs their chronological order.
+    if (!initialized && (await countHistoryItems()) > MAX_HISTORY_ITEMS) {
+      await loadSnapshot();
+    }
+    const { keep, overflow } = splitOverflow(history, MAX_HISTORY_ITEMS);
+    if (overflow.length > 0) {
+      const ids = overflow.map((item) => item.id);
+      await deleteHistoryItems(ids);
+      pruneHistoryLabels(ids);
+      setHistory(keep);
+      revokeAll(overflow);
+    }
     if (storageStatus.issue?.operation === 'retention') updateStorageStatus({ issue: null });
   } catch (error) {
     // A failed cleanup must not roll back a committed image or revoke usable URLs.
@@ -147,19 +161,22 @@ async function trimHistory(): Promise<void> {
 }
 
 async function saveItem(stored: StoredHistoryItem, applyRetention = true): Promise<boolean> {
-  if (!initialized) {
+  if (snapshotRequested && !initialized) {
     pendingWrites.set(stored.id, stored);
     updateStorageStatus();
     return false;
   }
-  const item = withUrl(stored);
-  setHistory(sortHistoryItems([item, ...history]));
+  const item = initialized ? withUrl(stored) : null;
+  if (item) setHistory(sortHistoryItems([item, ...history]));
   try {
+    if (!initialized) await migrateLegacyHistoryIfNeeded();
     await putHistoryItem(stored);
   } catch (error) {
     pendingWrites.set(stored.id, stored);
-    setHistory(history.filter((entry) => entry.id !== item.id));
-    revokeAll([item]);
+    if (item) {
+      setHistory(history.filter((entry) => entry.id !== item.id));
+      revokeAll([item]);
+    }
     reportFailure('save', error);
     return false;
   }
@@ -205,6 +222,7 @@ async function addToHistory(
     ...(references ? { references } : {}),
   };
   return enqueueMutation(async () => {
+    if (snapshotRequested) await ensureInitialized();
     await saveItem(stored);
     return stored.id;
   });
@@ -212,12 +230,14 @@ async function addToHistory(
 
 async function removeFromHistory(id: string): Promise<void> {
   return enqueueMutation(async () => {
+    await ensureInitialized();
     if (!initialized) return;
     const previous = history;
     const removed = previous.find((item) => item.id === id);
     setHistory(previous.filter((item) => item.id !== id));
     try {
       await deleteHistoryItems([id]);
+      pruneHistoryLabels([id]);
       if (removed) revokeAll([removed]);
       if (storageStatus.issue?.operation === 'delete') updateStorageStatus({ issue: null });
     } catch (error) {
@@ -229,11 +249,13 @@ async function removeFromHistory(id: string): Promise<void> {
 
 async function clearHistory(): Promise<void> {
   return enqueueMutation(async () => {
+    await ensureInitialized();
     if (!initialized) return;
     const previous = history;
     setHistory([]);
     try {
       await clearHistoryItems();
+      pruneHistoryLabels(previous.map((item) => item.id));
       revokeAll(previous);
       if (storageStatus.issue?.operation === 'clear') updateStorageStatus({ issue: null });
     } catch (error) {
@@ -248,14 +270,10 @@ function retryHistoryStorage(): Promise<void> {
   if (retryPromise) return retryPromise;
   updateStorageStatus({ isRetrying: true });
   retryPromise = enqueueMutation(async () => {
-    if (!initialized) return;
     const retryRetention = storageStatus.issue?.operation === 'retention';
     // Reconcile committed rows first, including ambiguous failures and another tab's writes.
     try {
-      const loaded = (await getAllHistoryItems()).map(withUrl);
-      const previous = history;
-      setHistory(loaded);
-      revokeAll(previous);
+      await loadSnapshot();
       updateStorageStatus({ issue: null });
       const recoveringImages = pendingWrites.size > 0;
       for (const stored of pendingWrites.values()) {
@@ -292,17 +310,34 @@ export function useHistoryStorageStatus() {
   return { ...status, retryHistoryStorage };
 }
 
-export function useHistory() {
+const emptyHistory: HistoryItem[] = [];
+const getEmptySnapshot = () => emptyHistory;
+const skipSubscription = () => () => undefined;
+
+/** Generation-only tools never load or subscribe to the gallery. */
+export function useHistory({ writeOnly = false }: { writeOnly?: boolean } = {}) {
   useEffect(() => {
-    void ensureInitialized();
-  }, []);
-  const historyState = useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
+    // Concurrent readers (including StrictMode remounts) share one attempt;
+    // otherwise a second queued read could silently mask a temporary failure.
+    if (!writeOnly && !initialized && !readerPromise) {
+      readerPromise = enqueueMutation(ensureInitialized).finally(() => {
+        readerPromise = null;
+      });
+    }
+  }, [writeOnly]);
+  const snapshot = writeOnly ? getEmptySnapshot : getSnapshot;
+  const historyState = useSyncExternalStore(
+    writeOnly ? skipSubscription : subscribe,
+    snapshot,
+    snapshot,
+  );
   const getHistoryByType = useCallback(
     (type: string) => historyState.filter((item) => item.type === type),
     [historyState],
   );
   return {
     history: historyState,
+    initialized: !writeOnly && initialized,
     addToHistory,
     removeFromHistory,
     clearHistory,

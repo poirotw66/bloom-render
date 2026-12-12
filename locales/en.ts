@@ -1345,6 +1345,8 @@ export const enMessages: Record<string, string> = {
   'history.no_results': 'No results found',
   'history.search_placeholder': 'Search by type or options...',
   'history.filter_all': 'All',
+  'history.type.restore': 'Restoration',
+  'restore.retry_upscale': 'Retry local 2× upscale',
   'history.type.generate': 'Text to image',
   'history.type.editor': 'Editor',
   'history.type.portrait': 'Portrait',

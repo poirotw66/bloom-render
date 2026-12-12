@@ -133,7 +133,10 @@ export function useGenerationFailures(): UseGenerationFailuresResult {
         const partition = await waitForRun(
           runIndexedTasks(indices, async (index) => {
             if (run.controller.signal.aborted) throw new DOMException('Aborted', 'AbortError');
-            return task(index, run.controller.signal);
+            const value = await task(index, run.controller.signal);
+            if (isCurrent(run))
+              setState((prev) => ({ ...prev, succeededCount: prev.succeededCount + 1 }));
+            return value;
           }),
           run.controller.signal,
         );
@@ -175,7 +178,10 @@ export function useGenerationFailures(): UseGenerationFailuresResult {
         const partition = await waitForRun(
           runIndexedTasks(indices, async (index) => {
             if (run.controller.signal.aborted) throw new DOMException('Aborted', 'AbortError');
-            return task(index, run.controller.signal);
+            const value = await task(index, run.controller.signal);
+            if (isCurrent(run))
+              setState((prev) => ({ ...prev, succeededCount: prev.succeededCount + 1 }));
+            return value;
           }),
           run.controller.signal,
         );
@@ -187,7 +193,7 @@ export function useGenerationFailures(): UseGenerationFailuresResult {
           ...prev,
           failures: partition.failures,
           failedIndices,
-          succeededCount: prev.succeededCount + partition.results.length,
+          succeededCount: prev.requestedCount - failedIndices.length,
           isRetrying: false,
           isRunning: false,
         }));
@@ -211,7 +217,14 @@ export function useGenerationFailures(): UseGenerationFailuresResult {
     if (!run.retry) failedIndicesRef.current = [];
     if (mountedRef.current) {
       setState((prev) =>
-        run.retry ? { ...prev, isRetrying: false, isRunning: false } : EMPTY_STATE,
+        run.retry
+          ? {
+              ...prev,
+              succeededCount: prev.requestedCount - prev.failedIndices.length,
+              isRetrying: false,
+              isRunning: false,
+            }
+          : EMPTY_STATE,
       );
     }
   }, []);

@@ -44,6 +44,10 @@ Start tabs: **Upload** → **Generate** → **Photography Studio** → **ID phot
 - **One-tap 玩法** — 79 viral style templates (figurine, era, Taiwan, toys, art, retro, social, costume, holiday, pet); favorites/recent, filter chips, remix (`/r#…`).
 - **Multi-style collage** — Pick 4–6 玩法 styles from one photo and download a labeled collage (`/style-collage`).
 - **Multi-person synthesis** — Upload 2–4 portraits into a shared-frame viral style (`/multi-person`).
+- **My presets** — Save up to 20 named prompt, ratio and image-count combinations in this browser. Applying one keeps the current reference images.
+- **Continue in another tool** — Send a result to local enhancement, restoration or virtual try-on. Review the transferred image before generating.
+- **Session tasks** — Open the history panel for progress, cancellation and supported retries while the originating tool is open. Refreshing clears the task list. A provider may still charge for a cancelled request.
+- **Organize work** — Favorite results and search by local tags. Favorites share the 150-result retention limit. Download important work separately.
 - **History · share · compare** — Browse past runs; share cards; before/after slider.
 - **Structured poses and camera views** — Pose references carry stable pose groups, posture, camera view, height and framing. The original standing, hand-on-hip and seated studies supply front/three-quarter/profile/back views with aligned line-art and normalized synthetic depth images. View/representation selections retain exact IDs across generation, recipes, history and MCP; older materials and recipes remain compatible. [Pose reference guide](docs/POSE_VIEWS.md).
 - **Agent material tools (MCP)** — Read-only catalog browsing, bilingual keyword search, reference lookup and prompt/recipe composition over local stdio. See [MCP setup](mcp/README.md); no browser photos, keys or provider calls.

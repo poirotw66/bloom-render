@@ -12,6 +12,7 @@ vi.mock('../hooks/useDisplayResult', () => ({
   useDisplayResult: (result: string) => ({ displayResult: result, onEnhanced: vi.fn() }),
 }));
 vi.mock('./ResultImage', () => ({ default: () => <div>Result preview</div> }));
+vi.mock('./ContinueWithImage', () => ({ default: () => null }));
 vi.mock('./ResultActions', () => ({
   default: ({ extraActions }: { extraActions: React.ReactNode }) => (
     <div>

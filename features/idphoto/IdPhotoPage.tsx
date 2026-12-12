@@ -142,7 +142,7 @@ const IdPhotoPage: React.FC<IdPhotoPageProps> = ({ onImageSelected }) => {
             <IdPhotoUploadSection
               idPhotoPreviewUrl={id.idPhotoPreviewUrl}
               idPhotoError={id.idPhotoError}
-              idPhotoLoading={id.idPhotoLoading}
+              idPhotoLoading={id.idPhotoLoading || id.validating}
               isDraggingOver={id.isDraggingOver}
               onFileChange={id.handleIdPhotoFileChange}
               onGenerate={id.handleIdPhotoGenerate}

@@ -120,7 +120,7 @@ const PortraitPage: React.FC<PortraitPageProps> = ({ onImageSelected }) => {
             <PortraitUploadSection
               portraitPreviewUrl={portrait.portraitPreviewUrl}
               portraitError={portrait.portraitError}
-              portraitLoading={portrait.portraitLoading}
+              portraitLoading={portrait.portraitLoading || portrait.validating}
               isDraggingOver={portrait.isDraggingOver}
               onFileChange={portrait.handlePortraitFileChange}
               onGenerate={portrait.handlePortraitGenerate}

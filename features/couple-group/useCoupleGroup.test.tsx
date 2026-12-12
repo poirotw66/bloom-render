@@ -16,6 +16,11 @@ import { useCoupleGroup } from './useCoupleGroup';
 
 const addToHistory = vi.fn().mockResolvedValue('history-id');
 
+vi.mock('../../utils/imageValidation', () => ({
+  validateImageUploadMessage: async (file: File) =>
+    file.type.startsWith('image/') ? null : 'validation.error_not_image',
+}));
+
 vi.mock('../../hooks/useHistory', () => ({
   useHistory: () => ({
     history: [],
@@ -56,7 +61,7 @@ describe('useCoupleGroup handleGenerate', () => {
     runImageGeneration.mockResolvedValue('data:image/png;base64,couple');
     const { result } = renderHook(() => useCoupleGroup(), { wrapper });
 
-    act(() => {
+    await act(async () => {
       result.current.handleDrop({
         preventDefault: () => undefined,
         dataTransfer: { files: [samplePhoto('a.png'), samplePhoto('b.png')] },
@@ -83,7 +88,7 @@ describe('useCoupleGroup handleGenerate', () => {
     runImageGeneration.mockRejectedValue(new Error('error.api_key_missing'));
     const { result } = renderHook(() => useCoupleGroup(), { wrapper });
 
-    act(() => {
+    await act(async () => {
       result.current.handleDrop({
         preventDefault: () => undefined,
         dataTransfer: { files: [samplePhoto('a.png'), samplePhoto('b.png')] },
@@ -103,7 +108,7 @@ describe('useCoupleGroup handleGenerate', () => {
     let finish!: (url: string) => void;
     runImageGeneration.mockImplementation(() => new Promise((resolve) => (finish = resolve)));
     const { result } = renderHook(() => useCoupleGroup(), { wrapper });
-    act(() =>
+    await act(async () =>
       result.current.handleDrop({
         preventDefault() {},
         dataTransfer: { files: [samplePhoto('a.png'), samplePhoto('b.png')] },
@@ -137,17 +142,17 @@ function fileDrop(files: File[]): React.DragEvent {
 describe('incremental couple and group uploads', () => {
   it.each(['couple', 'group'] as const)(
     'appends chooser and dropped photos in %s mode without replacing earlier photos',
-    (mode) => {
+    async (mode) => {
       const { result } = renderHook(useCoupleGroup, { wrapper });
       if (mode === 'group') act(() => result.current.setMode('group'));
       const first = samplePhoto('first.png');
       const second = samplePhoto('second.png');
       const third = samplePhoto('third.png');
-      act(() => result.current.handleFileChange(fileSelection([first])));
-      act(() => result.current.handleFileChange(fileSelection([second])));
+      await act(async () => result.current.handleFileChange(fileSelection([first])));
+      await act(async () => result.current.handleFileChange(fileSelection([second])));
       expect(result.current.files).toEqual([first, second]);
       if (mode === 'group') {
-        act(() => result.current.handleDrop(fileDrop([third])));
+        await act(async () => result.current.handleDrop(fileDrop([third])));
         expect(result.current.files).toEqual([first, second, third]);
       }
     },
@@ -155,43 +160,43 @@ describe('incremental couple and group uploads', () => {
 
   it.each(['couple', 'group'] as const)(
     'keeps the first photos and caps additions at the %s capacity',
-    (mode) => {
+    async (mode) => {
       const { result } = renderHook(useCoupleGroup, { wrapper });
       if (mode === 'group') act(() => result.current.setMode('group'));
       const limit = mode === 'couple' ? 2 : 6;
       const initial = Array.from({ length: limit - 1 }, (_, index) => samplePhoto(`${index}.png`));
       const additions = [samplePhoto('next.png'), samplePhoto('excess.png')];
-      act(() => result.current.handleDrop(fileDrop(initial)));
-      act(() => result.current.handleFileChange(fileSelection(additions)));
+      await act(async () => result.current.handleDrop(fileDrop(initial)));
+      await act(async () => result.current.handleFileChange(fileSelection(additions)));
       expect(result.current.files).toEqual([...initial, additions[0]]);
-      act(() => result.current.handleDrop(fileDrop([samplePhoto('ignored.png')])));
+      await act(async () => result.current.handleDrop(fileDrop([samplePhoto('ignored.png')])));
       expect(result.current.files).toEqual([...initial, additions[0]]);
-      act(() => result.current.handleFileChange(fileSelection([])));
+      await act(async () => result.current.handleFileChange(fileSelection([])));
       expect(result.current.files).toEqual([...initial, additions[0]]);
     },
   );
 
-  it('appends a second dropped couple photo instead of replacing the first', () => {
+  it('appends a second dropped couple photo instead of replacing the first', async () => {
     const { result } = renderHook(useCoupleGroup, { wrapper });
     const first = samplePhoto('first.png');
     const second = samplePhoto('second.png');
-    act(() => result.current.handleDrop(fileDrop([first])));
-    act(() => result.current.handleDrop(fileDrop([second])));
+    await act(async () => result.current.handleDrop(fileDrop([first])));
+    await act(async () => result.current.handleDrop(fileDrop([second])));
     expect(result.current.files).toEqual([first, second]);
   });
 
-  it('retains the current selection for cancelled, invalid or excessive additions', () => {
+  it('retains the current selection for cancelled, invalid or excessive additions', async () => {
     const { result } = renderHook(useCoupleGroup, { wrapper });
     const first = samplePhoto('first.png');
-    act(() => result.current.handleFileChange(fileSelection([first])));
-    act(() => result.current.handleFileChange(fileSelection([])));
-    act(() =>
+    await act(async () => result.current.handleFileChange(fileSelection([first])));
+    await act(async () => result.current.handleFileChange(fileSelection([])));
+    await act(async () =>
       result.current.handleFileChange(
         fileSelection([new File(['text'], 'note.txt', { type: 'text/plain' })]),
       ),
     );
     expect(result.current.files).toEqual([first]);
-    act(() =>
+    await act(async () =>
       result.current.handleFileChange(
         fileSelection([samplePhoto('a.png'), samplePhoto('b.png'), samplePhoto('c.png')]),
       ),
@@ -211,22 +216,24 @@ describe('incremental couple and group uploads', () => {
     const { result } = renderHook(useCoupleGroup, { wrapper });
     act(() => result.current.setMode('group'));
     const initial = [samplePhoto('a.png'), samplePhoto('b.png'), samplePhoto('c.png')];
-    act(() => result.current.handleFileChange(fileSelection(initial)));
+    await act(async () => result.current.handleFileChange(fileSelection(initial)));
     let pending!: Promise<void>;
     await act(async () => {
       pending = result.current.handleGenerate();
       await Promise.resolve();
     });
     expect(result.current.loading).toBe(true);
-    act(() => result.current.handleFileChange(fileSelection([samplePhoto('replacement.png')])));
-    act(() => result.current.handleDrop(fileDrop([samplePhoto('drop.png')])));
+    await act(async () =>
+      result.current.handleFileChange(fileSelection([samplePhoto('replacement.png')])),
+    );
+    await act(async () => result.current.handleDrop(fileDrop([samplePhoto('drop.png')])));
     expect(result.current.files).toEqual(initial);
     await act(async () => {
       finish('data:image/png;base64,result');
       await pending;
     });
     expect(result.current.result).toBe('data:image/png;base64,result');
-    act(() => result.current.handleFileChange(fileSelection([])));
+    await act(async () => result.current.handleFileChange(fileSelection([])));
     expect(result.current.result).toBe('data:image/png;base64,result');
   });
 });

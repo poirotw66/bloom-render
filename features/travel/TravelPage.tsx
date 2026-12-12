@@ -144,12 +144,12 @@ const TravelPage: React.FC<TravelPageProps> = ({ onImageSelected }) => {
                 className={`${UI_BTN_SECONDARY} self-start`}
                 data-testid="travel-quick-upload"
                 onClick={() => {
+                  document.getElementById('image-upload-travel')?.click();
                   const section = document.getElementById('travel-photo-section');
                   section?.scrollIntoView({ block: 'start' });
                   section
                     ?.querySelector<HTMLButtonElement>('button[data-upload]')
                     ?.focus({ preventScroll: true });
-                  document.getElementById('image-upload-travel')?.click();
                 }}
               >
                 {t('start.upload_button')}
@@ -302,7 +302,7 @@ const TravelPage: React.FC<TravelPageProps> = ({ onImageSelected }) => {
                   setIsGroupMode={tr.setIsGroupMode}
                   removeFile={tr.removeFile}
                   error={tr.error}
-                  loading={tr.loading}
+                  loading={tr.loading || tr.validating}
                   isDraggingOver={tr.isDraggingOver}
                   onFileChange={tr.handleFileChange}
                   onGenerate={tr.handleGenerate}

@@ -8,6 +8,7 @@ import { LanguageProvider } from '../contexts/LanguageContext';
 import { ThemeProvider } from '../contexts/ThemeContext';
 import { MaterialBasketProvider } from '../contexts/MaterialBasketContext';
 import { ToolCommandsProvider, useToolCommands } from '../contexts/ToolCommandsContext';
+import { MATERIAL_PREFERENCES_STORAGE_KEY } from '../utils/materialPreferences';
 import { confirmDiscardUnsavedWork } from '../hooks/useUnsavedWork';
 import { getSettingsPanelOpen, resetSettingsPanelForTests } from '../utils/settingsPanel';
 
@@ -71,13 +72,47 @@ describe('global command palette', () => {
     const input = await open();
     expect(document.activeElement).toBe(input);
     fireEvent.change(input, { target: { value: '正面自然站姿' } });
-    expect(screen.getByRole('option', { name: /Relaxed front/ })).toBeTruthy();
+    expect(await screen.findByRole('option', { name: /Relaxed front/ })).toBeTruthy();
     fireEvent.change(input, { target: { value: 'relaxed' } });
-    expect(screen.getByRole('option', { name: /Relaxed front/ })).toBeTruthy();
+    expect(await screen.findByRole('option', { name: /Relaxed front/ })).toBeTruthy();
     fireEvent.keyDown(input, { key: 'Enter' });
     expect(screen.getByTestId('route').textContent).toBe('/materials/pose-relaxed-front');
     expect(screen.queryByRole('dialog')).toBeNull();
   });
+  it('pages broad searches and keeps the active option accessible across boundaries', async () => {
+    mount();
+    const input = await open();
+    expect(screen.getAllByRole('option').length).toBeLessThanOrEqual(40);
+    expect(screen.queryByRole('option', { name: /Relaxed front/ })).toBeNull();
+    fireEvent.change(input, { target: { value: 'pose' } });
+    fireEvent.click(await screen.findByRole('button', { name: 'Next' }));
+    expect(screen.getAllByRole('option')).toHaveLength(40);
+    const active = () => document.getElementById(input.getAttribute('aria-activedescendant')!)!;
+    expect(active().getAttribute('aria-posinset')).toBe('41');
+    fireEvent.keyDown(input, { key: 'ArrowUp' });
+    expect(active().getAttribute('aria-posinset')).toBe('40');
+    fireEvent.keyDown(input, { key: 'ArrowDown' });
+    expect(active().getAttribute('aria-posinset')).toBe('41');
+    fireEvent.change(input, { target: { value: '' } });
+    expect(active().getAttribute('aria-posinset')).toBe('1');
+    expect(screen.queryByRole('button', { name: 'Next' })).toBeNull();
+  });
+
+  it('includes deduplicated recent and favorite materials without a search', async () => {
+    localStorage.setItem(
+      MATERIAL_PREFERENCES_STORAGE_KEY,
+      JSON.stringify({
+        favoriteIds: ['pose-relaxed-front', 'pose-seated-profile'],
+        recentIds: ['pose-relaxed-front'],
+      }),
+    );
+    mount();
+    await open();
+    expect(await screen.findByRole('option', { name: /Relaxed front.*Recent/ })).toBeTruthy();
+    expect(screen.getAllByRole('option', { name: /Relaxed front/ })).toHaveLength(1);
+    expect(screen.getByRole('option', { name: /Seated profile.*Favorites/ })).toBeTruthy();
+  });
+
   it('keeps the palette and draft in place if navigation is declined', async () => {
     mount();
     const input = await open();
@@ -103,7 +138,7 @@ describe('global command palette', () => {
     mount();
     const input = await open();
     fireEvent.change(input, { target: { value: 'nothing-matches-this' } });
-    expect(screen.getByText('No matching tools or materials.').textContent).toContain(
+    expect((await screen.findByText('No matching tools or materials.')).textContent).toContain(
       'No matching',
     );
     fireEvent.keyDown(input, { key: 'Enter' });

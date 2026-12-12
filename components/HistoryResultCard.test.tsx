@@ -9,6 +9,7 @@ vi.mock('../contexts/LanguageContext', () => ({
   useLanguage: () => ({ language: state.language, t: (key: string) => key }),
 }));
 vi.mock('./ResultImage', () => ({ default: () => <div>Result</div> }));
+vi.mock('./ContinueWithImage', () => ({ default: () => null }));
 vi.mock('./ResultActions', () => ({ default: () => null }));
 vi.mock('./HistoryResultViewer', () => ({
   default: ({

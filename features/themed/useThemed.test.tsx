@@ -16,6 +16,11 @@ import { useThemed } from './useThemed';
 
 const addToHistory = vi.fn().mockResolvedValue('history-id');
 
+// jsdom cannot decode the fake image fixture.
+vi.mock('../../utils/imageValidation', () => ({
+  validateImageUploadMessage: vi.fn(async () => null),
+}));
+
 vi.mock('../../hooks/useHistory', () => ({
   useHistory: () => ({
     history: [],
@@ -60,7 +65,7 @@ describe('useThemed handleThemedGenerate', () => {
     generateThemedPhoto.mockResolvedValue('data:image/png;base64,themed');
     const { result } = renderHook(() => useThemed(), { wrapper });
 
-    act(() => {
+    await act(async () => {
       result.current.handleDrop({
         preventDefault: () => undefined,
         dataTransfer: { files: [samplePhoto()] },
@@ -87,7 +92,7 @@ describe('useThemed handleThemedGenerate', () => {
     generateThemedPhoto.mockRejectedValue(new Error('error.api_key_missing'));
     const { result } = renderHook(() => useThemed(), { wrapper });
 
-    act(() => {
+    await act(async () => {
       result.current.handleDrop({
         preventDefault: () => undefined,
         dataTransfer: { files: [samplePhoto()] },
