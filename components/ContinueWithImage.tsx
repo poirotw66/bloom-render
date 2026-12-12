@@ -22,6 +22,10 @@ export default function ContinueWithImage({
   const [error, setError] = useState<string | null>(null);
   const zh = language === 'zh-TW';
   const tools = [
+    [ROUTES.LAYERS, t('history.type.layers')],
+    [ROUTES.QUALITY, t('history.type.quality')],
+    [ROUTES.CONVERT, t('history.type.convert')],
+    [ROUTES.FLOWS, t('history.type.flows')],
     [ROUTES.WORKSHOP, t('history.type.workshop')],
     [ROUTES.ENHANCE, t('enhance.title')],
     ...(isDemoMode

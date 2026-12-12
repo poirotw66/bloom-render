@@ -6,7 +6,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
-import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter, useLocation } from 'react-router-dom';
 import App from './App';
 import AmbientBackground from './components/AmbientBackground';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -32,6 +32,17 @@ function AppWithMotionPause() {
   );
 }
 
+function LocalizedApp() {
+  const { pathname } = useLocation();
+  return (
+    <LanguageProvider homeOnly={import.meta.env.PROD && pathname === '/'}>
+      <I18nErrorBoundary>
+        <AppWithMotionPause />
+      </I18nErrorBoundary>
+    </LanguageProvider>
+  );
+}
+
 const rootElement = document.getElementById('root');
 if (!rootElement) {
   throw new Error('Could not find root element to mount to');
@@ -46,11 +57,7 @@ root.render(
       <BrowserRouter basename={basename}>
         <ThemeProvider>
           <SettingsProvider>
-            <LanguageProvider>
-              <I18nErrorBoundary>
-                <AppWithMotionPause />
-              </I18nErrorBoundary>
-            </LanguageProvider>
+            <LocalizedApp />
           </SettingsProvider>
         </ThemeProvider>
       </BrowserRouter>

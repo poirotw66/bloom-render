@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import JSZip from 'jszip';
 import { setHistoryLabel, pruneHistoryLabels } from './historyLabels';
-import { buildHistoryArchive, readHistoryArchive } from './historyArchive';
+import { buildHistoryArchive, readHistoryArchive, historyVolumes } from './historyArchive';
 import type { StoredHistoryItem } from './historyDb';
 
 function record(options: Record<string, unknown> = {}): StoredHistoryItem {
@@ -163,4 +163,27 @@ describe('studio backup import', () => {
     const { items } = await readHistoryArchive(await buildHistoryArchive([item]));
     expect(items[0].options?.steps).toEqual([{ tool: 'brand', color: '#abcdef', text: 'Test' }]);
   });
+});
+it('splits between complete records and checks image content on restore', async () => {
+  const a = record(),
+    b = { ...a, id: 'second' };
+  expect(historyVolumes([a, b], 50)).toEqual([[a], [b]]);
+  const zip = await JSZip.loadAsync(await (await buildHistoryArchive([a])).arrayBuffer());
+  zip.file('records/001/result.webp', 'altered');
+  await expect(readHistoryArchive(await zip.generateAsync({ type: 'blob' }))).rejects.toThrow();
+  await expect(buildHistoryArchive([a, a])).rejects.toThrow();
+});
+it('restores graph parents and quality weights without leaking step credentials', async () => {
+  const a = {
+    ...record({ nodes: [{ parent: -1, step: { tool: 'color', apiKey: 'hidden' } }] }),
+    type: 'flows',
+  };
+  const b = {
+    ...record({ weights: [1, 0.5], negative: 'wires', apiKey: 'hidden' }),
+    type: 'quality',
+    id: 'second',
+  };
+  const { items } = await readHistoryArchive(await buildHistoryArchive([a, b]));
+  expect(items[0].options).toEqual({ nodes: [{ parent: -1, step: { tool: 'color' } }] });
+  expect(items[1].options).toEqual({ weights: [1, 0.5], negative: 'wires' });
 });

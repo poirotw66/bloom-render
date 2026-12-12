@@ -40,6 +40,26 @@ export const ROUTE_SEO = {
     description:
       'AI photo editing: retouch, filters, and adjustments. 智慧修圖、濾鏡與專業調整 — edit in your browser.',
   },
+  '/layers': {
+    title: 'Layer editor — BloomRender',
+    description: 'BloomRender Layer editor · 圖層編輯器',
+  },
+  '/quality': {
+    title: 'Quality lab — BloomRender',
+    description: 'BloomRender Quality lab · 品質實驗室',
+  },
+  '/flows': {
+    title: 'Workflow builder — BloomRender',
+    description: 'BloomRender Workflow builder · 流程設計器',
+  },
+  '/convert': {
+    title: 'Image converter — BloomRender',
+    description: 'BloomRender Image converter · 圖片轉檔',
+  },
+  '/vault': {
+    title: 'Storage and sync — BloomRender',
+    description: 'BloomRender Storage and sync · 資料與同步',
+  },
   '/workshop': {
     title: 'Photo workshop — BloomRender',
     description:

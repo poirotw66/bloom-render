@@ -12,6 +12,10 @@ export default function StudioDirectory() {
     [
       z ? '影像工具' : 'Image tools',
       [
+        R.LAYERS,
+        R.QUALITY,
+        R.FLOWS,
+        R.CONVERT,
         R.WORKSHOP,
         'resize',
         'crop',
@@ -21,13 +25,16 @@ export default function StudioDirectory() {
         'background',
         'extend',
         'remove',
+        'eraseText',
+        'poster',
+        'cutout',
         'product',
         R.ENHANCE,
         R.RESTORE,
       ],
     ],
     [z ? '素材' : 'Materials', [R.MATERIALS, R.PROMPT_GALLERY]],
-    [z ? '作品庫' : 'Library', [R.HISTORY, R.DRAFTS]],
+    [z ? '作品庫' : 'Library', [R.HISTORY, R.DRAFTS, R.VAULT]],
   ] as const;
   const labels: Record<string, string> = {
     [R.GENERATE]: t('history.type.generate'),
@@ -38,6 +45,11 @@ export default function StudioDirectory() {
     [R.THEMED]: t('history.type.themed'),
     [R.COUPLE_GROUP]: t('start.tab_couple_group'),
     [R.TRY_ON]: t('history.type.tryon'),
+    [R.LAYERS]: t('history.type.layers'),
+    [R.QUALITY]: t('history.type.quality'),
+    [R.FLOWS]: t('history.type.flows'),
+    [R.CONVERT]: t('history.type.convert'),
+    [R.VAULT]: t('history.type.vault'),
     [R.WORKSHOP]: t('history.type.workshop'),
     [R.ENHANCE]: t('history.type.enhance'),
     [R.RESTORE]: t('history.type.restore'),
@@ -47,7 +59,7 @@ export default function StudioDirectory() {
     [R.DRAFTS]: t('studio.drafts'),
   };
   return (
-    <nav className="home-section" id="directory" aria-labelledby="directory-title">
+    <section className="home-section" id="directory" aria-labelledby="directory-title">
       <div className="wrap home-wrap studio-map">
         <h2 id="directory-title">{z ? '所有工具' : 'All tools'}</h2>
         <details>
@@ -83,6 +95,6 @@ export default function StudioDirectory() {
           </div>
         ))}
       </div>
-    </nav>
+    </section>
   );
 }

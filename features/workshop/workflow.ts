@@ -15,6 +15,10 @@ export { tools, type Tool };
 export const instructions: Partial<Record<Tool, string>> = {
   background: 'Replace only the background. Preserve the subject and harmonize shadows.',
   extend: 'Outpaint the empty border naturally. Do not change the original centered image.',
+  poster:
+    'Design a professional product advertising poster using the original product unchanged. Compose an editorial layout with legible typography, exact supplied headline and no invented claims.',
+  eraseText:
+    'Remove the specified unwanted text from this photo and reconstruct the underlying surface. Preserve product details and the rest of the image.',
   remove:
     'Erase the object in the specified rectangle. Reconstruct the underlying scene seamlessly.',
   product:
@@ -131,6 +135,8 @@ function asFile(ctx: CanvasRenderingContext2D) {
   return dataURLtoFile(ctx.canvas.toDataURL(), 'stage.png');
 }
 async function render(file: File, s: Step, settings: ServiceSettings, reference?: File) {
+  if (s.tool === 'cutout')
+    return (await import('../../services/localEnhance')).removeBackground(file);
   const prompt = instructions[s.tool];
   if (prompt && s.tool !== 'remove' && s.tool !== 'extend') {
     return runImageGeneration({

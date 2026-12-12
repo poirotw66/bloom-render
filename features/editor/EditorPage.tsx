@@ -105,7 +105,7 @@ const EditorPage: React.FC = () => {
     }
   }, [awaitUpload]);
 
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const settings = useSettings();
   const { theme } = useTheme();
   const editorTheme = getEditorThemeClasses(theme);
@@ -615,6 +615,18 @@ const EditorPage: React.FC = () => {
           )}
         </div>
 
+        {!isLoading && currentImage && (
+          <button
+            type="button"
+            className={UI_BTN_PRIMARY}
+            onClick={() => {
+              if (confirmDiscardUnsavedWork(t('main.unsaved_confirm')))
+                navigate(ROUTES.LAYERS, { state: { toolImage: currentImage } });
+            }}
+          >
+            {language === 'zh-TW' ? '在圖層編輯器開啟' : 'Open in layer editor'}
+          </button>
+        )}
         {!isLoading && currentImage && <ContinueWithImage image={currentImage} />}
         <div className="flex flex-wrap items-center justify-center gap-3 mt-6">
           <button

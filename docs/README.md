@@ -4,6 +4,9 @@ User- and contributor-facing docs for BloomRender. Internal planning notes were 
 
 | Doc                                                  | Audience     | Description                                                                                         |
 | ---------------------------------------------------- | ------------ | --------------------------------------------------------------------------------------------------- |
+| [STUDIO.md](./STUDIO.md)                             | Users        | Workflow branches, recovery, conversion and encrypted backups                                       |
+| [LAYERS.md](./LAYERS.md)                             | Users        | Non-destructive image editing, masks and portable projects                                          |
+| [QUALITY.md](./QUALITY.md)                           | Users        | Series, reference fidelity, model benchmarks and billing                                            |
 | [showcase/](./showcase/README.md)                    | README       | Current Wave K/L UI screenshots + core-flow GIF used by the root README                             |
 | [BLOOMRENDER_MANUAL.md](./BLOOMRENDER_MANUAL.md)     | Users        | Illustrated walkthrough (Traditional Chinese): generate, ID photo, portrait, travel, try-on, editor |
 | [SCENE_IMAGES_SOURCES.md](./SCENE_IMAGES_SOURCES.md) | Setup        | Scene thumbs/refs layout and optional full-res downloads                                            |

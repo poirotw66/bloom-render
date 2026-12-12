@@ -85,45 +85,60 @@ export function getInitialLanguage(): Language {
   return readStoredLanguage() ?? detectBrowserLanguage();
 }
 
-export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [active, setActive] = useState<{ language: Language; messages?: Messages }>(() => {
+export const LanguageProvider: React.FC<{ children: ReactNode; homeOnly?: boolean }> = ({
+  children,
+  homeOnly = false,
+}) => {
+  const [active, setActive] = useState<{
+    language: Language;
+    messages?: Messages;
+    limited: boolean;
+  }>(() => {
     const language = getInitialLanguage();
-    return { language, messages: getLoadedMessages(language) };
+    return {
+      language,
+      messages: getLoadedMessages(language, homeOnly),
+      limited: homeOnly && !getLoadedMessages(language),
+    };
   });
   const [loadError, setLoadError] = useState(false);
   const requestedLanguage = useRef(active.language);
   const requestId = useRef(0);
   const language = active.language;
 
-  const setLanguage = useCallback((lang: Language) => {
-    requestedLanguage.current = lang;
-    const current = ++requestId.current;
-    setLoadError(false);
-    const commit = (messages: Messages) => {
-      if (requestId.current !== current) return;
-      setActive({ language: lang, messages });
-      try {
-        localStorage.setItem(STORAGE_KEY_LANGUAGE, lang);
-      } catch {
-        /* private mode */
+  const setLanguage = useCallback(
+    (lang: Language) => {
+      requestedLanguage.current = lang;
+      const current = ++requestId.current;
+      setLoadError(false);
+      const commit = (messages: Messages) => {
+        if (requestId.current !== current) return;
+        setActive({ language: lang, messages, limited: homeOnly && !getLoadedMessages(lang) });
+        try {
+          localStorage.setItem(STORAGE_KEY_LANGUAGE, lang);
+        } catch {
+          /* private mode */
+        }
+      };
+      const cached = getLoadedMessages(lang, homeOnly);
+      if (cached) {
+        commit(cached);
+        return;
       }
-    };
-    const cached = getLoadedMessages(lang);
-    if (cached) {
-      commit(cached);
-      return;
-    }
-    void loadMessages(lang).then(commit, () => {
-      if (requestId.current === current) setLoadError(true);
-    });
-  }, []);
+      void loadMessages(lang, homeOnly).then(commit, () => {
+        if (requestId.current === current) setLoadError(true);
+      });
+    },
+    [homeOnly],
+  );
 
+  const needsMessages = !active.messages || (!homeOnly && active.limited);
   useEffect(() => {
-    if (!active.messages) setLanguage(requestedLanguage.current);
+    if (needsMessages) setLanguage(requestedLanguage.current);
     return () => {
       requestId.current += 1;
     };
-  }, [active.messages, setLanguage]);
+  }, [needsMessages, setLanguage]);
 
   useEffect(() => {
     document.documentElement.lang = language === 'zh-TW' ? 'zh-TW' : 'en';
@@ -143,7 +158,7 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
   const errorLabel =
     language === 'zh-TW' ? '無法載入語言，請重試。' : 'Unable to load language. Please retry.';
   const retryLabel = language === 'zh-TW' ? '重試' : 'Retry';
-  if (!active.messages) {
+  if (needsMessages) {
     return (
       <div
         role={loadError ? 'alert' : 'status'}

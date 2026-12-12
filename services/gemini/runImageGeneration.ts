@@ -10,6 +10,11 @@ import { fileToPartAuto, type ServiceSettings } from './shared';
 
 export interface RunImageGenerationOptions {
   prompt: string;
+  /** Per-output identifier. Different variations must use different ids. */
+  requestId?: string;
+  timeoutMs?: number;
+  negativePrompt?: string;
+  onCost?: (reportedUsd: number | undefined) => void;
   images?: File[];
   /** Binary edit mask (white = change). Forwarded only when the provider supports it. */
   mask?: File;
@@ -49,9 +54,54 @@ function resolveProvider(settings?: ServiceSettings): ImageProviderId {
 /**
  * Generate one image via the selected provider. Returns a data URL.
  */
-export async function runImageGeneration(options: RunImageGenerationOptions): Promise<string> {
+const inFlight = new Map<
+  string | RunImageGenerationOptions,
+  { input: RunImageGenerationOptions; job: Promise<string> }
+>();
+function sameOutput(a: RunImageGenerationOptions, b: RunImageGenerationOptions) {
+  return (
+    a === b ||
+    (a.prompt === b.prompt &&
+      a.negativePrompt === b.negativePrompt &&
+      a.settings?.apiKey === b.settings?.apiKey &&
+      a.settings?.provider === b.settings?.provider &&
+      a.settings?.model === b.settings?.model &&
+      a.imageSize === b.imageSize &&
+      a.aspectRatio === b.aspectRatio &&
+      a.mask === b.mask &&
+      a.includeImageConfig === b.includeImageConfig &&
+      a.context === b.context &&
+      a.viralTemplateId === b.viralTemplateId &&
+      a.images?.length === b.images?.length &&
+      (a.images ?? []).every((file, index) => b.images?.[index] === file))
+  );
+}
+const completed = new Map<string, number>();
+
+export function runImageGeneration(options: RunImageGenerationOptions): Promise<string> {
+  const key = options.requestId || options;
+  const active = inFlight.get(key);
+  if (active)
+    return sameOutput(active.input, options)
+      ? active.job
+      : Promise.reject(new Error('error.invalid_request'));
+  const now = Date.now();
+  for (const [id, expires] of completed) if (expires <= now) completed.delete(id);
+  if (typeof key === 'string' && completed.has(key))
+    return Promise.reject(new Error('error.invalid_request'));
+  const job = generate(options).finally(() => {
+    inFlight.delete(key);
+    if (typeof key === 'string') completed.set(key, Date.now() + 300000);
+  });
+  inFlight.set(key, { input: options, job });
+  return job;
+}
+
+async function generate(options: RunImageGenerationOptions): Promise<string> {
+  const prompt = options.negativePrompt?.trim()
+    ? options.prompt + '\nAvoid: ' + options.negativePrompt.trim()
+    : options.prompt;
   const {
-    prompt,
     images = [],
     mask,
     settings,
@@ -77,6 +127,21 @@ export async function runImageGeneration(options: RunImageGenerationOptions): Pr
     viralTemplateId,
   });
 
+  if (providerId !== 'demo') {
+    const { providerCapabilities } = await import('../imageProviders/capabilities');
+    const caps = providerCapabilities(providerId, model);
+    if (
+      !caps.supported ||
+      (imageSize && !caps.resolutions.includes(imageSize)) ||
+      images.length > caps.maxReferences ||
+      (mask && !caps.nativeMask) ||
+      (options.timeoutMs !== undefined &&
+        (!Number.isFinite(options.timeoutMs) ||
+          options.timeoutMs < 1 ||
+          options.timeoutMs > 600000))
+    )
+      throw new Error('error.invalid_request');
+  }
   const imageParts = await filesToImageParts(images, settings?.abortSignal);
   const maskParts = mask ? await filesToImageParts([mask], settings?.abortSignal) : [];
   settings?.abortSignal?.throwIfAborted();
@@ -98,11 +163,18 @@ export async function runImageGeneration(options: RunImageGenerationOptions): Pr
         aspectRatio,
         imageSize,
         signal: settings?.abortSignal,
+        timeoutMs: options.timeoutMs,
+        rejectedOnly: true,
         includeImageConfig,
         context,
         viralTemplateId,
       }),
   );
 
+  try {
+    options.onCost?.(result.costUsd);
+  } catch {
+    /* Metrics cannot invalidate a paid result. */
+  }
   return result.dataUrl;
 }

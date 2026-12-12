@@ -167,6 +167,8 @@ export async function withRetryAndTimeout<T>(
     signal?: AbortSignal;
     timeoutMs?: number;
     maxRetries?: number;
+    /** For generation POSTs, retry explicit rate-limit rejections only. */
+    rejectedOnly?: boolean;
   } = {},
 ): Promise<T> {
   const timeoutMs = options.timeoutMs ?? REQUEST_TIMEOUT_MS;
@@ -185,10 +187,16 @@ export async function withRetryAndTimeout<T>(
 
     const combined = combineAbortSignals(options.signal, timeoutController.signal);
 
+    const abort = () => new DOMException('Aborted', 'AbortError');
+    let onAbort: () => void;
+    const stopped = new Promise<never>((_, reject) => {
+      onAbort = () => reject(abort());
+      combined.addEventListener('abort', onAbort, { once: true });
+    });
     try {
-      const result = await operation(combined);
-      clearTimeout(timer);
-      return result;
+      // SDK operations do not all observe AbortSignal. Stop waiting even if the remote
+      // request continues, and never retry a timeout.
+      return await Promise.race([operation(combined), stopped]);
     } catch (err) {
       clearTimeout(timer);
 
@@ -206,12 +214,17 @@ export async function withRetryAndTimeout<T>(
       }
 
       lastError = err;
-      if (attempt >= maxRetries || !shouldRetryError(err)) {
+      const safe =
+        !options.rejectedOnly || (err instanceof Error && (err as RetryableError).status === 429);
+      if (!safe || attempt >= maxRetries || !shouldRetryError(err)) {
         throw err;
       }
 
       const delay = computeBackoffMs(attempt, getRetryAfterMsFromError(err));
       await sleep(delay, options.signal);
+    } finally {
+      clearTimeout(timer);
+      combined.removeEventListener('abort', onAbort!);
     }
   }
 

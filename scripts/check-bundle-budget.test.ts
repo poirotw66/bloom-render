@@ -6,6 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   checkBundleBudget,
+  checkHomeTransfer,
   checkMultiPersonBundle,
   checkLocaleDataBudget,
 } from './check-bundle-budget.mjs';
@@ -32,6 +33,22 @@ describe('production bundle budget', () => {
     const result = checkBundleBudget(manifest(), () => new TextEncoder().encode('small chunk'));
     expect(result.homeGzipBytesByLanguage.en).toBeGreaterThan(result.entryGzipBytes);
     expect(result.homeGzipBytesByLanguage.en).toBe(result.homeGzipBytesByLanguage['zh-TW']);
+  });
+
+  it('counts the homepage JSON and requires it alongside the existing full locale fallback', () => {
+    const home = {
+      en: 'locale-messages-en-home-0123456789abcdef.json',
+      'zh-TW': 'locale-messages-zh-TW-home-0123456789abcdef.json',
+    };
+    const result = checkHomeTransfer(manifest(), (file: string) =>
+      new TextEncoder().encode(
+        file === 'locale-data-manifest.json' ? JSON.stringify({ home }) : 'chunk',
+      ),
+    );
+    expect(result.byLanguage.en).toBeGreaterThan(0);
+    expect(() => checkHomeTransfer(manifest(), () => new TextEncoder().encode('{}'))).toThrow(
+      'Missing homepage dictionary',
+    );
   });
 
   it('rejects an eager locale or generator even when it fits under the byte limit', () => {

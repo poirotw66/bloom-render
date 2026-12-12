@@ -30,6 +30,10 @@ const FEATURE_OPTIONS: Record<string, readonly string[]> = {
   enhance: ['task'],
   'style-collage': ['layoutMode', 'showLabels', 'showBorder', 'gap', 'exportFormat'],
   'multi-person': ['templateId', 'poseId', 'fileCount'],
+  layers: ['style', 'mode', 'weight', 'batchIndex'],
+  quality: ['mode', 'negative', 'scene', 'size', 'ratio', 'preserve', 'resolvedPrompt'],
+  flows: ['style', 'mode', 'weight', 'batchIndex'],
+  convert: ['style', 'mode', 'weight', 'batchIndex'],
   workshop: ['batchIndex'],
 };
 
@@ -69,6 +73,27 @@ export function historyArchiveOptions(item: StoredHistoryItem): Record<string, u
     )
   ) {
     result.materialIds = [...source.materialIds];
+  }
+  if (
+    item.type === 'quality' &&
+    Array.isArray(source.weights) &&
+    source.weights.length <= 32 &&
+    source.weights.every(Number.isFinite)
+  )
+    result.weights = [...source.weights];
+  if (
+    item.type === 'flows' &&
+    Array.isArray(source.nodes) &&
+    source.nodes.length <= 20 &&
+    source.nodes.every((n, i) => Number.isInteger(n?.parent) && n.parent >= -1 && n.parent < i)
+  ) {
+    result.nodes = source.nodes.map((n) => ({
+      parent: n.parent,
+      step: (
+        historyArchiveOptions({ ...item, type: 'workshop', options: { steps: [n.step] } })
+          .steps as unknown[]
+      )[0],
+    }));
   }
   if (item.type === 'workshop' && Array.isArray(source.steps) && source.steps.length <= 10) {
     const keys = [
@@ -127,22 +152,43 @@ export async function buildHistoryArchive(
   const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
   const records = [];
+  const ids = new Set<string>();
+  for (const item of items) {
+    const id = safeText(item.id, 128);
+    check(
+      id &&
+        !ids.has(id) &&
+        Object.hasOwn(FEATURE_OPTIONS, item.type) &&
+        Number.isSafeInteger(item.timestamp) &&
+        item.timestamp >= 0 &&
+        item.timestamp <= Date.now() + 86400000 &&
+        item.blob.type !== 'image/svg+xml',
+    );
+    ids.add(id);
+  }
+  const sums: Record<string, string> = {};
+  async function attach(path: string, image: Blob) {
+    check(image.size > 0 && image.size <= 64 * MiB && extension(image) !== 'bin');
+    const bytes = await image.arrayBuffer();
+    sums[path] = await checksum(bytes);
+    zip.file(path, bytes, { date: now, createFolders: false });
+  }
   const { parents } = historyVersions(items);
   const labels = getHistoryLabels();
   for (const [index, item] of items.entries()) {
     const directory = `records/${String(index + 1).padStart(3, '0')}`;
     const output = `${directory}/result.${extension(item.blob)}`;
-    zip.file(output, await item.blob.arrayBuffer());
+    await attach(output, item.blob);
     const source = item.sourceBlob
       ? `${directory}/source.${extension(item.sourceBlob)}`
       : undefined;
-    if (source && item.sourceBlob) zip.file(source, await item.sourceBlob.arrayBuffer());
+    if (source && item.sourceBlob) await attach(source, item.sourceBlob);
     const references = [];
     for (const [referenceIndex, ref] of (
       normalizeHistoryReferences(item.references) ?? []
     ).entries()) {
       const file = `${directory}/${ref.role}-${referenceIndex + 1}.${extension(ref.blob)}`;
-      zip.file(file, await ref.blob.arrayBuffer());
+      await attach(file, ref.blob);
       references.push({
         role: ref.role,
         file,
@@ -186,32 +232,69 @@ export async function buildHistoryArchive(
         : {}),
     });
   }
-  zip.file(
-    'metadata.json',
-    JSON.stringify(
-      {
-        app: 'BloomRender',
-        type: 'generation-history',
-        version: 1,
-        exportedAt: now.toISOString(),
-        records,
-      },
-      null,
-      2,
-    ),
+  const metadata = JSON.stringify(
+    {
+      app: 'BloomRender',
+      type: 'generation-history',
+      version: 1,
+      checksums: sums,
+      exportedAt: now.toISOString(),
+      records,
+    },
+    null,
+    2,
   );
-  return zip.generateAsync({ type: 'blob' });
+  check(new Blob([metadata]).size <= 16 * MiB && records.length > 0 && records.length <= 1000);
+  zip.file('metadata.json', metadata, { date: now });
+  const output = await zip.generateAsync({ type: 'blob' });
+  check(output.size <= maxArchive);
+  return output;
 }
 
+async function checksum(bytes: ArrayBuffer) {
+  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), (n) =>
+    n.toString(16).padStart(2, '0'),
+  ).join('');
+}
+
+// Each volume is independent. Reserve space for ZIP headers and metadata.
+export function historyVolumes(items: readonly StoredHistoryItem[], limit = 240 * MiB) {
+  const volumes: StoredHistoryItem[][] = [];
+  let part: StoredHistoryItem[] = [];
+  let size = 0;
+  for (const item of items) {
+    const bytes =
+      item.blob.size +
+      (item.sourceBlob?.size ?? 0) +
+      (item.references ?? []).reduce((total, ref) => total + ref.blob.size, 0);
+    check(bytes <= maxArchive - 18 * MiB && Object.hasOwn(FEATURE_OPTIONS, item.type));
+    if (part.length && (part.length >= 200 || size + bytes > limit)) {
+      volumes.push(part);
+      part = [];
+      size = 0;
+    }
+    part.push(item);
+    size += bytes;
+  }
+  if (part.length) volumes.push(part);
+  return volumes;
+}
 export async function downloadHistoryArchive(items: readonly StoredHistoryItem[]): Promise<void> {
-  if (!items.length) return;
-  const blob = await buildHistoryArchive(items);
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = `bloomrender-history-${Date.now()}.zip`;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const parts = historyVolumes(items);
+  const stamp = Date.now();
+  for (const [i, part] of parts.entries()) {
+    const blob = await buildHistoryArchive(part);
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download =
+      'bloomrender-history-' +
+      stamp +
+      (parts.length > 1 ? '-' + (i + 1) + '-of-' + parts.length : '') +
+      '.zip';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
 }
 
 const MiB = 1024 * 1024;
@@ -301,6 +384,8 @@ export async function readHistoryArchive(file: Blob) {
       );
       const blob = await readEntry(zip, path, Math.min(remaining, 64 * MiB), formats[ext]);
       check(blob.size);
+      if (manifest.checksums !== undefined)
+        check(manifest.checksums?.[path] === (await checksum(await blob.arrayBuffer())));
       remaining -= blob.size;
       return blob;
     };
@@ -327,7 +412,8 @@ export async function readHistoryArchive(file: Blob) {
       ]);
       check(
         normalized?.length === 1 &&
-          (ref.role !== 'person' || item.type === 'multi-person' || item.type === 'workshop'),
+          (ref.role !== 'person' ||
+            ['quality', 'multi-person', 'workshop', 'flows'].includes(item.type)),
       );
       item.references.push(normalized[0]);
     }

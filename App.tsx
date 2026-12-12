@@ -24,6 +24,11 @@ import { CommandPaletteProvider } from './contexts/CommandPaletteContext';
 const StarNudge = lazy(() => import('./components/StarNudge'));
 const HistoryStorageNotice = lazy(() => import('./components/HistoryStorageNotice'));
 const Drafts = lazy(() => import('./features/drafts/DraftsPage'));
+const LayersPage = lazy(() => import('./features/layers/LayersPage'));
+const QualityPage = lazy(() => import('./features/quality/QualityPage'));
+const FlowsPage = lazy(() => import('./features/flows/FlowsPage'));
+const ConvertPage = lazy(() => import('./features/convert/ConvertPage'));
+const VaultPage = lazy(() => import('./features/vault/VaultPage'));
 const Workshop = lazy(() => import('./features/workshop/WorkshopPage'));
 const HomeFooter = lazy(() => import('./components/HomeFooter'));
 const StartScreen = lazy(() => import('./components/StartScreen'));
@@ -158,6 +163,11 @@ const App: React.FC = () => {
               >
                 <Routes>
                   <Route path={ROUTES.DRAFTS} element={<Drafts />} />
+                  <Route path={ROUTES.LAYERS} element={<LayersPage />} />
+                  <Route path={ROUTES.QUALITY} element={<QualityPage />} />
+                  <Route path={ROUTES.FLOWS} element={<FlowsPage />} />
+                  <Route path={ROUTES.CONVERT} element={<ConvertPage />} />
+                  <Route path={ROUTES.VAULT} element={<VaultPage />} />
                   <Route path={ROUTES.WORKSHOP} element={<Workshop />} />
                   <Route
                     path={ROUTES.HOME}

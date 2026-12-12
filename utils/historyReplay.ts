@@ -26,6 +26,14 @@ export function routeForHistoryType(type: string): AppRoutePath {
   switch (type) {
     case 'id-batch':
       return ROUTES.ID_PHOTO_BATCH;
+    case 'layers':
+      return ROUTES.LAYERS;
+    case 'quality':
+      return ROUTES.QUALITY;
+    case 'flows':
+      return ROUTES.FLOWS;
+    case 'convert':
+      return ROUTES.CONVERT;
     case 'workshop':
       return ROUTES.WORKSHOP;
     case 'multi-person':

@@ -15,6 +15,10 @@ export const HISTORY_TYPES = [
   'enhance',
   'multi-person',
   'style-collage',
+  'layers',
+  'quality',
+  'flows',
+  'convert',
   'workshop',
 ] as const;
 

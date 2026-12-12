@@ -1,3 +1,4 @@
+import { checkpoint, persistCheckpoint } from '../../utils/checkpoints';
 import { useStudioDraft } from '../../hooks/useStudioDraft';
 import { useHistoryReplay } from '../../hooks/useHistoryReplay';
 /**
@@ -48,7 +49,22 @@ interface IdPhotoBatchPageProps {
 }
 
 const IdPhotoBatchPage: React.FC<IdPhotoBatchPageProps> = ({ onImageSelected }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const zh = language === 'zh-TW';
+  type SavedBatch = { files: File[]; completed: Record<number, string> };
+  const [saved, offer] = useState<SavedBatch>();
+  const [completed, keep] = useState<Record<number, string>>({});
+  useEffect(() => {
+    let live = true;
+    void checkpoint<SavedBatch>('id-batch')
+      .then((data) => {
+        if (live) offer(data);
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
   const { theme } = useTheme();
   const settings = useSettings();
   const batch = useBatchProcessing<
@@ -127,7 +143,21 @@ const IdPhotoBatchPage: React.FC<IdPhotoBatchPageProps> = ({ onImageSelected }) 
       return;
     }
 
-    await batch.processBatch(files, {
+    const pending = files.filter((_, i) => !completed[i]);
+    if (!pending.length) return;
+    let finished = completed;
+    offer(undefined);
+    if (!settings.isDemoMode) void persistCheckpoint('id-batch', { files, completed });
+    await batch.processBatch(pending, {
+      onItemComplete: (file, result) => {
+        finished = { ...finished, [files.indexOf(file)]: result };
+        keep(finished);
+        if (!settings.isDemoMode)
+          void persistCheckpoint(
+            'id-batch',
+            Object.keys(finished).length === files.length ? null : { files, completed: finished },
+          );
+      },
       generateApi: (file, options, serviceSettings) =>
         generateIdPhoto(file, { ...options, settings: serviceSettings }),
       options: {
@@ -150,6 +180,7 @@ const IdPhotoBatchPage: React.FC<IdPhotoBatchPageProps> = ({ onImageSelected }) 
     });
   }, [
     files,
+    completed,
     idPhotoRetouchLevel,
     idPhotoType,
     idPhotoOutputSpec,
@@ -160,13 +191,16 @@ const IdPhotoBatchPage: React.FC<IdPhotoBatchPageProps> = ({ onImageSelected }) 
     batch,
   ]);
 
-  const handleBatchDownload = useCallback(async () => {
+  const results = files.flatMap((file, index) =>
+    completed[index] ? [{ file, index, result: completed[index] }] : [],
+  );
+  const handleBatchDownload = async () => {
     await downloadBatchWithZipFallback({
-      sources: batch.results.map((item) => item.result),
+      sources: results.map((item) => item.result),
       itemFileName: (index) => `id-photo-${index + 1}.png`,
       zipFileName: `id-photos-batch-${Date.now()}.zip`,
     });
-  }, [batch.results]);
+  };
 
   return (
     <div className={`${UI_PAGE} ${getPageSurface(theme)}`}>
@@ -179,6 +213,35 @@ const IdPhotoBatchPage: React.FC<IdPhotoBatchPageProps> = ({ onImageSelected }) 
         <ApiKeyNotice />
         <DemoModeBanner />
 
+        {saved && !batch.isProcessing && !settings.isDemoMode && (
+          <div className="flex flex-wrap gap-3">
+            <button
+              className={UI_BTN_SECONDARY}
+              onClick={() => {
+                setFiles(saved.files);
+                keep(saved.completed);
+                offer(undefined);
+              }}
+            >
+              {zh ? '載入中斷的工作' : 'Load interrupted batch'}
+            </button>
+            <button
+              className={UI_BTN_SECONDARY}
+              onClick={() => {
+                offer(undefined);
+                void persistCheckpoint('id-batch', null);
+              }}
+            >
+              {zh ? '丟棄進度' : 'Discard checkpoint'}
+            </button>
+          </div>
+        )}
+        {!batch.isProcessing && batch.errors.length > 0 && (
+          <p role="alert">
+            {zh ? '未完成的檔案' : 'Failed files'} ·{' '}
+            {batch.errors.map((e) => e.file.name).join(', ')}
+          </p>
+        )}
         {batch.isProcessing ? (
           <BatchProgress
             completed={batch.progress.completed}
@@ -188,21 +251,29 @@ const IdPhotoBatchPage: React.FC<IdPhotoBatchPageProps> = ({ onImageSelected }) 
             errors={batch.errors}
             onCancel={batch.cancel}
           />
-        ) : batch.results.length > 0 ? (
+        ) : results.length > 0 ? (
           <div className="w-full flex flex-col gap-6">
             {batch.cancelled && (
               <p className="text-sm theme-ink-muted text-center" role="status">
                 {t('batch.cancelled')}
               </p>
             )}
-            <div className="flex items-center justify-center gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              {results.length < files.length && (
+                <button className={UI_BTN_SECONDARY} onClick={handleBatchGenerate}>
+                  {zh ? '只重試未完成項目' : 'Retry unfinished only'} (
+                  {files.length - results.length})
+                </button>
+              )}
               <button type="button" onClick={handleBatchDownload} className={UI_BTN_SUCCESS}>
-                {t('history.batch_download')} ({batch.results.length})
+                {t('history.batch_download')} ({results.length})
               </button>
               <button
                 type="button"
                 onClick={() => {
                   batch.reset();
+                  keep({});
+                  void persistCheckpoint('id-batch', null);
                   setFiles([]);
                 }}
                 className={UI_BTN_SECONDARY}
@@ -211,7 +282,7 @@ const IdPhotoBatchPage: React.FC<IdPhotoBatchPageProps> = ({ onImageSelected }) 
               </button>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-              {batch.results.map((item, idx) => (
+              {results.map((item, idx) => (
                 <div key={idx} className="flex min-w-0 flex-col gap-2">
                   <img
                     src={item.result}

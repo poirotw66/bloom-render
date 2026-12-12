@@ -90,5 +90,11 @@ test('batch ID photos forward provider settings and keep completed images after 
   await page.waitForLoadState('networkidle');
   expect(provider.count()).toBe(4);
   await expect(page.locator('img[src^="data:image/png"]')).toHaveCount(1);
+  await expect(page.getByText('Retry unfinished only (4)')).toBeVisible();
   await expect(page.getByRole('button', { name: /Download.*1/ })).toBeEnabled();
+  await page.reload();
+  await page.getByRole('button', { name: 'Load interrupted batch' }).click();
+  await page.getByRole('button', { name: 'Retry unfinished only (4)' }).click();
+  await expect(page.locator('img[src^="data:image/png"]')).toHaveCount(5);
+  expect(provider.count()).toBe(8);
 });

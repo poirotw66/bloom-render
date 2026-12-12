@@ -87,6 +87,22 @@ describe('loadMessages', () => {
 });
 
 describe('production dictionary data transport', () => {
+  it('keeps the homepage subset separate and upgrades to the complete dictionary on navigation', async () => {
+    vi.stubEnv('PROD', true);
+    const { homeMessages } = await import('../scripts/home-messages.mjs');
+    const home = homeMessages(enMessages);
+    const fetch = vi
+      .fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify(home)))
+      .mockResolvedValueOnce(new Response(JSON.stringify(enMessages)));
+    vi.stubGlobal('fetch', fetch);
+    const loader = await import('./loadMessages');
+    await expect(loader.loadMessages('en', true)).resolves.toEqual(home);
+    expect(loader.getLoadedMessages('en')).toBeUndefined();
+    await expect(loader.loadMessages('en')).resolves.toEqual(enMessages);
+    expect(loader.getLoadedMessages('en', true)).toEqual(enMessages);
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
   it('loads the complete active dictionary as JSON without evaluating the fallback module', async () => {
     vi.stubEnv('PROD', true);
     const moduleFallback = vi.fn(() => ({ enMessages }));

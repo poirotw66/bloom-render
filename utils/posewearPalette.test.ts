@@ -89,7 +89,9 @@ describe('browser palette adapter', () => {
     const getImageData = vi.fn(() => ({ data }));
     const context = vi
       .spyOn(HTMLCanvasElement.prototype, 'getContext')
-      .mockReturnValue({ drawImage, getImageData } as unknown as CanvasRenderingContext2D);
+      .mockReturnValue({ drawImage, getImageData } as unknown as ReturnType<
+        HTMLCanvasElement['getContext']
+      >);
     const image = loadedImage();
     expect(extractMaterialPalette(image)).toEqual(['#0A141E']);
     expect(context).toHaveBeenCalledWith('2d', { willReadFrequently: true });
@@ -111,7 +113,7 @@ describe('browser palette adapter', () => {
       getImageData: () => {
         throw new DOMException('Tainted canvas', 'SecurityError');
       },
-    } as unknown as CanvasRenderingContext2D);
+    } as unknown as ReturnType<HTMLCanvasElement['getContext']>);
     expect(extractMaterialPalette(loadedImage())).toEqual([]);
   });
 });

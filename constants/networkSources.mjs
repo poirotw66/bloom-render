@@ -2,7 +2,14 @@
  * Explicit browser network permissions. Attribution links do not grant access.
  * Shared by CSP generation, build validation and Workbox.
  */
+
 export const NETWORK_SOURCES = [
+  {
+    id: 'drive',
+    origin: 'https://www.googleapis.com',
+    directives: ['connect-src'],
+    networkOnly: true,
+  },
   {
     id: 'gemini',
     origin: 'https://generativelanguage.googleapis.com',

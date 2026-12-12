@@ -8,16 +8,13 @@ name: CI
 # never type-checks, so a reference to an undefined identifier builds and ships
 # clean and only fails in the browser. `tsc --noEmit` is the step that catches it.
 on:
-  push:
-    branches:
-      - main
+  # deploy.yml invokes this workflow on main and manual deployments.
   pull_request:
   workflow_call:
 
-# Include event_name so a push-triggered run and deploy.yml's workflow_call
-# (same ref, same workflow name) do not cancel each other.
+# Keep pull requests independent of the reusable deployment gate.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  group: checks-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -57,20 +54,7 @@ jobs:
       - name: Test
         run: npm test
 
-      - name: Build
-        run: npm run build
-        env:
-          # Deploy workflow sets this for the Pages base path; CI builds with
-          # the default `/` base so PRs exercise a plain production build.
-          GITHUB_PAGES: 'false'
-
-      - name: Check homepage bundle size
-        run: npm run check:bundle
-
-  # Sibling job: Chromium-only Playwright smoke (home, routes, demo, upload).
-  # Kept separate so a slow browser install does not block the quality-gate
-  # signal, and so quality-gate failures do not skip e2e entirely when both
-  # are requested as checks.
+  # Keep the existing required job name. Build and check the same artifact once.
   e2e-chromium:
     name: e2e-chromium
     permissions:
@@ -89,13 +73,25 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
+      - name: Build
+        run: npm run build
+        env:
+          # Deploy workflow sets this for the Pages base path; CI builds with
+          # the default `/` base so PRs exercise a plain production build.
+          GITHUB_PAGES: 'false'
+
+      - name: Check homepage bundle size
+        run: npm run check:bundle
+
+      - name: Install browsers
+        run: npx playwright install --with-deps chromium firefox webkit
 
       - name: Run Playwright smoke
         run: npm run test:e2e
         env:
           CI: 'true'
+          PLAYWRIGHT_PREBUILT: 'true'
+          PLAYWRIGHT_CROSS_BROWSER: 'true'
           GITHUB_PAGES: 'false'
 
       - name: Upload browser failure evidence

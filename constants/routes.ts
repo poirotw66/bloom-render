@@ -7,6 +7,11 @@
 
 export const ROUTES = {
   HOME: '/',
+  LAYERS: '/layers',
+  QUALITY: '/quality',
+  FLOWS: '/flows',
+  CONVERT: '/convert',
+  VAULT: '/vault',
   WORKSHOP: '/workshop',
   DRAFTS: '/drafts',
   GENERATE: '/generate',

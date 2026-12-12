@@ -109,7 +109,7 @@ export const geminiImageProvider: ImageProvider = {
           const dataUrl = handleApiResponse(response, 'generation');
           return { dataUrl };
         },
-        { signal },
+        { signal, rejectedOnly: request.rejectedOnly, timeoutMs: request.timeoutMs },
       );
     } catch (err) {
       if (err instanceof DOMException && err.name === 'AbortError') throw err;

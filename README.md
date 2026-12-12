@@ -32,6 +32,8 @@
 
 ## Features
 
+Open the [layer editor](docs/LAYERS.md) for masks and editable projects or the [quality lab](docs/QUALITY.md) for comparisons and series. The [studio guide](docs/STUDIO.md) covers branching workflows, batch recovery, RAW and HEIC conversion, encrypted backups and optional Drive or WebDAV sync.
+
 Start tabs: **Upload** → **Generate** → **Photography Studio** → **ID photo** → **Portrait** → **Travel** → **Themed** → **Couple / group** → **Try-on** → **Enhance**.
 
 - **Upload / editor** — Point-and-prompt retouch, **brush mask**, filters, adjustments, free/ID crop; undo, redo, compare, download.

@@ -153,7 +153,7 @@ export const openRouterImageProvider: ImageProvider = {
           }
           return result;
         },
-        { signal },
+        { signal, rejectedOnly: request.rejectedOnly, timeoutMs: request.timeoutMs },
       );
 
       const costUsd = readUsageCostUsd(json);

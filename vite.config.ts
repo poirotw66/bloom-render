@@ -1,5 +1,7 @@
 import { catalogChunk, materialCatalogPlugin } from './scripts/material-catalog-plugin.mjs';
 import path from 'path';
+import { minify } from 'terser';
+import { homeMessages } from './scripts/home-messages.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 // `defineConfig` from 'vitest/config' (not plain 'vite') so the `test` field
@@ -21,7 +23,10 @@ export default defineConfig(({ mode }) => {
     en: readFileSync(new URL('./locales/en.ts', import.meta.url), 'utf8'),
     'zh-TW': readFileSync(new URL('./locales/zh-TW.ts', import.meta.url), 'utf8'),
   };
+  const languages = { en: enMessages, 'zh-TW': zhTWMessages };
+  const home = { en: homeMessages(enMessages), 'zh-TW': homeMessages(zhTWMessages) };
   const localeVersion = createHash('sha256')
+    .update(JSON.stringify(home))
     .update(localeSources.en)
     .update(localeSources['zh-TW'])
     .digest('hex')
@@ -31,14 +36,14 @@ export default defineConfig(({ mode }) => {
     base: pagesBase ? '/bloom-render/' : '/',
     define: {
       __LOCALE_CACHE_VERSION__: JSON.stringify(localeVersion),
-      __LOCALE_MESSAGE_COUNTS__: JSON.stringify(
-        Object.fromEntries(
-          Object.entries(localeSources).map(([language, source]) => [
-            language,
-            [...source.matchAll(/^  '[^']+':/gm)].length,
-          ]),
-        ),
-      ),
+      __HOME_MESSAGE_COUNTS__: JSON.stringify({
+        en: Object.keys(home.en).length,
+        'zh-TW': Object.keys(home['zh-TW']).length,
+      }),
+      __LOCALE_MESSAGE_COUNTS__: JSON.stringify({
+        en: Object.keys(enMessages).length,
+        'zh-TW': Object.keys(zhTWMessages).length,
+      }),
     },
     server: {
       port: 3002,
@@ -49,20 +54,56 @@ export default defineConfig(({ mode }) => {
       materialCatalogPlugin(),
       tailwindcss(),
       {
+        name: 'compact-startup-code',
+        apply: 'build',
+        enforce: 'post',
+        renderChunk: {
+          order: 'post',
+          async handler(code, chunk) {
+            if (
+              ![
+                'vendor',
+                'index',
+                'MultiPersonPage',
+                'StartScreen',
+                'ViralTemplatesSection',
+                'ToolHeader',
+              ].includes(chunk.name)
+            )
+              return;
+            const output = await minify(code, {
+              module: true,
+              ecma: 2020,
+              compress: { passes: 2 },
+              format: { comments: 'some' },
+            });
+            if (output.code) return { code: output.code, map: null };
+          },
+        },
+      },
+      {
         name: 'locale-retry-manifest',
         generateBundle(_options, bundle) {
           this.emitFile({
             type: 'asset',
             fileName: 'locale-data-manifest.json',
             source: JSON.stringify({
+              home: {
+                en: `locale-messages-en-home-${localeVersion}.json`,
+                'zh-TW': `locale-messages-zh-TW-home-${localeVersion}.json`,
+              },
               en: `locale-messages-en-${localeVersion}.json`,
               'zh-TW': `locale-messages-zh-TW-${localeVersion}.json`,
             }),
           });
-          for (const [language, messages] of Object.entries({
-            en: enMessages,
-            'zh-TW': zhTWMessages,
-          })) {
+          for (const [language, messages] of Object.entries(home)) {
+            this.emitFile({
+              type: 'asset',
+              fileName: `locale-messages-${language}-home-${localeVersion}.json`,
+              source: JSON.stringify(messages),
+            });
+          }
+          for (const [language, messages] of Object.entries(languages)) {
             this.emitFile({
               type: 'asset',
               fileName: `locale-messages-${language}-${localeVersion}.json`,
@@ -152,6 +193,10 @@ export default defineConfig(({ mode }) => {
           globIgnores: [
             '**/ort-wasm*.wasm',
             '**/transformers-*.js',
+            '**/heic-to-*.js',
+            '**/libraw-*.js',
+            '**/worker-*.js',
+            '**/full.esm-*.js',
             '**/locale-*.js',
             '**/images/**',
           ],
@@ -177,9 +222,10 @@ export default defineConfig(({ mode }) => {
         '@': path.resolve(__dirname, '.'),
       },
     },
+    worker: { format: 'es' },
     optimizeDeps: {
       // transformers.js / onnxruntime-web ship their own WASM; pre-bundling breaks paths.
-      exclude: ['@huggingface/transformers'],
+      exclude: ['@huggingface/transformers', 'libraw-wasm'],
     },
     build: {
       manifest: true,

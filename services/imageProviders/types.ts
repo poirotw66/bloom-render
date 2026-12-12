@@ -26,6 +26,9 @@ export interface GenerateImageRequest {
   aspectRatio?: string;
   imageSize?: string;
   signal?: AbortSignal;
+  /** Billable operations must not be re-dispatched after ambiguous failures. */
+  rejectedOnly?: boolean;
+  timeoutMs?: number;
   /**
    * When true, Gemini requests TEXT+IMAGE modalities and imageConfig.
    * Editor edit/filter/adjust historically omit this; keep false for those.

@@ -31,6 +31,9 @@ export default function StudioActions({ zh }: { zh: boolean }) {
   }
   return (
     <div className="flex flex-wrap gap-3 items-center">
+      <Link className={UI_BTN_SECONDARY} to="/vault">
+        {zh ? '儲存與同步' : 'Storage and sync'}
+      </Link>
       <Link className={UI_BTN_SECONDARY} to="/drafts">
         {zh ? '草稿' : 'Drafts'}
       </Link>
@@ -50,8 +53,8 @@ export default function StudioActions({ zh }: { zh: boolean }) {
       </button>
       <span className="text-sm theme-ink-muted">
         {zh
-          ? '圖片與配方 ZIP，最多 512 MiB。匯入會新增副本。'
-          : 'Images and recipes ZIP, up to 512 MiB. Import adds copies.'}
+          ? '大型匯出會分成多個 ZIP，請允許多檔下載。每卷最多 512 MiB，逐一匯入會新增副本。'
+          : 'Allow multiple downloads for large exports. Import each ZIP (up to 512 MiB) separately as copies.'}
       </span>
       <span role="status">{status}</span>
     </div>

@@ -153,7 +153,7 @@ export const openAIImageProvider: ImageProvider = {
           if (!response.ok) await throwResponseError(response);
           return (await response.json()) as { data?: { b64_json?: unknown }[] } | null;
         },
-        { signal },
+        { signal, rejectedOnly: request.rejectedOnly, timeoutMs: request.timeoutMs },
       );
       const base64 = result?.data?.[0]?.b64_json;
       if (typeof base64 !== 'string' || !base64.trim()) {

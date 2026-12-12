@@ -1,0 +1,38 @@
+.flow-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.flow-grid > * {
+  min-width: 0;
+}
+.flow-tree {
+  display: grid;
+  gap: 0.7rem;
+  border-inline-start: 2px solid var(--tool-line);
+  margin: 1rem 0;
+  padding-left: 0.5rem;
+}
+.flow-tree button {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-align: left;
+}
+.flow-tree img {
+  width: 68px;
+  height: 64px;
+  object-fit: contain;
+}
+.flow-preview img {
+  max-height: 42vh;
+  object-fit: contain;
+  margin: auto;
+}
+@media (max-width: 750px) {
+  .flow-grid {
+    grid-template-columns: 100%;
+    gap: 0.75rem;
+  }
+}

@@ -65,10 +65,29 @@ export function checkBundleBudget(manifest, readAsset) {
     );
   }
   return {
+    shellGzipBytes: gzipBytes(home),
     entryGzipBytes: gzipBytes(entry),
     homeGzipBytesByLanguage: locales,
     budgetBytes: INITIAL_JS_GZIP_BUDGET,
   };
+}
+
+// Retain the original full-dictionary fallback check, and count the real JSON
+// bootstrap separately to prevent a smaller entry masking a larger translation.
+export function checkHomeTransfer(manifest, readAsset) {
+  const { shellGzipBytes } = checkBundleBudget(manifest, readAsset);
+  const files = JSON.parse(new TextDecoder().decode(readAsset('locale-data-manifest.json')));
+  const budgetBytes = 130 * 1024;
+  const byLanguage = { en: 0, 'zh-TW': 0 };
+  for (const lang of ['en', 'zh-TW']) {
+    const file = files.home?.[lang];
+    if (!file || !/^locale-messages-(?:en|zh-TW)-home-[a-f0-9]{16}\.json$/.test(file))
+      throw Error('Missing homepage dictionary');
+    byLanguage[lang] = shellGzipBytes + gzipSync(readAsset(file)).length;
+    if (byLanguage[lang] >= budgetBytes)
+      throw Error('Homepage transfer budget exceeded: ' + byLanguage[lang]);
+  }
+  return { byLanguage, budgetBytes };
 }
 
 /** Account for dictionaries as data as well as enforcing executable-JS limits.
@@ -157,6 +176,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   try {
     const directory = resolve(process.argv[2] ?? 'dist');
     const manifest = JSON.parse(readFileSync(resolve(directory, '.vite/manifest.json'), 'utf8'));
+    console.log(
+      'Homepage transfer:',
+      checkHomeTransfer(manifest, (file) => readFileSync(resolve(directory, file))),
+    );
     console.log(
       'Material catalog budget passed:',
       checkCatalogBudget(manifest, (file) => readFileSync(resolve(directory, file))),

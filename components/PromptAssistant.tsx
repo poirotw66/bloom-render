@@ -1,3 +1,4 @@
+import PromptVersions from './PromptVersions';
 import { useState, useEffect, useRef } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useSettings } from '../contexts/SettingsContext';
@@ -172,6 +173,15 @@ export default function PromptAssistant({ prompt, onApply, reference, disabled }
             <p className="whitespace-pre-wrap break-words">{preview}</p>
           </div>
         )}
+        <PromptVersions
+          prompt={[body.trim(), extras.join(zh ? '、' : ', ')].filter(Boolean).join('\n')}
+          negative={exclude}
+          restore={(text, negative) => {
+            setControls({});
+            setDraft({ source: prompt, text });
+            setExclude(negative);
+          }}
+        />
         {settings.imageProvider === 'gemini' && (
           <div className="space-y-2">
             <p className="theme-ink-muted">

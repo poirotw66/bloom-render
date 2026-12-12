@@ -2,7 +2,7 @@
  * @license
  * SPDX-License-Identifier: MIT
  *
- * Chromium-only smoke e2e. Kept fast: one browser, few navigations, preview
+ * Chromium runs all workflows. Firefox and WebKit cover the shared smoke paths using a preview
  * of a production build (same shell CI ships).
  */
 
@@ -31,17 +31,24 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   projects: [
+    ...(process.env.PLAYWRIGHT_CROSS_BROWSER === 'true'
+      ? (['firefox', 'webkit'] as const)
+      : []
+    ).map((browserName) => ({
+      name: browserName,
+      testMatch: /\/(smoke|image-engine)\.spec\.ts$/,
+      use: { ...devices[browserName === 'firefox' ? 'Desktop Firefox' : 'Desktop Safari'] },
+    })),
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
     },
   ],
   webServer: {
-    // Build once, then serve. CI also builds in quality-gate; e2e job builds
-    // independently so the sibling job stays self-contained.
+    // CI checks and serves the exact same root-base production build.
     command: devServer
       ? `npm run dev -- --host 127.0.0.1 --port ${PORT} --strictPort`
-      : `npm run build && npx vite preview --host 127.0.0.1 --port ${PORT} --strictPort`,
+      : `${process.env.PLAYWRIGHT_PREBUILT === 'true' ? '' : 'npm run build && '}npx vite preview --host 127.0.0.1 --port ${PORT} --strictPort`,
     url: BASE_URL,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,

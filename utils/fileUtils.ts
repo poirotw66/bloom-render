@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: MIT
  */
 
-import { compressImage, CompressionOptions } from './imageCompressionWorker';
+import type { CompressionOptions } from './imageCompressionWorker';
 import { logger } from './logger';
 
 /**
@@ -69,6 +69,7 @@ export async function compressImageIfNeeded(
   }
 
   try {
+    const { compressImage } = await import('./imageCompressionWorker');
     const compressed = await compressImage(file, {
       maxWidth,
       maxHeight,

@@ -35,6 +35,26 @@ describe('published static asset budget', () => {
     expect(() => splitStaticAssets(root, dest)).toThrow('EEXIST');
     expect(() => splitStaticAssets(root, path.join(root, 'subdir'))).toThrow('outside');
   });
+  it('keeps every path and original byte count across the three optional origins', () => {
+    const root = fixture();
+    const dest = root + '-partitions';
+    folders.push(dest);
+    mkdirSync(path.join(root, 'images', 'tryon-materials'));
+    mkdirSync(path.join(root, 'images', 'scenes'));
+    mkdirSync(path.join(root, 'assets'));
+    for (const [file, size] of Object.entries({
+      'images/tryon-materials/a.png': 300,
+      'images/tryon-materials/a.webp': 400,
+      'images/scenes/a.jpg': 500,
+      'assets/a.wasm': 600,
+    }))
+      writeFileSync(path.join(root, file), Buffer.alloc(size));
+    const split = splitStaticAssets(root, dest, true);
+    expect(split.site.bytes).toBe(300);
+    expect(split.materials.bytes).toBe(400);
+    expect(split.media?.bytes).toBe(1400);
+    expect(checkStaticAssetBudget(root)).toEqual(split.full);
+  });
   it('rejects symlinks instead of following files outside the deployment', () => {
     const root = fixture();
     symlinkSync(path.join(root, 'index.html'), path.join(root, 'link.html'));

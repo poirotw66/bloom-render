@@ -167,3 +167,20 @@
     margin: 0;
   }
 }
+
+.ws-options input.sr-only {
+  width: 1px;
+}
+.ws-options label:has(> input[type='checkbox']) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.ws-options input[type='checkbox'] {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.workshop .ws-upload:has(input:disabled) {
+  cursor: default;
+  opacity: 0.55;
+}

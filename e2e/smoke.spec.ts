@@ -15,6 +15,11 @@ const SAMPLE_IMAGE = path.join(__dirname, 'fixtures', 'sample.png');
 const ROUTES: { path: string; expectText: RegExp | string }[] = [
   { path: '/', expectText: /AI photo studio/i },
   { path: '/generate', expectText: /Generate Image|Text to image|Describe/i },
+  { path: '/layers', expectText: /Layer editor/i },
+  { path: '/quality', expectText: /Quality & series/i },
+  { path: '/convert', expectText: /Image converter/i },
+  { path: '/flows', expectText: /Workflow builder/i },
+  { path: '/vault', expectText: /Storage and sync/i },
   { path: '/history', expectText: /Generation History/i },
   { path: '/idphoto', expectText: /ID Photo Studio/i },
   { path: '/idphoto/batch', expectText: /ID Photo|Batch/i },

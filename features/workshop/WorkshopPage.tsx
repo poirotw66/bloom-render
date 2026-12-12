@@ -1,3 +1,4 @@
+import { useResumableBatch } from './useResumableBatch';
 import React, { useState, useEffect, useRef } from 'react';
 import { openSettingsPanel } from '../../utils/settingsPanel';
 import { formatApiErrorMessage } from '../../services/gemini/shared';
@@ -6,24 +7,13 @@ import { useLanguage } from '../../contexts/LanguageContext';
 import { useSettings } from '../../contexts/SettingsContext';
 import { useImageBatchInput } from '../../hooks/useImageInput';
 import { useHistoryReplay, fileFromSourceUrl } from '../../hooks/useHistoryReplay';
-import { useBatchProcessing } from '../../hooks/useBatchProcessing';
 import { useToolImage } from '../../hooks/useToolImage';
 import { useStudioDraft } from '../../hooks/useStudioDraft';
-import { addToHistory } from '../../hooks/useHistory';
-import { buildHistoryOptions } from '../../utils/historyOptions';
 import { downloadBatchWithZipFallback } from '../../utils/downloadHelpers';
 import { publicAssetUrl } from '../../utils/publicAsset';
 import CompareSlider from '../../components/CompareSlider';
 import ContinueWithImage from '../../components/ContinueWithImage';
-import {
-  step,
-  tools,
-  instructions,
-  parseSteps,
-  runWorkflow,
-  type Step,
-  type Tool,
-} from './workflow';
+import { step, tools, instructions, parseSteps, type Step, type Tool } from './workflow';
 import StepPanel from './StepPanel';
 import './workshop.css';
 
@@ -95,13 +85,13 @@ export default function WorkshopPage() {
     return () => media.removeEventListener('change', update);
   }, []);
   const sheet = useRef<HTMLDialogElement>(null);
-  const batch = useBatchProcessing<File, Step[]>();
   const input = useImageBatchInput(fail, 'workshop');
-  const busy = batch.isProcessing;
   const current = steps[active];
   const ai = steps.filter((s) => instructions[s.tool]).length;
   const needsSetup = !!ai && (settings.isDemoMode || !settings.effectiveApiKey.trim());
   const identity = steps.some((s) => s.tool === 'model') ? reference : undefined;
+  const batch = useResumableBatch(files, steps, identity, settings.toServiceSettings(), fail, zh);
+  const busy = batch.isProcessing;
   const refs = identity
     ? [{ role: 'person' as const, blob: identity, name: identity.name }]
     : undefined;
@@ -136,31 +126,6 @@ export default function WorkshopPage() {
   function edit(next: Step) {
     setSteps(steps.map((s, i) => (i === active ? next : s)));
   }
-  function run() {
-    fail(null);
-    const service = settings.toServiceSettings();
-    void batch.processBatch(files, {
-      maxConcurrent: 1,
-      options: steps,
-      settings: service,
-      generateApi: (file, opts, context) => runWorkflow(file, opts, context, identity),
-      onItemComplete: (file, result, index) => {
-        if (!settings.isDemoMode)
-          void addToHistory(
-            'workshop',
-            result,
-            buildHistoryOptions('workshop', ai ? service : { provider: 'local', model: 'Canvas' }, {
-              steps,
-              batchIndex: index,
-            }),
-            file,
-            refs,
-          ).catch(() =>
-            fail(l('Download your result. History storage failed.', '作品儲存失敗，請直接下載。')),
-          );
-      },
-    });
-  }
   const controls = (
     <StepPanel value={current} update={edit} zh={zh} reference={identity} choose={choose} />
   );
@@ -168,7 +133,7 @@ export default function WorkshopPage() {
   const results = batch.results;
   const download = () =>
     downloadBatchWithZipFallback({
-      sources: results.map((r) => r.result),
+      sources: results.map((r) => r.blob ?? r.result),
       format: 'png',
       itemFileName: (i) => 'Bloom-' + (i + 1) + '.png',
       zipFileName: 'Bloom.zip',
@@ -187,6 +152,26 @@ export default function WorkshopPage() {
         </div>
         <Link to="/drafts">{t('studio.drafts')} ↗</Link>
       </header>
+      <div className="ws-row">
+        <Link to="/flows">{t('history.type.flows')} ↗</Link>
+        {batch.saved && (
+          <>
+            <button
+              onClick={() => {
+                const j = batch.saved!;
+                setFiles(j.files);
+                setSteps(j.steps);
+                choose(j.identity);
+                select(0);
+                batch.restore();
+              }}
+            >
+              {l('Load interrupted batch', '載入中斷的工作')}
+            </button>
+            <button onClick={batch.reset}>{l('Discard checkpoint', '丟棄進度')}</button>
+          </>
+        )}
+      </div>
       <div className="ws-grid">
         <div>
           <fieldset disabled={busy}>
@@ -238,6 +223,7 @@ export default function WorkshopPage() {
                 <button
                   onClick={() => {
                     setFiles([]);
+                    choose(undefined);
                     batch.reset();
                   }}
                 >
@@ -250,6 +236,7 @@ export default function WorkshopPage() {
                 <button
                   key={i}
                   onClick={() => {
+                    if (files.length === 1) choose(undefined);
                     setFiles(files.filter((_, j) => j !== i));
                     batch.reset();
                   }}
@@ -379,12 +366,23 @@ export default function WorkshopPage() {
           <button
             className="ws-primary"
             disabled={!files.length || input.validating || invalid || needsSetup}
-            onClick={run}
+            onClick={() => {
+              fail(null);
+              batch.run();
+            }}
           >
-            {l('Run workflow', '執行流程')} ({files.length})
+            {batch.canResume
+              ? l('Restart all steps', '全部重新執行')
+              : l('Run workflow', '執行流程')}{' '}
+            ({files.length})
           </button>
         )}
       </div>
+      {batch.canResume && !busy && (
+        <button disabled={needsSetup} onClick={() => batch.run(true)}>
+          {l('Retry unfinished only', '只重試未完成項目')} · {batch.paid} AI
+        </button>
+      )}
       {error && <p role="alert">{error}</p>}
       {batch.errors.map((r) => (
         <p role="alert" key={r.index}>
@@ -401,11 +399,16 @@ export default function WorkshopPage() {
                 <Preview file={r.file} result={r.result} />
                 <a
                   href={r.result}
-                  download={'Bloom-' + (r.index + 1) + '.' + r.result.split(';')[0].split('/')[1]}
+                  download={
+                    'Bloom-' +
+                    (r.index + 1) +
+                    '.' +
+                    (r.blob?.type ?? r.result.split(';')[0]).split('/')[1]
+                  }
                 >
                   {l('Download', '下載')} · {r.file.name}
                 </a>
-                <ContinueWithImage image={r.result} />
+                <ContinueWithImage image={r.blob ?? r.result} />
               </article>
             ))}
           </div>

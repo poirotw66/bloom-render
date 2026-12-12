@@ -28,21 +28,6 @@ export function withExtension(fileName: string, format: ImageExportFormat): stri
   return `${base}.${extensionForFormat(format)}`;
 }
 
-async function loadImageElement(source: string | Blob): Promise<HTMLImageElement> {
-  const url = typeof source === 'string' ? source : URL.createObjectURL(source);
-  try {
-    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
-      const el = new Image();
-      el.onload = () => resolve(el);
-      el.onerror = () => reject(new Error('Failed to load image for export'));
-      el.src = url;
-    });
-    return img;
-  } finally {
-    if (typeof source !== 'string') URL.revokeObjectURL(url);
-  }
-}
-
 /**
  * Rasterize `source` to a Blob in the requested format.
  * Quality applies to jpeg/webp (0–1); ignored for png.
@@ -56,29 +41,15 @@ export async function exportImageBlob(
     return source;
   }
 
-  const img = await loadImageElement(source);
-  const canvas = document.createElement('canvas');
-  canvas.width = img.naturalWidth || img.width;
-  canvas.height = img.naturalHeight || img.height;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('Canvas unavailable');
-  if (format === 'jpeg') {
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-  }
-  ctx.drawImage(img, 0, 0);
-
-  const mime = IMAGE_EXPORT_MIME[format];
-  const q = format === 'png' ? undefined : Math.min(1, Math.max(0.1, quality));
-
-  const blob = await new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob(
-      (result) => (result ? resolve(result) : reject(new Error('Export failed'))),
-      mime,
-      q,
-    );
-  });
-  return blob;
+  const { processImage } = await import('./imageEngine');
+  const input =
+    typeof source === 'string'
+      ? await fetch(source).then((response) => {
+          if (!response.ok) throw Error('Failed to load image for export');
+          return response.blob();
+        })
+      : source;
+  return (await processImage(input, { format, quality: Math.min(1, Math.max(0.1, quality)) })).blob;
 }
 
 export function triggerBlobDownload(blob: Blob, fileName: string): void {

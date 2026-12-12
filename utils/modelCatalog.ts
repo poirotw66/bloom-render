@@ -2,9 +2,8 @@ import {
   modelsForProvider,
   isOpenAIModel,
   isOpenRouterModel,
-  OPENROUTER_MODEL_RESOLUTIONS,
-  modelSupportsMultiResolution,
 } from '../services/imageProviders/models';
+import { providerCapabilities } from '../services/imageProviders/capabilities';
 import type { useSettings } from '../contexts/SettingsContext';
 
 export const providers = ['gemini', 'openrouter', 'openai'] as const;
@@ -20,8 +19,5 @@ export function keyForModel(settings: ReturnType<typeof useSettings>, model: str
       : settings.apiKey;
 }
 export function resolutionsFor(model: string): readonly string[] {
-  return (
-    OPENROUTER_MODEL_RESOLUTIONS[model] ??
-    (modelSupportsMultiResolution(model) ? ['1K', '2K', '4K'] : ['1K'])
-  );
+  return providerCapabilities(providerOf(model), model).resolutions;
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { allowsDrafts, saveDraft, type Draft } from '../utils/studioDrafts';
+import { allowsDrafts, removeDraft, saveDraft, type Draft } from '../utils/studioDrafts';
 import type { HistoryReference } from '../types/tryOnRecipe';
 
 export function useStudioDraft(
@@ -17,7 +17,19 @@ export function useStudioDraft(
     const prev = previous.current;
     const draft = { id: 'auto:' + type, type, options, files, references, updated: Date.now() };
     previous.current = draft;
-    if (!files.length && !references?.length && !options.prompt) return;
+    if (!files.length && !references?.length && !options.prompt) {
+      if (
+        prev?.type === type &&
+        (prev.files.length || prev.references?.length || prev.options.prompt)
+      ) {
+        clearTimeout(timer.current);
+        pending.current = null;
+        void removeDraft(draft.id).catch(() =>
+          window.dispatchEvent(new Event('studio-draft-error')),
+        );
+      }
+      return;
+    }
     if (
       prev &&
       prev.type === type &&
