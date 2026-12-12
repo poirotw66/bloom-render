@@ -342,6 +342,46 @@ describe('StartScreen text-to-image batches', () => {
     });
   });
 
+  it('sends an explicit cross-provider comparison only to the selected endpoints with their own keys', async () => {
+    sessionStorage.setItem('bloom_api_key', 'key-gemini');
+    sessionStorage.setItem('bloom_openai_api_key', 'key-openai');
+    vi.mocked(runImageGeneration).mockResolvedValue(imageUrl(1));
+    await renderGenerate(1);
+    fireEvent.click(screen.getByRole('button', { name: /^Image settings/ }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Compare two models' }));
+    const select = screen.getByRole('combobox', { name: 'Compare with' }) as HTMLSelectElement;
+    expect(select.value).toMatch(/^gemini-/);
+    fireEvent.change(select, { target: { value: 'gpt-image-1.5' } });
+    expect(screen.getByText(/gemini \+ openai/)).toBeTruthy();
+    expect(runImageGeneration).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Generate & Compare' }));
+    await waitFor(() => expect(addToHistory).toHaveBeenCalledTimes(2));
+    const calls = vi.mocked(runImageGeneration).mock.calls;
+    expect(calls[0][0].settings).toMatchObject({ provider: 'gemini', apiKey: 'key-gemini' });
+    expect(calls[1][0].settings).toMatchObject({
+      provider: 'openai',
+      apiKey: 'key-openai',
+      model: 'gpt-image-1.5',
+    });
+    expect(JSON.stringify(addToHistory.mock.calls)).not.toContain('key-');
+    expect(addToHistory.mock.calls[1][2]).toMatchObject({
+      provider: 'openai',
+      model: 'gpt-image-1.5',
+    });
+  });
+
+  it('previews photographic controls locally and applies the prompt without generating', async () => {
+    await renderGenerate(1);
+    fireEvent.click(screen.getByText('Prompt, photography & characters'));
+    const lens = await screen.findByRole('combobox', { name: 'Lens' });
+    fireEvent.change(lens, { target: { value: '85 mm' } });
+    const original = screen.getByTestId('generate-prompt') as HTMLTextAreaElement;
+    expect(original.value).toBe('A red balloon');
+    fireEvent.click(screen.getByRole('button', { name: 'Apply to prompt' }));
+    expect(original.value).toContain('85 mm');
+    expect(runImageGeneration).not.toHaveBeenCalled();
+  });
+
   it('preserves model comparison and retries only its failed model', async () => {
     vi.mocked(runImageGeneration)
       .mockResolvedValueOnce(imageUrl(0))

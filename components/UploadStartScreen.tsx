@@ -14,6 +14,7 @@ import CompareSlider from './CompareSlider';
 import { ErrorDisplay } from './ErrorDisplay';
 import '../styles/studio-home.css';
 
+const StudioDirectory = lazy(() => import('./StudioDirectory'));
 const ViralTemplatesSection = lazy(() => import('./ViralTemplatesSection'));
 const HOME_PREVIEWS = {
   tryon: {
@@ -143,6 +144,9 @@ function HomePage({ onImageSelected }: { onImageSelected: (file: File) => void }
                   </button>
                 </p>
               )}
+              <Link className="studio-resume" to="/drafts?resume=1">
+                {language === 'zh-TW' ? '繼續最近草稿' : 'Resume latest draft'} ↗
+              </Link>
               {error && <ErrorDisplay message={error} />}
               <input
                 ref={input}
@@ -273,6 +277,9 @@ function HomePage({ onImageSelected }: { onImageSelected: (file: File) => void }
           </div>
         </div>
       </section>
+      <Suspense fallback={null}>
+        <StudioDirectory />
+      </Suspense>
     </>
   );
 }

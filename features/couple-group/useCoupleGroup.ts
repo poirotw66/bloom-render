@@ -1,3 +1,4 @@
+import { useStudioDraft } from '../../hooks/useStudioDraft';
 /**
  * @license
  * SPDX-License-Identifier: MIT
@@ -101,6 +102,7 @@ export function useCoupleGroup() {
     }
   }, [searchParams]);
 
+  useStudioDraft(mode, { style, outputSize, aspectRatio, quantity }, files, !settings.isDemoMode);
   useHistoryReplay((payload) => {
     if (payload.type !== 'couple' && payload.type !== 'group') return;
     const opts = payload.options ?? {};
@@ -112,7 +114,9 @@ export function useCoupleGroup() {
     if (opts.aspectRatio === '1:1' || opts.aspectRatio === '16:9' || opts.aspectRatio === '9:16') {
       setAspectRatio(opts.aspectRatio);
     }
-    if (payload.sourceUrl) {
+    if (payload.draftFiles && typeof opts.quantity === 'number') setQuantity(opts.quantity);
+    if (payload.draftFiles?.length) setFiles(payload.draftFiles);
+    else if (payload.sourceUrl) {
       void fileFromSourceUrl(payload.sourceUrl, 'couple-group-source.png').then((file) =>
         setFiles([file]),
       );

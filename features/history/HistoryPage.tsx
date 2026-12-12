@@ -3,10 +3,18 @@
  * SPDX-License-Identifier: MIT
  */
 
+import { useHistoryPage } from '../../hooks/useHistoryPage';
+import {
+  HISTORY_TYPES,
+  type HistoryFilterType,
+  matchesHistoryQuery,
+} from '../../utils/historyFilters';
+import { MAX_HISTORY_ITEMS, historySummary, loadHistoryImages } from '../../utils/historyDb';
+import StudioActions from './StudioActions';
+import { historyVersions } from '../../utils/historyVersions';
 import TaskActivity from '../../components/TaskActivity';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { MAX_HISTORY_ITEMS } from '../../utils/historyDb';
-import { useHistoryLabels, setHistoryLabel } from '../../utils/historyLabels';
+import { useHistoryLabels, setHistoryLabel, patchHistoryLabels } from '../../utils/historyLabels';
 import { Link } from 'react-router-dom';
 import { ROUTES } from '../../constants/routes';
 import { useLanguage } from '../../contexts/LanguageContext';
@@ -34,36 +42,59 @@ interface HistoryPageProps {
   onImageSelected: (file: File) => void;
 }
 
-const HISTORY_TYPES = [
-  'all',
-  'generate',
-  'editor',
-  'idphoto',
-  'portrait',
-  'themed',
-  'travel',
-  'couple',
-  'group',
-  'tryon',
-  'restore',
-] as const;
-
-type HistoryFilterType = (typeof HISTORY_TYPES)[number];
-
-function buildHistorySearchText(item: HistoryItem): string {
-  return [item.type, ...Object.values(item.options ?? {}).map(String)].join(' ').toLowerCase();
-}
-
+const splitTags = (text = '') =>
+  text
+    .split(/[,，、#]/)
+    .map((tag) => tag.trim())
+    .filter(Boolean);
 const HistoryPage: React.FC<HistoryPageProps> = ({ onImageSelected }) => {
   const { t, language } = useLanguage();
   const { theme } = useTheme();
-  const { history, removeFromHistory, clearHistory } = useHistory();
+  const { history, removeFromHistory } = useHistory();
   const [searchQuery, setSearchQuery] = useState('');
   const [activeType, setActiveType] = useState<HistoryFilterType>('all');
   const { labels, failed } = useHistoryLabels();
   const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [trash, setTrash] = useState(false);
+  const [collection, setCollection] = useState('');
+  const [model, setModel] = useState('');
+  const [tag, setTag] = useState('');
+  const [from, setFrom] = useState('');
+  const [until, setUntil] = useState('');
+  const models = useMemo(
+    () =>
+      Array.from(
+        new Set(
+          history
+            .map((row) => row.options?.model)
+            .filter((value): value is string => typeof value === 'string' && !!value),
+        ),
+      ).sort(),
+    [history],
+  );
+  const tags = useMemo(
+    () =>
+      Array.from(new Set([...labels.values()].flatMap((label) => splitTags(label.tags)))).sort(),
+    [labels],
+  );
+  const [family, setFamily] = useState('');
+  const collections = useMemo(
+    () =>
+      Array.from(
+        new Set(
+          [...labels.values()]
+            .map((label) => label.collection?.trim())
+            .filter((value): value is string => Boolean(value)),
+        ),
+      ).sort(),
+    [labels],
+  );
+  const versions = useMemo(() => historyVersions(history), [history]);
   const [limit, setLimit] = useState(24);
-  useEffect(() => setLimit(24), [searchQuery, activeType, favoritesOnly]);
+  useEffect(
+    () => setLimit(24),
+    [searchQuery, activeType, favoritesOnly, trash, collection, family, model, tag, from, until],
+  );
   const [exporting, setExporting] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [viewerId, setViewerId] = useState<string | null>(null);
@@ -74,11 +105,12 @@ const HistoryPage: React.FC<HistoryPageProps> = ({ onImageSelected }) => {
 
   const handleExport = async (items = filteredHistory, imagesOnly = false): Promise<void> => {
     if (exportLock.current || !items.length) return;
-    const snapshot = [...items];
+    const rows = [...items];
     exportLock.current = true;
     setExporting(true);
     setExportError(false);
     try {
+      const snapshot = await loadHistoryImages(rows);
       if (imagesOnly) {
         await downloadBatchWithZipFallback({
           sources: snapshot.map((item) => item.blob),
@@ -100,33 +132,61 @@ const HistoryPage: React.FC<HistoryPageProps> = ({ onImageSelected }) => {
   const filteredHistory = useMemo(() => {
     const normalizedQuery = searchQuery.trim().toLowerCase();
 
+    const start = from ? new Date(from + 'T00:00:00').getTime() : -Infinity;
+    const end = until ? new Date(until + 'T23:59:59.999').getTime() : Infinity;
+    const related = family ? new Set(versions.family(family)) : null;
     return history.filter((item) => {
+      if (
+        item.timestamp < start ||
+        item.timestamp > end ||
+        (model && item.options?.model !== model)
+      )
+        return false;
+      if (tag && !splitTags(labels.get(item.id)?.tags).includes(tag)) return false;
       const label = labels.get(item.id);
+      if (Boolean(label?.trashedAt) !== trash) return false;
+      if (collection && label?.collection?.trim() !== collection) return false;
+      if (related && !related.has(item.id)) return false;
       if (favoritesOnly && !label?.favorite) return false;
       const matchesType = activeType === 'all' || item.type === activeType;
-      const matchesQuery =
-        normalizedQuery.length === 0 ||
-        buildHistorySearchText(item).includes(normalizedQuery) ||
-        label?.tags.toLowerCase().includes(normalizedQuery);
-
-      return matchesType && matchesQuery;
+      return matchesType && matchesHistoryQuery(item, label, normalizedQuery);
     });
-  }, [activeType, history, searchQuery, labels, favoritesOnly]);
+  }, [
+    activeType,
+    history,
+    searchQuery,
+    labels,
+    favoritesOnly,
+    trash,
+    collection,
+    family,
+    versions,
+    model,
+    tag,
+    from,
+    until,
+  ]);
 
+  const { images, entries, error, retry } = useHistoryPage(filteredHistory, limit);
   const sizeMiB = useMemo(
     () =>
       (
-        history.reduce(
-          (sum, row) =>
-            sum +
-            row.blob.size +
-            (row.sourceBlob?.size ?? 0) +
-            (row.references?.reduce((n, ref) => n + ref.blob.size, 0) ?? 0),
-          0,
-        ) / 1048576
+        history.reduce((sum, row) => sum + (row.blob ? historySummary(row).bytes : row.bytes), 0) /
+        1048576
       ).toFixed(1),
     [history],
   );
+  const resetFilters = () => {
+    setModel('');
+    setTag('');
+    setFrom('');
+    setUntil('');
+    setFavoritesOnly(false);
+    setCollection('');
+    setFamily('');
+    setActiveType('all');
+    setSearchQuery('');
+  };
   const visibleIds = filteredHistory.slice(0, limit).map((item) => item.id);
   const selectedVisibleIds = visibleHistorySelection(selectedIds, visibleIds);
   const selectedHistory = filteredHistory.filter((item) => selectedVisibleIds.includes(item.id));
@@ -150,14 +210,37 @@ const HistoryPage: React.FC<HistoryPageProps> = ({ onImageSelected }) => {
   };
 
   const handleRemove = (itemId: string): void => {
-    if (window.confirm(t('history.confirm_delete'))) {
-      removeFromHistory(itemId);
-    }
+    if (trash) {
+      if (
+        window.confirm(
+          chinese
+            ? '永久刪除此作品？無法復原。'
+            : 'Permanently delete this work? This cannot be undone.',
+        )
+      )
+        void removeFromHistory(itemId);
+    } else if (window.confirm(chinese ? '移至垃圾桶？' : 'Move to trash?'))
+      setHistoryLabel(itemId, { trashedAt: Date.now() });
   };
 
   const handleClearAll = (): void => {
-    if (window.confirm(t('history.confirm_clear_all'))) {
-      clearHistory();
+    if (trash) {
+      if (
+        window.confirm(
+          chinese
+            ? '永久刪除垃圾桶內所有作品？無法復原。'
+            : 'Permanently delete all works in trash? This cannot be undone.',
+        )
+      )
+        void removeFromHistory(
+          history.filter((row) => labels.get(row.id)?.trashedAt).map((row) => row.id),
+        );
+    } else if (window.confirm(chinese ? '將所有作品移至垃圾桶？' : 'Move all works to trash?')) {
+      patchHistoryLabels(
+        history
+          .filter((row) => !labels.get(row.id)?.trashedAt)
+          .map((row) => [row.id, { trashedAt: Date.now() }]),
+      );
     }
   };
 
@@ -165,12 +248,14 @@ const HistoryPage: React.FC<HistoryPageProps> = ({ onImageSelected }) => {
     <div className={`${UI_PAGE_WIDE} ${getPageSurface(theme)}`}>
       <div className="flex flex-col gap-6 animate-fade-in">
         <div className="space-y-3">
+          <p className="text-sm theme-ink-muted">{chinese ? '我的工作室' : 'My studio'}</p>
           <h1 className={UI_TITLE}>
             <span className={getTitleAccent(theme)}>{t('history.title')}</span>
           </h1>
           <p className={UI_SUBTITLE}>{t('history.subtitle')}</p>
         </div>
 
+        <StudioActions zh={chinese} />
         <TaskActivity />
         {history.length === 0 ? (
           <section className="space-y-4 rounded-2xl border theme-border theme-raised px-5 py-12 text-center">
@@ -221,11 +306,100 @@ const HistoryPage: React.FC<HistoryPageProps> = ({ onImageSelected }) => {
                   </button>
                 )}
                 <button type="button" onClick={handleClearAll} className={UI_BTN_SECONDARY}>
-                  {t('history.clear_all')}
+                  {trash ? (chinese ? '清空垃圾桶' : 'Empty trash') : t('history.clear_all')}
                 </button>
               </div>
             </div>
 
+            <div className="flex flex-wrap gap-3 items-center">
+              <button
+                className={trash ? UI_CHIP_ACTIVE : UI_CHIP_INACTIVE}
+                aria-pressed={trash}
+                onClick={() => {
+                  resetFilters();
+                  setTrash(!trash);
+                }}
+              >
+                {trash ? (chinese ? '返回工作室' : 'Back to studio') : chinese ? '垃圾桶' : 'Trash'}{' '}
+                · {history.filter((row) => labels.get(row.id)?.trashedAt).length}
+              </button>
+              <select
+                className={UI_INPUT + ' max-w-xs'}
+                value={collection}
+                aria-label={chinese ? '作品集' : 'Collection'}
+                onChange={(e) => setCollection(e.target.value)}
+              >
+                <option value="">{chinese ? '所有作品集' : 'All collections'}</option>
+                {collections.map((value) => (
+                  <option key={value}>{value}</option>
+                ))}
+              </select>
+              <datalist id="studio-collections">
+                {collections.map((value) => (
+                  <option key={value} value={value} />
+                ))}
+              </datalist>
+              {family && (
+                <button className={UI_CHIP_ACTIVE} onClick={() => setFamily('')}>
+                  {chinese ? '顯示所有版本群組' : 'Show all version groups'} ×
+                </button>
+              )}
+            </div>
+            <details className="text-sm">
+              <summary className="cursor-pointer min-h-11 py-3">
+                {chinese ? '日期、模型與標籤' : 'Date, model and tags'}{' '}
+                {[from, until, model, tag].filter(Boolean).join(' · ')}
+              </summary>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <label>
+                  {chinese ? '起始日期' : 'From'}
+                  <input
+                    className={UI_INPUT}
+                    type="date"
+                    max={until}
+                    value={from}
+                    onChange={(e) => setFrom(e.target.value)}
+                  />
+                </label>
+                <label>
+                  {chinese ? '結束日期' : 'Through'}
+                  <input
+                    className={UI_INPUT}
+                    type="date"
+                    min={from}
+                    value={until}
+                    onChange={(e) => setUntil(e.target.value)}
+                  />
+                </label>
+                <label>
+                  {chinese ? '模型' : 'Model'}
+                  <select
+                    className={UI_INPUT}
+                    value={model}
+                    onChange={(e) => setModel(e.target.value)}
+                  >
+                    <option value="">{chinese ? '全部模型' : 'All models'}</option>
+                    {models.map((m) => (
+                      <option key={m}>{m}</option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  {chinese ? '標籤' : 'Tag'}
+                  <select className={UI_INPUT} value={tag} onChange={(e) => setTag(e.target.value)}>
+                    <option value="">{chinese ? '全部標籤' : 'All tags'}</option>
+                    {tags.map((m) => (
+                      <option key={m}>{m}</option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              {filteredHistory.length > 0 && (
+                <button className={UI_BTN_SECONDARY + ' mt-3'} onClick={resetFilters}>
+                  {t('history.clear_filters')}
+                </button>
+              )}
+            </details>
             {filteredHistory.length > 0 && (
               <div
                 className="flex flex-wrap items-center gap-3"
@@ -246,6 +420,47 @@ const HistoryPage: React.FC<HistoryPageProps> = ({ onImageSelected }) => {
                 >
                   {chinese ? '取消全選' : 'Deselect all'}
                 </button>
+                {selectedHistory.length > 0 && (
+                  <>
+                    <button
+                      className={UI_BTN_SECONDARY}
+                      onClick={() =>
+                        patchHistoryLabels(
+                          selectedHistory.map((row) => [
+                            row.id,
+                            { trashedAt: trash ? undefined : Date.now() },
+                          ]),
+                        )
+                      }
+                    >
+                      {trash
+                        ? chinese
+                          ? '還原勾選'
+                          : 'Restore selected'
+                        : chinese
+                          ? '勾選移至垃圾桶'
+                          : 'Trash selected'}
+                    </button>
+                    {!trash && (
+                      <button
+                        className={UI_BTN_SECONDARY}
+                        onClick={() => {
+                          const next = window.prompt(
+                            chinese
+                              ? '作品集名稱（留白可移出）'
+                              : 'Collection name (leave blank to remove)',
+                          );
+                          if (next !== null)
+                            patchHistoryLabels(
+                              selectedHistory.map((row) => [row.id, { collection: next.trim() }]),
+                            );
+                        }}
+                      >
+                        {chinese ? '移至作品集' : 'Move to collection'}
+                      </button>
+                    )}
+                  </>
+                )}
                 <span role="status" className="text-sm theme-ink-muted">
                   {chinese
                     ? `已選 ${selectedHistory.length} 項`
@@ -314,16 +529,16 @@ const HistoryPage: React.FC<HistoryPageProps> = ({ onImageSelected }) => {
               {sizeMiB} MiB
               <span className="block">
                 {chinese
-                  ? `此瀏覽器保留最近 ${MAX_HISTORY_ITEMS} 筆，收藏也包含在內。重要作品請先下載。`
-                  : `This browser keeps the latest ${MAX_HISTORY_ITEMS} results, including favorites. Download important work to keep a copy.`}
+                  ? `此瀏覽器保留最近 ${MAX_HISTORY_ITEMS} 筆一般作品。收藏與垃圾桶不會自動清除。重要作品請另行備份。`
+                  : `This browser keeps the latest ${MAX_HISTORY_ITEMS} regular works. Favorites and trash are excluded from automatic cleanup. Back up important work.`}
               </span>
             </p>
 
             {failed && (
               <p role="alert">
                 {chinese
-                  ? '無法儲存收藏與標籤，僅本次有效。'
-                  : 'Favorites and tags could not be saved beyond this session.'}
+                  ? '無法儲存收藏、作品資訊與垃圾桶狀態，僅本次有效。'
+                  : 'Favorites, work details and trash changes could not be saved beyond this session.'}
               </p>
             )}
             {filteredHistory.length === 0 ? (
@@ -335,9 +550,7 @@ const HistoryPage: React.FC<HistoryPageProps> = ({ onImageSelected }) => {
                   type="button"
                   className={UI_BTN_SECONDARY}
                   onClick={() => {
-                    setSearchQuery('');
-                    setActiveType('all');
-                    setFavoritesOnly(false);
+                    resetFilters();
                     searchInput.current?.focus();
                   }}
                 >
@@ -346,7 +559,12 @@ const HistoryPage: React.FC<HistoryPageProps> = ({ onImageSelected }) => {
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 text-left">
-                {filteredHistory.slice(0, limit).map((item, index) => (
+                {error && (
+                  <button className={UI_BTN_SECONDARY} onClick={retry}>
+                    {chinese ? '重試讀取' : 'Retry loading'}
+                  </button>
+                )}
+                {images.map((item, index) => (
                   <div key={item.id} className="min-w-0">
                     <label className="flex min-h-11 items-center gap-2 px-2 text-sm theme-ink-muted">
                       <input
@@ -386,6 +604,52 @@ const HistoryPage: React.FC<HistoryPageProps> = ({ onImageSelected }) => {
                         onChange={(event) => setHistoryLabel(item.id, { tags: event.target.value })}
                       />
                     </div>
+                    <div className="flex gap-2 mb-2">
+                      <input
+                        aria-label={(chinese ? '作品名稱 ' : 'Name for result ') + (index + 1)}
+                        maxLength={100}
+                        placeholder={chinese ? '作品名稱' : 'Work name'}
+                        className={UI_INPUT + ' min-w-0 flex-1'}
+                        value={labels.get(item.id)?.name ?? ''}
+                        onChange={(e) => setHistoryLabel(item.id, { name: e.target.value })}
+                      />
+                      <input
+                        aria-label={(chinese ? '作品集 ' : 'Collection for result ') + (index + 1)}
+                        maxLength={60}
+                        placeholder={chinese ? '作品集' : 'Collection'}
+                        list="studio-collections"
+                        className={UI_INPUT + ' min-w-0 flex-1'}
+                        value={labels.get(item.id)?.collection ?? ''}
+                        onChange={(e) => setHistoryLabel(item.id, { collection: e.target.value })}
+                      />
+                    </div>
+                    {trash && (
+                      <button
+                        className={UI_BTN_SECONDARY}
+                        onClick={() => setHistoryLabel(item.id, { trashedAt: undefined })}
+                      >
+                        {chinese ? '還原' : 'Restore work'}
+                      </button>
+                    )}
+                    {versions.family(item.id).length > 1 && (
+                      <button
+                        className={UI_CHIP_INACTIVE}
+                        onClick={() => {
+                          resetFilters();
+                          setFamily(item.id);
+                        }}
+                      >
+                        {chinese ? '相關版本' : 'Related versions'} ·{' '}
+                        {versions.parents.has(item.id) && (
+                          <>
+                            v{versions.family(item.id).indexOf(versions.parents.get(item.id)!) + 1}{' '}
+                            →{' '}
+                          </>
+                        )}
+                        v{versions.family(item.id).indexOf(item.id) + 1} /{' '}
+                        {versions.family(item.id).length}
+                      </button>
+                    )}
                     <HistoryResultCard
                       item={item}
                       index={index}
@@ -407,7 +671,7 @@ const HistoryPage: React.FC<HistoryPageProps> = ({ onImageSelected }) => {
       </div>
       {viewerId && (
         <HistoryResultBrowser
-          items={filteredHistory}
+          items={entries}
           initialId={viewerId}
           onClose={() => setViewerId(null)}
         />

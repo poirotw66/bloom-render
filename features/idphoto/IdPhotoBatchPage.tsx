@@ -1,3 +1,5 @@
+import { useStudioDraft } from '../../hooks/useStudioDraft';
+import { useHistoryReplay } from '../../hooks/useHistoryReplay';
 /**
  * @license
  * SPDX-License-Identifier: MIT
@@ -62,6 +64,10 @@ const IdPhotoBatchPage: React.FC<IdPhotoBatchPageProps> = ({ onImageSelected }) 
   >();
 
   const [files, setFiles] = useState<File[]>([]);
+  useStudioDraft('id-batch', {}, files, !settings.isDemoMode);
+  useHistoryReplay((p) => {
+    if (p.type === 'id-batch' && p.draftFiles) setFiles(p.draftFiles);
+  });
   useDemoSampleFiles('idphoto', setFiles, 1);
   const [previewUrls, setPreviewUrls] = useState<string[]>([]);
   const [isDraggingOver, setIsDraggingOver] = useState(false);

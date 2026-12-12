@@ -1,3 +1,4 @@
+import { useStudioDraft } from '../../hooks/useStudioDraft';
 /**
  * @license
  * SPDX-License-Identifier: MIT
@@ -65,6 +66,12 @@ export function useThemed() {
     }
   }, [searchParams]);
 
+  useStudioDraft(
+    'themed',
+    { themeType, outputSize, aspectRatio, quantity },
+    themedFile ? [themedFile] : [],
+    !settings.isDemoMode,
+  );
   useHistoryReplay((payload) => {
     if (payload.type !== 'themed') return;
     const opts = payload.options ?? {};
@@ -75,7 +82,9 @@ export function useThemed() {
     if (opts.aspectRatio === '1:1' || opts.aspectRatio === '16:9' || opts.aspectRatio === '9:16') {
       setAspectRatio(opts.aspectRatio);
     }
-    if (payload.sourceUrl) {
+    if (payload.draftFiles && typeof opts.quantity === 'number') setQuantity(opts.quantity);
+    if (payload.draftFiles?.length) setThemedFile(payload.draftFiles[0]);
+    else if (payload.sourceUrl) {
       void fileFromSourceUrl(payload.sourceUrl, 'themed-source.png').then(setThemedFile);
     }
   });

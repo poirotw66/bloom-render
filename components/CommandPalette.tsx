@@ -19,6 +19,8 @@ const ROUTE_COMMANDS = [
   ['home', ROUTES.HOME, 'Home', '首頁'],
   ['generate', ROUTES.GENERATE, 'Generate image', '生成圖片'],
   ['edit', ROUTES.EDIT, 'Edit photo', '編輯照片'],
+  ['workshop', ROUTES.WORKSHOP, 'Workshop', '工作坊'],
+  ['drafts', ROUTES.DRAFTS, 'Saved drafts', '草稿'],
   ['history', ROUTES.HISTORY, 'Generation history', '生成紀錄'],
   ['idphoto', ROUTES.ID_PHOTO, 'ID photo', '證件照'],
   ['idphoto-batch', ROUTES.ID_PHOTO_BATCH, 'Batch ID photos', '批次證件照'],

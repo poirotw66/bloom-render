@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: MIT
  */
 
-import { pruneHistoryLabels } from '../utils/historyLabels';
+import { getHistoryLabels, pruneHistoryLabels } from '../utils/historyLabels';
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
@@ -26,7 +26,10 @@ vi.mock('../utils/historyDb', async (importOriginal) => ({
   deleteHistoryItems: vi.fn(async () => undefined),
   clearHistoryItems: vi.fn(async () => undefined),
 }));
-vi.mock('../utils/historyLabels', () => ({ pruneHistoryLabels: vi.fn() }));
+vi.mock('../utils/historyLabels', () => ({
+  pruneHistoryLabels: vi.fn(),
+  getHistoryLabels: vi.fn(() => new Map()),
+}));
 vi.mock('../utils/logger', () => ({ logger: { error: vi.fn() } }));
 
 const IMAGE = 'data:image/png;base64,eA==';
@@ -68,6 +71,31 @@ afterEach(() => {
 });
 
 describe('history store mutations', () => {
+  it('excludes favorites and trashed works from the regular retention budget', async () => {
+    vi.mocked(getAllHistoryItems).mockResolvedValue([
+      stored('recent', 3),
+      stored('old', 2),
+      stored('star', 1),
+      stored('trash', 0),
+    ]);
+    vi.mocked(getHistoryLabels).mockReturnValueOnce(
+      new Map([
+        ['star', { favorite: true, tags: '' }],
+        ['trash', { favorite: false, tags: '', trashedAt: 123 }],
+      ]),
+    );
+    const gallery = renderHook(() => useHistory());
+    await waitFor(() => expect(gallery.result.current.initialized).toBe(true));
+    await act(async () => {
+      await gallery.result.current.addToHistory('portrait', IMAGE);
+    });
+    expect(deleteHistoryItems).toHaveBeenCalledWith(['old']);
+    expect(gallery.result.current.history.map((i) => i.id).slice(1)).toEqual([
+      'recent',
+      'star',
+      'trash',
+    ]);
+  });
   it('writes without reading the gallery and serializes a concurrent first gallery mount', async () => {
     const pending = deferred();
     vi.mocked(putHistoryItem).mockImplementationOnce(() => pending.promise);

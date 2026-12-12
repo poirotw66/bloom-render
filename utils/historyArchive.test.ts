@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import JSZip from 'jszip';
-import { buildHistoryArchive } from './historyArchive';
+import { setHistoryLabel, pruneHistoryLabels } from './historyLabels';
+import { buildHistoryArchive, readHistoryArchive } from './historyArchive';
 import type { StoredHistoryItem } from './historyDb';
 
 function record(options: Record<string, unknown> = {}): StoredHistoryItem {
@@ -113,5 +114,53 @@ describe('history archive', () => {
     expect(entry).not.toHaveProperty('source');
     expect(entry.options).not.toHaveProperty('recipe');
     expect(await zip.file(entry.output)!.async('text')).toBe('result bytes');
+  });
+});
+
+describe('studio backup import', () => {
+  it('remaps version links and restores labels, private sources and references', async () => {
+    const parent = { ...record(), id: 'base', timestamp: 1 };
+    const child = { ...record({ parentId: 'base' }), id: 'child' };
+    setHistoryLabel('base', {
+      name: 'Base portrait',
+      favorite: true,
+      tags: 'spring',
+      collection: 'Family',
+    });
+    try {
+      const archive = await buildHistoryArchive([child, parent]);
+      const { items, labels } = await readHistoryArchive(archive);
+      expect(items.map((item) => item.id)).not.toContain('base');
+      expect(items[0].options?.parentId).toBe(items[1].id);
+      expect(await items[0].blob.text()).toBe('result bytes');
+      expect(await items[0].sourceBlob?.text()).toBe('person bytes');
+      expect(items[0].references?.[1].materialId).toBe('pose-standing');
+      expect(labels).toEqual([
+        [
+          items[1].id,
+          { name: 'Base portrait', favorite: true, tags: 'spring', collection: 'Family' },
+        ],
+      ]);
+    } finally {
+      pruneHistoryLabels(['base']);
+    }
+  });
+  it('rejects wrong archives and missing or cross-record image paths before storage', async () => {
+    const archive = await buildHistoryArchive([record()]);
+    const zip = await JSZip.loadAsync(await archive.arrayBuffer());
+    const manifest = JSON.parse(await zip.file('metadata.json')!.async('text'));
+    manifest.records[0].output = 'records/002/result.png';
+    zip.file('metadata.json', JSON.stringify(manifest));
+    zip.file('records/002/result.png', 'malformed');
+    await expect(readHistoryArchive(await zip.generateAsync({ type: 'blob' }))).rejects.toThrow();
+    await expect(readHistoryArchive(new Blob(['not a zip']))).rejects.toThrow();
+  });
+  it('round-trips workflow fields and strips unknown or secret step values', async () => {
+    const item = {
+      ...record({ steps: [{ tool: 'brand', color: '#abcdef', text: 'Test', apiKey: 'secret' }] }),
+      type: 'workshop',
+    };
+    const { items } = await readHistoryArchive(await buildHistoryArchive([item]));
+    expect(items[0].options?.steps).toEqual([{ tool: 'brand', color: '#abcdef', text: 'Test' }]);
   });
 });

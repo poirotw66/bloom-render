@@ -1,3 +1,4 @@
+import { useStudioDraft } from '../../hooks/useStudioDraft';
 /**
  * @license
  * SPDX-License-Identifier: MIT
@@ -75,6 +76,12 @@ export function usePortrait() {
     }
   }, [searchParams]);
 
+  useStudioDraft(
+    'portrait',
+    { portraitType, outputSpec: portraitOutputSpec, imageSize, quantity },
+    portraitFile ? [portraitFile] : [],
+    !settings.isDemoMode,
+  );
   useHistoryReplay((payload) => {
     if (payload.type !== 'portrait') return;
     const opts = payload.options ?? {};
@@ -83,7 +90,9 @@ export function usePortrait() {
     if (opts.imageSize === '1K' || opts.imageSize === '2K' || opts.imageSize === '4K') {
       setImageSize(opts.imageSize);
     }
-    if (payload.sourceUrl) {
+    if (payload.draftFiles && typeof opts.quantity === 'number') setQuantity(opts.quantity);
+    if (payload.draftFiles?.length) setPortraitFile(payload.draftFiles[0]);
+    else if (payload.sourceUrl) {
       void fileFromSourceUrl(payload.sourceUrl, 'portrait-source.png').then(setPortraitFile);
     }
   });

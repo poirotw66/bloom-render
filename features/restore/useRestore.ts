@@ -1,3 +1,4 @@
+import { useStudioDraft } from '../../hooks/useStudioDraft';
 /**
  * @license
  * SPDX-License-Identifier: MIT
@@ -40,12 +41,14 @@ export function useRestore() {
   useToolImage(setFile);
   useDemoSampleInput('restore', setFile);
 
+  useStudioDraft('restore', { colorize, upscaleAfter }, file ? [file] : [], !settings.isDemoMode);
   useHistoryReplay((payload) => {
     if (payload.type !== 'restore') return;
     const opts = payload.options ?? {};
     if (typeof opts.colorize === 'boolean') setColorize(opts.colorize);
     if (typeof opts.upscaleAfter === 'boolean') setUpscaleAfter(opts.upscaleAfter);
-    if (payload.sourceUrl) {
+    if (payload.draftFiles?.length) setFile(payload.draftFiles[0]);
+    else if (payload.sourceUrl) {
       void fileFromSourceUrl(payload.sourceUrl, 'restore-source.png').then(setFile);
     }
   });

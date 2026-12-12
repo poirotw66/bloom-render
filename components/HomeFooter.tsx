@@ -7,7 +7,8 @@ import { useHomeUpload } from '../hooks/useHomeUpload';
 import { ROUTES } from '../constants/routes';
 import { GITHUB_REPO_URL } from '../constants/site';
 import { openSettingsPanel } from '../utils/settingsPanel';
-import OpenRouterSignInButton from './OpenRouterSignInButton';
+import { lazy, Suspense } from 'react';
+const OpenRouterSignInButton = lazy(() => import('./OpenRouterSignInButton'));
 import { ErrorDisplay } from './ErrorDisplay';
 
 export default function HomeFooter({ onImageSelected }: { onImageSelected: (file: File) => void }) {
@@ -62,7 +63,9 @@ export default function HomeFooter({ onImageSelected }: { onImageSelected: (file
             <div>
               <h3>{t('home.faq_key_title')}</h3>
               <p>{t('home.faq_key_body')}</p>
-              <OpenRouterSignInButton compact />
+              <Suspense fallback={null}>
+                <OpenRouterSignInButton compact />
+              </Suspense>
             </div>
             <div>
               <h3>{t('home.faq_privacy_title')}</h3>

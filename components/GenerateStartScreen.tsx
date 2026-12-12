@@ -30,8 +30,12 @@ import ApiKeyNotice from './ApiKeyNotice';
 import CostEstimateBadge from './CostEstimateBadge';
 import DemoModeBanner from './DemoModeBanner';
 import GenerationResults from './GenerationResults';
-import { SUPPORTED_MODELS, MODEL_LABEL_KEYS } from '../constants/models';
-import type { ModelType } from '../constants/models';
+import { isSupportedModel, MODEL_LABEL_KEYS } from '../constants/models';
+import { keyForModel, modelCatalog, providerOf } from '../utils/modelCatalog';
+import { lookupImagePriceUsd } from '../constants/imagePricing';
+import { useStudioDraft } from '../hooks/useStudioDraft';
+const CharacterProfiles = React.lazy(() => import('./CharacterProfiles'));
+const PromptAssistant = React.lazy(() => import('./PromptAssistant'));
 import BloomFlowerLoader from './BloomFlowerLoader';
 import { ErrorDisplay } from './ErrorDisplay';
 import SavedPromptsBar from './SavedPromptsBar';
@@ -62,7 +66,7 @@ import {
 
 /** One model's outcome in a side-by-side comparison run. */
 interface CompareSlotResult {
-  model: ModelType;
+  model: string;
   url: string;
   /** Wall-clock ms around the API call only; see start.compare_timing_caveat. */
   elapsedMs: number;
@@ -128,7 +132,13 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
     null,
   );
   const generatedSlotsRef = useRef<Array<{ index: number; url: string }>>([]);
-  const [referenceFile, setReferenceFile] = useState<File | null>(null);
+  const [{ referenceFile, characterReference }, setReference] = useState<{
+    referenceFile: File | null;
+    characterReference: boolean;
+  }>({ referenceFile: null, characterReference: false });
+  const setReferenceFile = (file: File | null, character = false) =>
+    setReference({ referenceFile: file, characterReference: !!file && character });
+  const [toolsOpen, setToolsOpen] = useState(false);
   const [referenceUrl, setReferenceUrl] = useState<string | null>(null);
   const [materialReferences, setMaterialReferences] = useState<
     Array<{ material: TryOnMaterial; file: File }>
@@ -137,6 +147,41 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
   const [basketReady, setBasketReady] = useState(false);
   const referenceLoad = useRef<AbortController | null>(null);
 
+  // Both generation modes capture the same ordered files and their role hints for retries.
+  const capturedMaterials = [...materialReferences];
+  const capturedReference = referenceFile;
+  const images = [
+    ...(capturedReference ? [capturedReference] : []),
+    ...capturedMaterials.map((reference) => reference.file),
+  ];
+  const referenceHints =
+    characterReference || capturedMaterials.length
+      ? [
+          ...(capturedReference
+            ? [
+                characterReference
+                  ? 'Character sheet: preserve identity and distinguishing features across views. Render a single subject, not a collage.'
+                  : 'Uploaded reference: visual inspiration for style, lighting, composition and atmosphere.',
+              ]
+            : []),
+          ...capturedMaterials.map(
+            ({ material }) => `${material.role}: ${getMaterialPrompt(material)}`,
+          ),
+        ]
+      : undefined;
+  const references: HistoryReference[] = capturedMaterials.map(({ material, file }) => ({
+    role: material.role,
+    blob: file,
+    name: file.name,
+    materialId: material.id,
+  }));
+  useStudioDraft(
+    'generate',
+    { prompt: generationPrompt, aspectRatio, numberOfImages, characterReference },
+    referenceFile ? [referenceFile] : [],
+    active && !settings.isDemoMode && !referencesLoading && !isGenerating,
+    references,
+  );
   useHistoryReplay((payload) => {
     if (payload.type !== 'generate') return;
     const controller = new AbortController();
@@ -181,7 +226,7 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
       if (['1:1', '3:4', '4:3', '16:9', '9:16'].includes(opts.aspectRatio as string))
         setAspectRatio(opts.aspectRatio as typeof aspectRatio);
       if (typeof opts.numberOfImages === 'number') setNumberOfImages(opts.numberOfImages);
-      setReferenceFile(uploaded);
+      setReferenceFile(uploaded, opts.characterReference === true);
       setMaterialReferences(restored);
       if (uploaded || restored.length) setSettingsOpen(true);
     };
@@ -260,28 +305,32 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
   // handleGenerateClick: a visitor who never touches the toggle must keep
   // paying for exactly one API call, byte-for-byte the same as before this
   // feature existed.
-  const [compareRequested, setCompareEnabled] = useState(false);
-  const [compareModel, setCompareModel] = useState<ModelType | null>(null);
+  const [compareRequested, setCompareEnabled] = useState<string | null>(null);
+  const [compareModel, setCompareModel] = useState<string | null>(null);
   const [compareResults, setCompareResults] = useState<CompareSlotResult[]>([]);
-  const [compareRunModels, setCompareRunModels] = useState<ModelType[]>([]);
+  const [compareRunModels, setCompareRunModels] = useState<string[]>([]);
   const compareRun = useGenerationFailures();
   const compareAttempts = useGenerationAttempt();
   const compareTaskRef = useRef<IndexedGenerationTask<CompareSlotResult> | null>(null);
   const cancelGenerationRun = generationRun.cancel;
   const cancelComparisonRun = compareRun.cancel;
 
-  // Excludes the primary model so the two slots can never collide, which
-  // would make partitionSettled's model-based bookkeeping ambiguous.
-  const otherModels = SUPPORTED_MODELS.filter((m) => m !== settings.model);
-  // SUPPORTED_MODELS is typed as an array, not a tuple, so `otherModels[0]` is
-  // typed ModelType even when the list is empty. Cut the whole feature in that
-  // case rather than let an undefined model id reach MODEL_LABEL_KEYS and
-  // render a blank card with nothing to compare against.
-  // Model compare is Gemini-only (compares Gemini model ids side-by-side).
-  const canCompare = settings.imageProvider === 'gemini' && otherModels.length > 0;
-  const compareEnabled = canCompare && compareRequested;
-  const effectiveCompareModel: ModelType =
-    compareModel && otherModels.includes(compareModel) ? compareModel : otherModels[0];
+  const modelLabel = (model: string) =>
+    isSupportedModel(model) ? t(MODEL_LABEL_KEYS[model]) : providerOf(model) + ' / ' + model;
+  const otherModels = modelCatalog.filter(
+    (model) =>
+      model !== settings.effectiveModel &&
+      (providerOf(model) === settings.imageProvider || !!keyForModel(settings, model)?.trim()),
+  );
+  const defaultComparison = otherModels.find(
+    (model) => providerOf(model) === settings.imageProvider,
+  );
+  const canCompare = !settings.isDemoMode && !!defaultComparison;
+  const compareEnabled = canCompare && compareRequested === settings.effectiveModel;
+  const effectiveCompareModel =
+    compareModel && otherModels.includes(compareModel) ? compareModel : (defaultComparison ?? '');
+  const priceA = lookupImagePriceUsd(settings.effectiveModel);
+  const priceB = lookupImagePriceUsd(effectiveCompareModel);
 
   // Only one of the two flows can occupy the button at a time, but flipping
   // the toggle mid-request must not silently swap which flow "isGenerating"
@@ -324,35 +373,12 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
     // Capture this run's inputs so retrying a failed slot uses the same prompt,
     // reference and provider even if settings change while results are visible.
     const serviceSettings = settings.toServiceSettings();
-    const capturedMaterials = [...materialReferences];
-    const capturedReference = referenceFile;
-    const images = [
-      ...(capturedReference ? [capturedReference] : []),
-      ...capturedMaterials.map((reference) => reference.file),
-    ];
-    const referenceHints = capturedMaterials.length
-      ? [
-          ...(capturedReference
-            ? [
-                'Uploaded reference: visual inspiration for style, lighting, composition and atmosphere.',
-              ]
-            : []),
-          ...capturedMaterials.map(
-            ({ material }) => `${material.role}: ${getMaterialPrompt(material)}`,
-          ),
-        ]
-      : undefined;
-    const references: HistoryReference[] = capturedMaterials.map(({ material, file }) => ({
-      role: material.role,
-      blob: file,
-      name: file.name,
-      materialId: material.id,
-    }));
     const historyOptions = buildHistoryOptions('generate', serviceSettings, {
       prompt: generationPrompt,
       aspectRatio,
       numberOfImages,
       hasReference: images.length > 0,
+      characterReference,
       resolvedPrompt: buildGeneratePrompt(generationPrompt, images.length > 0, referenceHints),
       materialIds: capturedMaterials.map(({ material }) => material.id),
     });
@@ -438,34 +464,10 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
     if (anyRunning) return;
     const attempt = compareAttempts.begin();
     if (!attempt.isCurrent()) return;
-    const modelsToRun: ModelType[] = [settings.model, effectiveCompareModel];
+    const modelsToRun: string[] = [settings.effectiveModel, effectiveCompareModel];
     const capturedPrompt = generationPrompt;
     const capturedAspectRatio = aspectRatio;
-    const capturedKey = settings.apiKey;
-    const capturedReference = referenceFile;
-    const capturedMaterials = [...materialReferences];
-    const images = [
-      ...(capturedReference ? [capturedReference] : []),
-      ...capturedMaterials.map((reference) => reference.file),
-    ];
-    const referenceHints = capturedMaterials.length
-      ? [
-          ...(capturedReference
-            ? [
-                'Uploaded reference: visual inspiration for style, lighting, composition and atmosphere.',
-              ]
-            : []),
-          ...capturedMaterials.map(
-            ({ material }) => `${material.role}: ${getMaterialPrompt(material)}`,
-          ),
-        ]
-      : undefined;
-    const references: HistoryReference[] = capturedMaterials.map(({ material, file }) => ({
-      role: material.role,
-      blob: file,
-      name: file.name,
-      materialId: material.id,
-    }));
+    const capturedKeys = modelsToRun.map((model) => keyForModel(settings, model));
     const task: IndexedGenerationTask<CompareSlotResult> = async (slotIndex, signal) => {
       const start = performance.now();
       const model = modelsToRun[slotIndex];
@@ -474,8 +476,8 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
         capturedAspectRatio,
         1,
         {
-          provider: 'gemini',
-          apiKey: capturedKey,
+          provider: providerOf(model),
+          apiKey: capturedKeys[slotIndex],
           model,
           abortSignal: signal,
         },
@@ -488,7 +490,7 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
         url,
         buildHistoryOptions(
           'generate',
-          { imageProvider: 'gemini', model },
+          { imageProvider: providerOf(model), model },
           {
             prompt: capturedPrompt,
             resolvedPrompt: buildGeneratePrompt(capturedPrompt, images.length > 0, referenceHints),
@@ -496,6 +498,7 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
             aspectRatio: capturedAspectRatio,
             numberOfImages: 1,
             hasReference: images.length > 0,
+            characterReference,
             compare: true,
             slotIndex,
           },
@@ -567,10 +570,10 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
     onImageSelected(newFile);
   };
 
-  const handleCompareDownload = (url: string, model: ModelType) => {
+  const handleCompareDownload = (url: string, model: string) => {
     const link = document.createElement('a');
     link.href = url;
-    link.download = `generated-${model}-${Date.now()}.png`;
+    link.download = `generated-${model.replaceAll('/', '-')}-${Date.now()}.png`;
     link.click();
   };
 
@@ -665,6 +668,7 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
                   {compareRunModels.map((model, slotIndex) => {
                     const result = compareResults.find((r) => r.slotIndex === slotIndex);
+                    const estimate = lookupImagePriceUsd(model);
                     const failure = compareRun.failures.find((f) => f.index === slotIndex);
                     return (
                       <article
@@ -678,9 +682,19 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
                         }`}
                       >
                         <div className="p-3 flex items-center justify-between gap-2 border-gray-700/50">
-                          <span className="text-sm font-bold text-gray-100 truncate">
-                            {t(MODEL_LABEL_KEYS[model])}
-                          </span>
+                          <div className="min-w-0">
+                            <p className="text-sm font-bold text-gray-100 break-words">
+                              {modelLabel(model)}
+                            </p>
+                            <p className="text-xs text-gray-300">
+                              {isSupportedModel(model) ? 'Gemini · ' : ''}
+                              {estimate === undefined
+                                ? zh
+                                  ? '價格未知'
+                                  : 'Price unknown'
+                                : '≈ $' + estimate.toFixed(4)}
+                            </p>
+                          </div>
                           {result && (
                             <span className="text-sm text-gray-300 shrink-0">
                               {t('start.compare_elapsed', {
@@ -696,7 +710,7 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
                                 src={result.url}
                                 className="max-w-full max-h-full w-auto h-auto object-contain"
                                 alt={t('start.compare_result_alt', {
-                                  model: t(MODEL_LABEL_KEYS[model]),
+                                  model: modelLabel(model),
                                   prompt: generationPrompt,
                                 })}
                               />
@@ -707,7 +721,7 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
                                 type="button"
                                 onClick={() => handleCompareSelect(result.url, slotIndex)}
                                 className={UI_BTN_PRIMARY}
-                                aria-label={`${t('start.edit_this')} — ${t(MODEL_LABEL_KEYS[model])}`}
+                                aria-label={`${t('start.edit_this')} — ${modelLabel(model)}`}
                               >
                                 <EditIcon className="w-4 h-4" />
                                 {t('start.edit_this')}
@@ -716,7 +730,7 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
                                 type="button"
                                 onClick={() => handleCompareDownload(result.url, model)}
                                 className={UI_BTN_SECONDARY}
-                                aria-label={`${t('start.download_image')} — ${t(MODEL_LABEL_KEYS[model])}`}
+                                aria-label={`${t('start.download_image')} — ${modelLabel(model)}`}
                               >
                                 <DownloadIcon className="w-4 h-4" />
                                 {t('start.download_image')}
@@ -768,7 +782,7 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
                 data-testid="generate-prompt"
               />
             </div>
-            <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-4">
+            <div className="studio-generate-actions flex flex-col items-center gap-2 sm:flex-row sm:gap-4">
               <button
                 type="button"
                 onClick={compareEnabled ? handleCompareGenerateClick : handleGenerateClick}
@@ -790,11 +804,23 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
                   </>
                 )}
               </button>
-              <CostEstimateBadge
-                quantity={compareEnabled ? 2 : numberOfImages}
-                imageSize="1K"
-                className="theme-ink-muted sm:text-left"
-              />
+              {compareEnabled ? (
+                <p className="theme-ink-muted text-sm" role="status">
+                  {zh ? '提示詞及所有參考圖將傳送至' : 'Prompt and all references go to'}{' '}
+                  {settings.imageProvider} + {providerOf(effectiveCompareModel)} ·{' '}
+                  {priceA !== undefined && priceB !== undefined
+                    ? '≈ $' + (priceA + priceB).toFixed(4)
+                    : zh
+                      ? '總價未知'
+                      : 'Total unknown'}
+                </p>
+              ) : (
+                <CostEstimateBadge
+                  quantity={numberOfImages}
+                  imageSize="1K"
+                  className="theme-ink-muted sm:text-left"
+                />
+              )}
             </div>
             {error && <ErrorDisplay message={error} className="w-full" />}
             {generationRun.failures.length > 0 && !compareEnabled && (
@@ -1013,12 +1039,15 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
                     <div
                       className={`w-full rounded-xl border bg-gray-900/30 p-4 text-left ${s.borderCard}`}
                     >
-                      <div className="flex items-start gap-3">
+                      <div className="flex items-start gap-3 min-w-0">
                         <input
                           type="checkbox"
                           id="compare-models-toggle"
                           checked={compareEnabled}
-                          onChange={(e) => setCompareEnabled(e.target.checked)}
+                          onChange={(e) => {
+                            setCompareModel(null);
+                            setCompareEnabled(e.target.checked ? settings.effectiveModel : null);
+                          }}
                           disabled={anyRunning}
                           className={`mt-1 w-4 h-4 rounded cursor-pointer bg-gray-800 border-gray-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-800 disabled:cursor-not-allowed disabled:opacity-50 ${s.inputFocus}`}
                         />
@@ -1039,7 +1068,7 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
                                 {t('start.compare_comparing_label')}
                               </span>
                               <span className="px-3 py-1.5 rounded-lg bg-gray-800 border border-gray-600 theme-ink font-medium">
-                                {t(MODEL_LABEL_KEYS[settings.model])}
+                                {modelLabel(settings.effectiveModel)}
                               </span>
                               <span className="theme-ink-muted" aria-hidden="true">
                                 {t('start.compare_vs')}
@@ -1050,13 +1079,13 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
                               <select
                                 id="compare-second-model"
                                 value={effectiveCompareModel}
-                                onChange={(e) => setCompareModel(e.target.value as ModelType)}
+                                onChange={(e) => setCompareModel(e.target.value)}
                                 disabled={anyRunning}
-                                className={`bg-gray-900/50 border border-gray-600 rounded-lg px-3 py-1.5 text-gray-100 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50 ${s.inputFocus}`}
+                                className={UI_INPUT}
                               >
                                 {otherModels.map((m) => (
                                   <option key={m} value={m}>
-                                    {t(MODEL_LABEL_KEYS[m])}
+                                    {modelLabel(m)}
                                   </option>
                                 ))}
                               </select>
@@ -1069,6 +1098,42 @@ const GenerateStartScreen: React.FC<Omit<StartScreenProps, 'tab'> & { active?: b
                 </div>
               </div>
             </div>
+            <details
+              className={UI_CARD + ' text-left p-4 w-full theme-ink'}
+              onToggle={(event) => {
+                if (event.currentTarget.open) setToolsOpen(true);
+              }}
+            >
+              <summary className="font-semibold cursor-pointer">
+                {zh ? '提示詞、攝影與角色' : 'Prompt, photography & characters'}
+              </summary>
+              {toolsOpen && (
+                <Suspense fallback={<BloomFlowerLoader />}>
+                  <PromptAssistant
+                    prompt={generationPrompt}
+                    onApply={setGenerationPrompt}
+                    reference={referenceFile}
+                    disabled={anyRunning}
+                  />
+                  <CharacterProfiles
+                    disabled={anyRunning}
+                    onUse={(file, description) => {
+                      setReferenceFile(file, true);
+                      setGenerationPrompt((current) =>
+                        [current.trim(), description].filter(Boolean).join('\n'),
+                      );
+                    }}
+                  />
+                </Suspense>
+              )}
+            </details>
+            {characterReference && (
+              <p role="status" className="theme-ink-muted text-sm">
+                {zh
+                  ? '角色參考已套用，可在圖片設定移除。'
+                  : 'Character attached. Remove it in Image settings.'}
+              </p>
+            )}
             <GenerationPresets
               current={{ prompt: generationPrompt, ratio: aspectRatio, count: numberOfImages }}
               disabled={anyRunning || compareEnabled}

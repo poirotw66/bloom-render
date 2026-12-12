@@ -62,7 +62,14 @@ test('partial generation keeps successful images and retries only the missing hi
   await page.getByRole('button', { name: 'Generate Image', exact: true }).click();
   await expect(page.getByText('Generated 3 of 4 images')).toBeVisible();
   await expect(page.locator('img[src^="data:image/png"]')).toHaveCount(3);
-  await expect.poll(() => savedVariations(page)).toEqual([0, 2, 3]);
+  // Parallel calls can reach the mocked network in a different order than their slot indices.
+  const failedSlot = Number(
+    await page.locator('[data-failed-slots]').getAttribute('data-failed-slots'),
+  );
+  expect([0, 1, 2, 3]).toContain(failedSlot);
+  await expect
+    .poll(() => savedVariations(page))
+    .toEqual([0, 1, 2, 3].filter((slot) => slot !== failedSlot));
   expect(posts).toBe(4);
 
   await page.getByRole('button', { name: 'Retry 1 failed' }).click();

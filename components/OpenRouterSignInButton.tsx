@@ -9,7 +9,6 @@ import React, { useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useSettings } from '../contexts/SettingsContext';
 import { useTheme, type ThemeType } from '../contexts/ThemeContext';
-import { beginOpenRouterOAuth } from '../utils/openRouterOAuth';
 import { logger } from '../utils/logger';
 
 interface OpenRouterSignInButtonProps {
@@ -48,6 +47,7 @@ const OpenRouterSignInButton: React.FC<OpenRouterSignInButtonProps> = ({
     setBusy(true);
     setError(null);
     try {
+      const { beginOpenRouterOAuth } = await import('../utils/openRouterOAuth');
       await beginOpenRouterOAuth();
     } catch (err) {
       logger.error('OpenRouter OAuth start failed:', err);

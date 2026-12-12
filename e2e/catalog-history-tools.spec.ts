@@ -36,60 +36,63 @@ async function readZip(download: Download) {
   return JSZip.loadAsync(readFileSync(path!));
 }
 
-async function history(page: Page) {
-  await page.goto('/history');
+async function history(page: Page, firstType = 'tryon') {
+  await page.goto('/');
   await page.getByRole('heading', { level: 1 }).waitFor();
-  await page.evaluate(async (base64) => {
-    const bytes = Uint8Array.from(atob(base64), (ch) => ch.charCodeAt(0));
-    const blob = new Blob([bytes], { type: 'image/png' });
-    const rows = [
-      {
-        id: 'tool-first',
-        type: 'tryon',
-        timestamp: 300,
-        blob,
-        sourceBlob: blob,
-        options: { prompt: 'Seated outfit first', model: 'test-model' },
-        references: [
-          { role: 'pose', blob, name: 'pose.png', materialId: 'seated-study-back-depth' },
-        ],
-      },
-      {
-        id: 'tool-second',
-        type: 'generate',
-        timestamp: 200,
-        blob,
-        options: { prompt: 'Landscape second' },
-      },
-      {
-        id: 'tool-third',
-        type: 'tryon',
-        timestamp: 100,
-        blob,
-        options: { prompt: 'Seated outfit third' },
-      },
-    ];
-    await new Promise<void>((resolve, reject) => {
-      const opening = indexedDB.open('bloomrender', 1);
-      opening.onupgradeneeded = () =>
-        opening.result.createObjectStore('history', { keyPath: 'id' });
-      opening.onerror = () => reject(opening.error);
-      opening.onsuccess = () => {
-        const db = opening.result;
-        const tx = db.transaction('history', 'readwrite');
-        rows.forEach((row) => tx.objectStore('history').put(row));
-        tx.oncomplete = () => {
-          db.close();
-          resolve();
+  await page.evaluate(
+    async ({ base64, firstType }) => {
+      const bytes = Uint8Array.from(atob(base64), (ch) => ch.charCodeAt(0));
+      const blob = new Blob([bytes], { type: 'image/png' });
+      const rows = [
+        {
+          id: 'tool-first',
+          type: firstType,
+          timestamp: 300,
+          blob,
+          sourceBlob: blob,
+          options: { prompt: 'Seated outfit first', model: 'test-model' },
+          references: [
+            { role: 'pose', blob, name: 'pose.png', materialId: 'seated-study-back-depth' },
+          ],
+        },
+        {
+          id: 'tool-second',
+          type: 'generate',
+          timestamp: 200,
+          blob,
+          options: { prompt: 'Landscape second' },
+        },
+        {
+          id: 'tool-third',
+          type: 'tryon',
+          timestamp: 100,
+          blob,
+          options: { prompt: 'Seated outfit third' },
+        },
+      ];
+      await new Promise<void>((resolve, reject) => {
+        const opening = indexedDB.open('bloomrender', 1);
+        opening.onupgradeneeded = () =>
+          opening.result.createObjectStore('history', { keyPath: 'id' });
+        opening.onerror = () => reject(opening.error);
+        opening.onsuccess = () => {
+          const db = opening.result;
+          const tx = db.transaction('history', 'readwrite');
+          rows.forEach((row) => tx.objectStore('history').put(row));
+          tx.oncomplete = () => {
+            db.close();
+            resolve();
+          };
+          tx.onabort = () => {
+            db.close();
+            reject(tx.error);
+          };
         };
-        tx.onabort = () => {
-          db.close();
-          reject(tx.error);
-        };
-      };
-    });
-  }, SAMPLE.toString('base64'));
-  await page.reload();
+      });
+    },
+    { base64: SAMPLE.toString('base64'), firstType },
+  );
+  await page.goto('/history');
 }
 
 async function accessibility(page: Page) {
@@ -380,4 +383,69 @@ test('history panel continuous browsing stays inside its parent modal', async ({
   await expect(opener).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(panel).toHaveCount(0);
+});
+
+test('studio restores a trashed work and imports an independent labeled backup', async ({
+  page,
+}) => {
+  await setup(page);
+  await history(page);
+  const cards = page.locator('main article');
+  await expect(cards).toHaveCount(3);
+  await page.getByLabel('Name for result 1', { exact: true }).fill('Bloom at sunset');
+  await page.getByLabel('Collection for result 1', { exact: true }).fill('Travel');
+  await page.getByRole('button', { name: 'Favorite result 1', exact: true }).click();
+  await page.getByTestId('history-select-tool-first').check();
+  const downloading = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export selected images and recipes' }).click();
+  const backup = await downloading;
+  await page.getByRole('button', { name: 'Trash selected' }).click();
+  await expect(cards).toHaveCount(2);
+  await page.reload();
+  await page.getByRole('button', { name: 'Trash · 1' }).click();
+  await expect(cards).toHaveCount(1);
+  await page.getByRole('button', { name: 'Restore work' }).click();
+  await page.getByRole('button', { name: /Back to studio/ }).click();
+  await expect(cards).toHaveCount(3);
+  const choosing = page.waitForEvent('filechooser');
+  await page.getByRole('button', { name: 'Import backup' }).click();
+  await (
+    await choosing
+  ).setFiles({
+    name: 'work.zip',
+    mimeType: 'application/zip',
+    buffer: readFileSync((await backup.path())!),
+  });
+  await expect(page.getByText('Added 1 work.')).toBeVisible();
+  await expect(cards).toHaveCount(4);
+  await page.reload();
+  await page.getByRole('combobox', { name: 'Collection', exact: true }).selectOption('Travel');
+  await page.getByRole('button', { name: 'Favorites', exact: true }).click();
+  await page.getByRole('searchbox').fill('sunset');
+  await expect(cards).toHaveCount(2);
+  await page.getByRole('button', { name: 'View result and references' }).first().click();
+  const viewer = page.getByRole('dialog', { name: 'Result and references' });
+  await viewer.getByRole('button', { name: 'Full screen' }).click();
+  await viewer.getByRole('button', { name: 'Compare original' }).click();
+  await expect(viewer.getByRole('slider')).toBeVisible();
+  await viewer.getByRole('button', { name: 'Back to zoom' }).click();
+  await viewer.getByRole('button', { name: 'Zoom in' }).click();
+  await expect(viewer.getByRole('button', { name: 'Reset zoom' })).toHaveText('150%');
+  await viewer.getByRole('button', { name: 'Next result' }).click();
+  await expect(viewer.getByRole('button', { name: 'Reset zoom' })).toHaveText('100%');
+});
+
+test('editor replay opens the saved input and retouch prompt without generating', async ({
+  page,
+}) => {
+  await setup(page);
+  await history(page, 'editor');
+  await page
+    .locator('main article')
+    .first()
+    .getByRole('button', { name: 'Generate again' })
+    .click();
+  await expect(page).toHaveURL(/\/edit$/);
+  await expect(page.locator('main input[type=text]')).toHaveValue('Seated outfit first');
+  await expect(page.locator('main img[src^="blob:"]').first()).toBeVisible();
 });

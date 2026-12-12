@@ -1,3 +1,4 @@
+import { catalogChunk, materialCatalogPlugin } from './scripts/material-catalog-plugin.mjs';
 import path from 'path';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -45,6 +46,7 @@ export default defineConfig(({ mode }) => {
     },
     plugins: [
       react(),
+      materialCatalogPlugin(),
       tailwindcss(),
       {
         name: 'locale-retry-manifest',
@@ -184,6 +186,7 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         output: {
           manualChunks(id) {
+            if (catalogChunk(id)) return catalogChunk(id);
             if (id.endsWith('/locales/en.ts')) return 'locale-en';
             if (id.endsWith('/locales/zh-TW.ts')) return 'locale-zh-TW';
             if (id.includes('node_modules')) {

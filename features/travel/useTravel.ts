@@ -1,3 +1,4 @@
+import { useStudioDraft } from '../../hooks/useStudioDraft';
 /**
  * @license
  * SPDX-License-Identifier: MIT
@@ -159,6 +160,33 @@ export function useTravel() {
   // dependency lists never actually gated anything.
   const travelScenes = useMemo(() => sceneCatalog?.all ?? [], [sceneCatalog]);
 
+  useStudioDraft(
+    'travel',
+    {
+      sceneId: selectedSceneId,
+      style,
+      aspectRatio,
+      imageSize,
+      weather,
+      time: timeOfDay,
+      isGroupMode,
+      customSceneText,
+      useReferenceImage,
+      vibe,
+      outfit,
+      outfitColor,
+      customOutfitText,
+      pose,
+      customPoseText,
+      relationship,
+      framing,
+      clearBackground,
+      hasScene: !!customSceneReferenceFile,
+      quantity,
+    },
+    customSceneReferenceFile ? [...files, customSceneReferenceFile] : files,
+    !settings.isDemoMode,
+  );
   useHistoryReplay((payload) => {
     if (payload.type !== 'travel') return;
     const opts = payload.options ?? {};
@@ -168,7 +196,34 @@ export function useTravel() {
     if (typeof opts.imageSize === 'string') setImageSize(opts.imageSize as TravelImageSize);
     if (typeof opts.weather === 'string') setWeather(opts.weather as TravelWeather);
     if (typeof opts.time === 'string') setTimeOfDay(opts.time as TravelTimeOfDay);
-    if (payload.sourceUrl) {
+    if (payload.draftFiles && typeof opts.quantity === 'number') setQuantity(opts.quantity);
+    if (payload.draftFiles && typeof opts.isGroupMode === typeof isGroupMode)
+      setIsGroupMode(opts.isGroupMode as typeof isGroupMode);
+    if (payload.draftFiles && typeof opts.customSceneText === typeof customSceneText)
+      setCustomSceneText(opts.customSceneText as typeof customSceneText);
+    if (payload.draftFiles && typeof opts.useReferenceImage === typeof useReferenceImage)
+      setUseReferenceImage(opts.useReferenceImage as typeof useReferenceImage);
+    if (payload.draftFiles && typeof opts.vibe === typeof vibe) setVibe(opts.vibe as typeof vibe);
+    if (payload.draftFiles && typeof opts.outfit === typeof outfit)
+      setOutfit(opts.outfit as typeof outfit);
+    if (payload.draftFiles && typeof opts.outfitColor === typeof outfitColor)
+      setOutfitColor(opts.outfitColor as typeof outfitColor);
+    if (payload.draftFiles && typeof opts.customOutfitText === typeof customOutfitText)
+      setCustomOutfitText(opts.customOutfitText as typeof customOutfitText);
+    if (payload.draftFiles && typeof opts.pose === typeof pose) setPose(opts.pose as typeof pose);
+    if (payload.draftFiles && typeof opts.customPoseText === typeof customPoseText)
+      setCustomPoseText(opts.customPoseText as typeof customPoseText);
+    if (payload.draftFiles && typeof opts.relationship === typeof relationship)
+      setRelationship(opts.relationship as typeof relationship);
+    if (payload.draftFiles && typeof opts.framing === typeof framing)
+      setFraming(opts.framing as typeof framing);
+    if (payload.draftFiles && typeof opts.clearBackground === typeof clearBackground)
+      setClearBackground(opts.clearBackground as typeof clearBackground);
+    if (opts.hasScene && payload.draftFiles?.length)
+      setCustomSceneReferenceFile(payload.draftFiles[payload.draftFiles.length - 1]);
+    if (payload.draftFiles?.length)
+      setFiles(opts.hasScene ? payload.draftFiles.slice(0, -1) : payload.draftFiles);
+    else if (payload.sourceUrl) {
       void fileFromSourceUrl(payload.sourceUrl, 'travel-source.png').then((file) =>
         setFiles([file]),
       );

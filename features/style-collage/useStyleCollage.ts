@@ -20,6 +20,8 @@ import { generateViralStyleImage } from '../../services/gemini/viralStyle';
 import { formatApiErrorMessage } from '../../services/gemini/shared';
 import { composeStyleCollage } from '../../utils/composeStyleCollage';
 import { isAbortError } from '../../utils/generationHelpers';
+import { useHistoryReplay } from '../../hooks/useHistoryReplay';
+import { useStudioDraft } from '../../hooks/useStudioDraft';
 import { logger } from '../../utils/logger';
 import type { StyleCollageLayoutMode } from '../../utils/styleCollageLayout';
 import {
@@ -101,6 +103,36 @@ export function useStyleCollage() {
   const [showBorder, setShowBorder] = useState(false);
   const [gap, setGap] = useState(16);
   const [exportFormat, setExportFormat] = useState<'png' | 'jpeg'>('png');
+  useStudioDraft(
+    'style-collage',
+    { selectedIds, exportFormat, gap, layoutMode, showBorder, showLabels },
+    sourceFile ? [sourceFile] : [],
+    !settings.isDemoMode,
+  );
+  useHistoryReplay(({ type, options, sourceBlob, draftFiles }) => {
+    if (type !== 'style-collage') return;
+    if (draftFiles?.[0]) setSourceFile(draftFiles[0]);
+    else if (sourceBlob)
+      setSourceFile(new File([sourceBlob], 'source.png', { type: sourceBlob.type }));
+    if (Array.isArray(options?.selectedIds))
+      setSelectedIds(
+        options.selectedIds
+          .filter((id) => typeof id === 'string' && getViralTemplateById(id))
+          .slice(0, STYLE_COLLAGE_MAX),
+      );
+    if (
+      options?.layoutMode === 'banner' ||
+      options?.layoutMode === 'story' ||
+      options?.layoutMode === 'grid'
+    )
+      setLayoutMode(options.layoutMode);
+    if (typeof options?.showBorder === 'boolean') setShowBorder(options.showBorder);
+    if (typeof options?.showLabels === 'boolean') setShowLabels(options.showLabels);
+    if (typeof options?.gap === 'number' && options.gap >= 0 && options.gap <= 64)
+      setGap(options.gap);
+    if (options?.exportFormat === 'png' || options?.exportFormat === 'jpeg')
+      setExportFormat(options.exportFormat);
+  });
   const mountedRef = useRef(true);
   const runRef = useRef<ActiveRun | null>(null);
   const slotsRef = useRef<StyleCollageSlot[]>([]);
@@ -149,6 +181,33 @@ export function useStyleCollage() {
     setCompleted(nextSlots.filter((slot) => slot.resultUrl).length);
   }, []);
 
+  const saveCollage = useCallback(
+    (url: string, source: File, version: number) => {
+      const { layoutMode, showLabels, showBorder, gap, exportFormat } =
+        compositionSettingsRef.current;
+      void import('../../hooks/useHistory')
+        .then(({ addToHistory }) =>
+          addToHistory(
+            'style-collage',
+            url,
+            {
+              provider: settings.imageProvider,
+              model: settings.effectiveModel,
+              variationIndex: version,
+              selectedIds,
+              layoutMode,
+              showLabels,
+              showBorder,
+              gap,
+              exportFormat,
+            },
+            source,
+          ),
+        )
+        .catch((e) => logger.error('History unavailable', e));
+    },
+    [selectedIds, settings],
+  );
   const rebuildCollage = useCallback((nextSlots: StyleCollageSlot[]) => {
     const compositionId = ++compositionIdRef.current;
     const compose = async () => {
@@ -338,6 +397,7 @@ export function useStyleCollage() {
           url = await pending;
         }
         if (!isCurrent() || !url) return;
+        saveCollage(url, sourceFile, versionIndex);
         setVersions((prev) => {
           const entry = {
             id: `v-${Date.now()}-${versionIndex}`,
@@ -356,7 +416,7 @@ export function useStyleCollage() {
         }
       }
     },
-    [cancel, publishSlots, rebuildCollage, selectedTemplates, settings, sourceFile, t],
+    [cancel, publishSlots, saveCollage, rebuildCollage, selectedTemplates, settings, sourceFile, t],
   );
 
   const generateAll = useCallback(() => runGeneration(0), [runGeneration]);
@@ -411,7 +471,8 @@ export function useStyleCollage() {
           ),
         );
         setProgress(100);
-        await rebuildCollage(slotsRef.current);
+        const next = await rebuildCollage(slotsRef.current);
+        if (isCurrent() && next) saveCollage(next, sourceFile, versions.length);
       } catch (err) {
         if (!isCurrent()) return;
         publishSlots(
@@ -433,7 +494,7 @@ export function useStyleCollage() {
         }
       }
     },
-    [publishSlots, rebuildCollage, settings, sourceFile, t, versions.length],
+    [publishSlots, saveCollage, rebuildCollage, settings, sourceFile, t, versions.length],
   );
 
   const onFileChange = useCallback(

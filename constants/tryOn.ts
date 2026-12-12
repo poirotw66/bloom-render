@@ -247,5 +247,4 @@ export const TRYON_STYLES: TryOnStyleOption[] = [
   },
 ];
 
-export const DEFAULT_TRYON_BACKGROUND: TryOnBackgroundId = 'studio';
-export const DEFAULT_TRYON_STYLE: TryOnStyleId = 'original';
+export { DEFAULT_TRYON_BACKGROUND, DEFAULT_TRYON_STYLE } from './tryOnDefaults';

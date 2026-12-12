@@ -14,21 +14,15 @@ import {
   MaterialFavoriteButton,
   type MaterialCollection,
 } from '../../components/MaterialPreferenceControls';
-import { getPoseSearchText, matchesPoseFilters } from '../../constants/poseMetadata.mjs';
+import { matchesPoseFilters } from '../../constants/poseMetadata.mjs';
 import { PoseMaterialFilters, type PoseFilterValues } from '../../components/PoseMaterialFields';
 import ClothingMaterialFilter from '../../components/ClothingMaterialFilter';
-import {
-  getClothingSearchText,
-  matchesClothingCategory,
-} from '../../constants/clothingMetadata.mjs';
-import {
-  getClothingFacetSearchText,
-  matchesClothingFacets,
-} from '../../constants/clothingDiscovery.mjs';
+import { matchesClothingCategory } from '../../constants/clothingMetadata.mjs';
+import { matchesClothingFacets } from '../../constants/clothingDiscovery.mjs';
 import { EMPTY_CLOTHING_FACETS } from '../../utils/materialBrowserState';
 import { useMaterialPagination } from '../../hooks/useMaterialPagination';
 import MaterialPagination from '../../components/MaterialPagination';
-import { matchesMaterialSearch } from '../../constants/materialSearch.mjs';
+import { useMaterialSearch } from '../../hooks/useMaterialSearch';
 
 export const REFERENCE_ROLE_LABELS: Record<TryOnReferenceRole, [string, string]> = {
   clothing: ['Clothing', '服裝'],
@@ -82,6 +76,7 @@ export default function TryOnMaterialPicker({
   const [pendingId, setPendingId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const roles = [...new Set(TRYON_MATERIALS.map((material) => material.role))];
+  const searchIds = useMaterialSearch(search);
   const pool =
     collection === 'recent'
       ? preferences.recentIds
@@ -97,15 +92,7 @@ export default function TryOnMaterialPicker({
       (role !== 'clothing' ||
         (matchesClothingCategory(material, clothingCategory) &&
           matchesClothingFacets(material, clothingFacets))) &&
-      matchesMaterialSearch(search, [
-        material.title,
-        material.titleZh,
-        material.description,
-        material.descriptionZh,
-        getPoseSearchText(material),
-        getClothingSearchText(material),
-        getClothingFacetSearchText(material),
-      ]),
+      (!searchIds || searchIds.has(material.id)),
   );
 
   const groups = groupMaterials(materials);

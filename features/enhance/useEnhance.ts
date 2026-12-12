@@ -14,6 +14,8 @@ import {
 } from '../../services/localEnhance';
 import { useImageInput } from '../../hooks/useImageInput';
 import { useGenerationTask } from '../../hooks/useGenerationTask';
+import { useHistoryReplay } from '../../hooks/useHistoryReplay';
+import { useStudioDraft } from '../../hooks/useStudioDraft';
 import { logger } from '../../utils/logger';
 
 export function useEnhance() {
@@ -28,6 +30,13 @@ export function useEnhance() {
   const [isDraggingOver, setIsDraggingOver] = useState(false);
 
   useToolImage(setFile);
+  useStudioDraft('enhance', { task }, file ? [file] : []);
+  useHistoryReplay(({ type, sourceBlob, draftFiles, options }) => {
+    if (type !== 'enhance') return;
+    if (draftFiles?.[0]) setFile(draftFiles[0]);
+    else if (sourceBlob) setFile(new File([sourceBlob], 'source.png', { type: sourceBlob.type }));
+    if (options?.task === 'remove-bg' || options?.task === 'upscale-2x') setTask(options.task);
+  });
   useEffect(() => {
     if (!file) {
       setPreviewUrl(null);
@@ -91,6 +100,11 @@ export function useEnhance() {
             : await upscale2x(file, onProgress);
         if (!attempt.isCurrent()) return;
         setResult(dataUrl);
+        void import('../../hooks/useHistory')
+          .then(({ addToHistory }) =>
+            addToHistory('enhance', dataUrl, { task, provider: 'local' }, file),
+          )
+          .catch((e) => logger.error('History unavailable', e));
         setProgress({ percent: 100, statusKey: 'enhance.status_done' });
       },
       (err) => {

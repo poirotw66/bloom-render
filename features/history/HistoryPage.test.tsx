@@ -56,8 +56,28 @@ describe('history empty states', () => {
     expect(screen.queryByText('history.filter_all')).toBeNull();
   });
 
+  it('filters by model and inclusive local calendar day', () => {
+    state.history[0].options = { model: 'studio-model' };
+    state.history[0].timestamp = new Date(2026, 1, 10, 23, 59, 59).getTime();
+    render(
+      <MemoryRouter>
+        <HistoryPage onImageSelected={vi.fn()} />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByText('Date, model and tags'));
+    fireEvent.change(screen.getByLabelText('Model'), { target: { value: 'studio-model' } });
+    expect(screen.getAllByRole('article')).toHaveLength(1);
+    fireEvent.change(screen.getByLabelText('Through'), { target: { value: '2026-02-10' } });
+    expect(screen.getAllByRole('article')).toHaveLength(1);
+    fireEvent.change(screen.getByLabelText('Through'), { target: { value: '2026-02-09' } });
+    expect(screen.queryByRole('article')).toBeNull();
+  });
   it('restores all results when both the search and type filters are cleared', () => {
-    render(<HistoryPage onImageSelected={vi.fn()} />);
+    render(
+      <MemoryRouter>
+        <HistoryPage onImageSelected={vi.fn()} />
+      </MemoryRouter>,
+    );
     fireEvent.click(screen.getByRole('button', { name: 'history.type.tryon' }));
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'missing' } });
     expect(screen.getByText('history.no_results')).toBeTruthy();
@@ -69,7 +89,11 @@ describe('history empty states', () => {
 
 describe('history recipe export', () => {
   it('exports and downloads only selected visible records, pruning hidden selections', async () => {
-    render(<HistoryPage onImageSelected={vi.fn()} />);
+    render(
+      <MemoryRouter>
+        <HistoryPage onImageSelected={vi.fn()} />
+      </MemoryRouter>,
+    );
     fireEvent.click(screen.getByRole('checkbox', { name: 'Select result 2' }));
     fireEvent.click(screen.getByRole('button', { name: 'Export selected images and recipes' }));
     await waitFor(() => expect(downloadHistoryArchive).toHaveBeenCalledWith([state.history[1]]));
@@ -100,7 +124,11 @@ describe('history recipe export', () => {
           reject = fail;
         }),
     );
-    render(<HistoryPage onImageSelected={vi.fn()} />);
+    render(
+      <MemoryRouter>
+        <HistoryPage onImageSelected={vi.fn()} />
+      </MemoryRouter>,
+    );
     fireEvent.click(screen.getByRole('checkbox', { name: 'Select result 1' }));
     const selectedExport = screen.getByRole('button', {
       name: 'Export selected images and recipes',
@@ -116,7 +144,11 @@ describe('history recipe export', () => {
     await waitFor(() => expect(downloadHistoryArchive).toHaveBeenCalledTimes(2));
   });
   it('exports only the current filter and makes private inputs explicit', async () => {
-    render(<HistoryPage onImageSelected={vi.fn()} />);
+    render(
+      <MemoryRouter>
+        <HistoryPage onImageSelected={vi.fn()} />
+      </MemoryRouter>,
+    );
     fireEvent.click(screen.getByRole('button', { name: 'history.type.tryon' }));
     expect(screen.getByText(/exports include original photos and reference images/)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Export images and recipes' }));
@@ -131,7 +163,11 @@ describe('history recipe export', () => {
           reject = fail;
         }),
     );
-    render(<HistoryPage onImageSelected={vi.fn()} />);
+    render(
+      <MemoryRouter>
+        <HistoryPage onImageSelected={vi.fn()} />
+      </MemoryRouter>,
+    );
     const button = screen.getByRole('button', { name: 'Export images and recipes' });
     fireEvent.click(button);
     fireEvent.click(button);

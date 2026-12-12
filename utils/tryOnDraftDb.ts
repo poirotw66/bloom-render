@@ -1,6 +1,7 @@
 import { parseTryOnRecipe, type HistoryReference, type TryOnRecipe } from '../types/tryOnRecipe';
 
 export interface TryOnDraft {
+  updated?: number;
   person: { blob: Blob; name: string } | null;
   references: HistoryReference[];
   recipe: TryOnRecipe;
@@ -57,7 +58,7 @@ export async function loadTryOnDraft(): Promise<TryOnDraft | null> {
     )
   )
     return null;
-  return { person: draft.person, references: draft.references, recipe };
+  return { updated: draft.updated, person: draft.person, references: draft.references, recipe };
 }
 
 export function saveTryOnDraft(draft: TryOnDraft): Promise<void> {

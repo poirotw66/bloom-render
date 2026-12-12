@@ -1,3 +1,4 @@
+import { useStudioDraft } from '../../hooks/useStudioDraft';
 /**
  * @license
  * SPDX-License-Identifier: MIT
@@ -99,6 +100,22 @@ export function useIdPhoto() {
     }
   }, [searchParams]);
 
+  useStudioDraft(
+    'idphoto',
+    {
+      idType: idPhotoType,
+      retouchLevel: idPhotoRetouchLevel,
+      outputSpec: idPhotoOutputSpec,
+      printSize: idPhotoSizeId,
+      clothingOption: idPhotoClothingOption,
+      customText: idPhotoClothingCustomText,
+      quantity,
+    },
+    idPhotoFile
+      ? [idPhotoFile, ...(idPhotoClothingReferenceFile ? [idPhotoClothingReferenceFile] : [])]
+      : [],
+    !settings.isDemoMode,
+  );
   useHistoryReplay((payload) => {
     if (payload.type !== 'idphoto') return;
     const opts = payload.options ?? {};
@@ -111,7 +128,11 @@ export function useIdPhoto() {
     }
     if (typeof opts.clothingOption === 'string')
       setIdPhotoClothingOption(opts.clothingOption as ClothingOption);
-    if (payload.sourceUrl) {
+    if (payload.draftFiles && typeof opts.quantity === 'number') setQuantity(opts.quantity);
+    if (typeof opts.customText === 'string') setIdPhotoClothingCustomText(opts.customText);
+    if (payload.draftFiles?.[1]) setIdPhotoClothingReferenceFile(payload.draftFiles[1]);
+    if (payload.draftFiles?.length) setIdPhotoFile(payload.draftFiles[0]);
+    else if (payload.sourceUrl) {
       void fileFromSourceUrl(payload.sourceUrl, 'idphoto-source.png').then(setIdPhotoFile);
     }
   });

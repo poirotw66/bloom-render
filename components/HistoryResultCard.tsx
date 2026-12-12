@@ -5,6 +5,7 @@
  * Shared history entry card: compare, share/download, edit, generate again.
  */
 
+import { setHistoryLabel, useHistoryLabels } from '../utils/historyLabels';
 import ContinueWithImage from './ContinueWithImage';
 import React, { useState } from 'react';
 import { flushSync } from 'react-dom';
@@ -52,6 +53,11 @@ const HistoryResultCard: React.FC<HistoryResultCardProps> = ({
   const { t, language } = useLanguage();
   const [viewerOpen, setViewerOpen] = useState(false);
   const navigate = useNavigate();
+  const { labels } = useHistoryLabels();
+  const label = labels.get(item.id);
+  const hold = React.useRef<number | undefined>(undefined);
+  const cancelHold = () => window.clearTimeout(hold.current);
+  React.useEffect(() => cancelHold, []);
 
   const handleGenerateAgain = () => {
     const path = routeForHistoryType(item.type);
@@ -73,20 +79,40 @@ const HistoryResultCard: React.FC<HistoryResultCardProps> = ({
         <div
           className={`${compact ? 'aspect-square' : 'min-h-[200px]'} bg-gray-950 flex items-center justify-center p-2`}
         >
-          <ResultImage
-            resultUrl={item.url}
-            originalUrl={item.sourceUrl}
-            alt={`${t(`history.type.${item.type}`)} ${index + 1}`}
-            imageClassName="max-w-full max-h-full object-contain"
-            preferCompare={Boolean(item.sourceUrl)}
-          />
+          <div
+            className="w-full"
+            onPointerDown={(e) => {
+              if (e.button !== 0 || (e.target as HTMLElement).closest('button,input,[role=slider]'))
+                return;
+              cancelHold();
+              hold.current = window.setTimeout(
+                () => setHistoryLabel(item.id, { favorite: true }),
+                600,
+              );
+            }}
+            onPointerUp={cancelHold}
+            onPointerLeave={cancelHold}
+            onPointerCancel={cancelHold}
+            onPointerMove={(e) => {
+              if (e.movementX || e.movementY) cancelHold();
+            }}
+          >
+            <ResultImage
+              resultUrl={item.thumbnailUrl ?? item.url}
+              originalUrl={item.sourceUrl}
+              alt={`${t(`history.type.${item.type}`)} ${index + 1}`}
+              imageClassName="max-w-full max-h-full object-contain"
+              preferCompare={!item.thumbnail && Boolean(item.sourceUrl)}
+            />
+          </div>
         </div>
 
         <div className={`${compact ? 'p-3 space-y-2' : 'p-4 space-y-4'}`}>
           <div className="flex items-start justify-between gap-2">
             <div>
               <div className={`${compact ? 'text-xs' : 'text-lg'} font-bold text-white`}>
-                {t(`history.type.${item.type}`)}
+                {label?.favorite && '★ '}
+                {label?.name || t(`history.type.${item.type}`)}
               </div>
               <div className={`${compact ? 'text-[11px]' : 'text-sm'} text-gray-400`}>
                 {formatRelativeTime(item.timestamp, t)}
@@ -108,7 +134,7 @@ const HistoryResultCard: React.FC<HistoryResultCardProps> = ({
               {Object.entries(item.options)
                 .filter(
                   ([key, value]) =>
-                    !['prompt', 'recipe'].includes(key) &&
+                    !['prompt', 'recipe', 'parentId'].includes(key) &&
                     ['string', 'number', 'boolean'].includes(typeof value),
                 )
                 .slice(0, 8)

@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync, symlinkSync } from 'node:fs';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
+import { splitStaticAssets } from './split-static-assets.mjs';
 import { checkStaticAssetBudget } from './check-static-asset-budget.mjs';
 const folders: string[] = [];
 afterEach(() =>
@@ -20,6 +21,19 @@ describe('published static asset budget', () => {
     const root = fixture();
     expect(checkStaticAssetBudget(root, 300)).toEqual({ bytes: 300, files: 2, budgetBytes: 300 });
     expect(() => checkStaticAssetBudget(root, 299)).toThrow('300 > 299');
+  });
+  it('exports complementary same-path site and material folders without changing the build', () => {
+    const root = fixture();
+    const dest = root + '-export';
+    folders.push(dest);
+    mkdirSync(path.join(root, 'images', 'tryon-materials'));
+    writeFileSync(path.join(root, 'images', 'tryon-materials', 'pose.png'), Buffer.alloc(500));
+    const split = splitStaticAssets(root, dest);
+    expect(split.site.bytes).toBe(300);
+    expect(split.materials.bytes).toBe(500);
+    expect(checkStaticAssetBudget(root)).toEqual(split.full);
+    expect(() => splitStaticAssets(root, dest)).toThrow('EEXIST');
+    expect(() => splitStaticAssets(root, path.join(root, 'subdir'))).toThrow('outside');
   });
   it('rejects symlinks instead of following files outside the deployment', () => {
     const root = fixture();

@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "npm run check:facets && npm run check:two-person && npm run check:identities && npm run check:previews && node scripts/check-tryon-evaluation.mjs && node scripts/check-material-sources.mjs && vite build && node scripts/emit-route-html.mjs && node scripts/check-tryon-evaluation.mjs --built && node scripts/check-material-sources.mjs --built && node scripts/check-bundle-budget.mjs && node scripts/check-static-asset-budget.mjs",
+    "assets:split": "node scripts/split-static-assets.mjs",
     "check:bundle": "node scripts/check-bundle-budget.mjs && node scripts/check-bundle-size.mjs",
     "build:analyze": "npm run check:facets && npm run check:two-person && npm run check:identities && npm run check:previews && node scripts/check-tryon-evaluation.mjs && node scripts/check-material-sources.mjs && ANALYZE=true vite build && node scripts/emit-route-html.mjs && node scripts/check-tryon-evaluation.mjs --built && node scripts/check-material-sources.mjs --built && node scripts/check-bundle-budget.mjs",
     "preview": "vite preview",
@@ -66,6 +67,7 @@
     "lint-staged": "^16.2.7",
     "prettier": "^3.8.1",
     "rollup-plugin-visualizer": "^7.1.1",
+    "sharp": "0.34.5",
     "tailwindcss": "^4.3.0",
     "typescript": "~5.8.2",
     "vite": "^6.2.0",

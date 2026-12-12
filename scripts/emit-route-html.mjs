@@ -40,6 +40,15 @@ export const ROUTE_SEO = {
     description:
       'AI photo editing: retouch, filters, and adjustments. 智慧修圖、濾鏡與專業調整 — edit in your browser.',
   },
+  '/workshop': {
+    title: 'Photo workshop — BloomRender',
+    description:
+      'Batch edit, resize and style photos with reusable workflows. 批次編輯與品牌影像。',
+  },
+  '/drafts': {
+    title: 'Drafts — BloomRender',
+    description: 'Continue working on locally saved photos. 繼續本機草稿。',
+  },
   '/history': {
     title: 'Generation History — BloomRender',
     description:

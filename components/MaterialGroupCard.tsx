@@ -58,7 +58,16 @@ export default function MaterialGroupCard({
         aria-label={`${zh ? '檢視大圖' : 'View image'} ${title}`}
       >
         <img
-          src={publicAssetUrl(material.image)}
+          src={publicAssetUrl(
+            import.meta.env.PROD && /\.(webp|png)$/.test(material.image)
+              ? `previews/materials/${material.id}.webp`
+              : material.image,
+          )}
+          onError={(event) => {
+            const original = publicAssetUrl(material.image);
+            if (event.currentTarget.getAttribute('src') !== original)
+              event.currentTarget.src = original;
+          }}
           alt={title}
           loading="lazy"
           decoding="async"

@@ -3,7 +3,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useSettings } from '../contexts/SettingsContext';
 import { applyValidatedImageFile } from '../utils/applyValidatedImageFile';
-import { fetchPublicImageAsFile } from '../services/imageProviders/demoProvider';
 
 /** Share the real file-picker/demo behavior between the hero and closing action. */
 export function useHomeUpload(onImageSelected: (file: File) => void) {
@@ -31,6 +30,7 @@ export function useHomeUpload(onImageSelected: (file: File) => void) {
     setOpeningSample(true);
     setError(null);
     try {
+      const { fetchPublicImageAsFile } = await import('../services/imageProviders/demoProvider');
       const file = await fetchPublicImageAsFile(
         'examples/editor-before.webp',
         'demo-editor-sample.webp',

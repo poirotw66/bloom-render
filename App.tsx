@@ -4,18 +4,16 @@
  */
 
 import React, { useCallback, Suspense, lazy, useState } from 'react';
-import { Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
+import { Link, Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import SiteFooter from './components/SiteFooter';
-import StarNudge from './components/StarNudge';
+import { useGenerationSuccessCount } from './utils/generationSuccess';
 import Spinner from './components/Spinner';
 import { ErrorDisplay } from './components/ErrorDisplay';
-import HistoryStorageNotice from './components/HistoryStorageNotice';
 import type { EditorLocationState } from './features/editor/EditorPage';
 import { ROUTES, isEditRoutePath } from './constants/routes';
 import { useLanguage } from './contexts/LanguageContext';
 import { applyValidatedImageFile } from './utils/applyValidatedImageFile';
-import { consumePendingRemix } from './utils/pendingRemix';
 import './styles/tool-shell.css';
 import './styles/studio-shell.css';
 import './styles/tool-pages.css';
@@ -23,6 +21,10 @@ import { MaterialBasketProvider, useMaterialBasket } from './contexts/MaterialBa
 import { ToolCommandsProvider } from './contexts/ToolCommandsContext';
 import { CommandPaletteProvider } from './contexts/CommandPaletteContext';
 
+const StarNudge = lazy(() => import('./components/StarNudge'));
+const HistoryStorageNotice = lazy(() => import('./components/HistoryStorageNotice'));
+const Drafts = lazy(() => import('./features/drafts/DraftsPage'));
+const Workshop = lazy(() => import('./features/workshop/WorkshopPage'));
 const HomeFooter = lazy(() => import('./components/HomeFooter'));
 const StartScreen = lazy(() => import('./components/StartScreen'));
 const HistoryPage = lazy(() => import('./features/history/HistoryPage'));
@@ -59,11 +61,25 @@ function MaterialBasketHost() {
 const App: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const isHomeRoute = location.pathname === ROUTES.HOME;
   const isTryOnRoute = location.pathname === ROUTES.TRY_ON;
   const isEditRoute = isEditRoutePath(location.pathname);
 
+  const successes = useGenerationSuccessCount();
+  const [showStorageNotice, setStorageNotice] = useState(false);
+  React.useEffect(() => {
+    const show = () => setStorageNotice(true);
+    window.addEventListener('studio-history-issue', show);
+    return () => window.removeEventListener('studio-history-issue', show);
+  }, []);
+  const [draftError, showError] = useState(false);
+  React.useEffect(() => {
+    const alert = () => showError(true);
+    window.addEventListener('studio-draft-error', alert);
+    return () => window.removeEventListener('studio-draft-error', alert);
+  }, []);
+  const zh = language === 'zh-TW';
   const [uploadError, setUploadError] = useState<string | null>(null);
 
   const handleImageUpload = useCallback(
@@ -74,7 +90,7 @@ const App: React.FC = () => {
         (validFile) => {
           setUploadError(null);
           void (async () => {
-            const pending = consumePendingRemix();
+            const pending = (await import('./utils/pendingRemix')).consumePendingRemix();
             let editorPreset: EditorLocationState['galleryPreset'] | null = null;
             if (pending) {
               const { remixToEditorPreset } = await import('./utils/applyViralTemplate');
@@ -115,7 +131,19 @@ const App: React.FC = () => {
                     : `tool-main wrap tool-shell-wrap flex-grow min-w-0 ${isEditRoute ? 'items-start' : 'items-center'}`
               }
             >
-              {!isTryOnRoute && <HistoryStorageNotice />}
+              {draftError && (
+                <button role="alert" className="p-4" onClick={() => showError(false)}>
+                  {zh
+                    ? '草稿未儲存，請檢查瀏覽器空間。'
+                    : 'Draft not saved. Check browser storage.'}{' '}
+                  ×
+                </button>
+              )}
+              {showStorageNotice && !isTryOnRoute && (
+                <Suspense fallback={null}>
+                  <HistoryStorageNotice />
+                </Suspense>
+              )}
               {uploadError && !isEditRoute && (
                 <div className="w-full max-w-2xl mb-4">
                   <ErrorDisplay message={uploadError} />
@@ -123,12 +151,14 @@ const App: React.FC = () => {
               )}
               <Suspense
                 fallback={
-                  <div className="flex items-center justify-center min-h-[40vh]">
+                  <div className="studio-skeleton flex items-center justify-center min-h-[40vh]">
                     <Spinner />
                   </div>
                 }
               >
                 <Routes>
+                  <Route path={ROUTES.DRAFTS} element={<Drafts />} />
+                  <Route path={ROUTES.WORKSHOP} element={<Workshop />} />
                   <Route
                     path={ROUTES.HOME}
                     element={
@@ -209,7 +239,32 @@ const App: React.FC = () => {
             ) : (
               !isTryOnRoute && <SiteFooter />
             )}
-            <StarNudge />
+            {[ROUTES.HOME, ROUTES.DRAFTS, ROUTES.HISTORY].some((p) => p === location.pathname) && (
+              <nav className="studio-dock" aria-label={zh ? '快速切換' : 'Quick access'}>
+                {[
+                  [ROUTES.HOME, zh ? '首頁' : 'Home'],
+                  [ROUTES.TRY_ON, zh ? '換裝' : 'Style'],
+                  [ROUTES.WORKSHOP, zh ? '工作台' : 'Workshop'],
+                  isHomeRoute
+                    ? [ROUTES.DRAFTS + '?resume=1', zh ? '繼續' : 'Resume']
+                    : [ROUTES.DRAFTS, zh ? '草稿' : 'Drafts'],
+                  [ROUTES.HISTORY, zh ? '作品' : 'Library'],
+                ].map(([path, name]) => (
+                  <Link
+                    key={path}
+                    to={path}
+                    aria-current={location.pathname === path ? 'page' : undefined}
+                  >
+                    {name}
+                  </Link>
+                ))}
+              </nav>
+            )}
+            {successes > 0 && (
+              <Suspense fallback={null}>
+                <StarNudge />
+              </Suspense>
+            )}
             <MaterialBasketHost />
           </div>
         </CommandPaletteProvider>

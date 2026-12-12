@@ -16,7 +16,7 @@ export const TRYON_OPTIONAL_REFERENCE_ROLES: readonly TryOnOptionalReferenceRole
 ];
 
 export interface HistoryReference {
-  role: TryOnReferenceRole;
+  role: TryOnReferenceRole | 'person';
   blob: Blob;
   name: string;
   materialId?: string;

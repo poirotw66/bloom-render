@@ -29,7 +29,16 @@ export function useHistoryReplay(
     const payload = readHistoryReplayState(location.state);
     if (!payload) return;
     appliedRef.current = true;
-    apply(payload);
+    // Gallery URLs belong to a page of cards and may already be revoked after navigation.
+    const local =
+      payload.sourceBlob && payload.sourceUrl ? URL.createObjectURL(payload.sourceBlob) : undefined;
+    if (local) {
+      try {
+        apply({ ...payload, sourceUrl: local });
+      } finally {
+        setTimeout(() => URL.revokeObjectURL(local), 1000);
+      }
+    } else apply(payload);
     navigate(location.pathname + location.search, { replace: true, state: null });
   }, [apply, location.pathname, location.search, location.state, navigate]);
 }

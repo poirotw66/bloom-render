@@ -4,6 +4,7 @@
  */
 
 import React, { useEffect, useId, useState } from 'react';
+const ModelCenter = React.lazy(() => import('./ModelCenter'));
 import { useSettings } from '../contexts/SettingsContext';
 import { IMAGE_PRICING_LAST_UPDATED } from '../constants/imagePricing';
 import {
@@ -625,6 +626,9 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose }) => {
               >
                 {t('settings.spend_reset')}
               </button>
+              <React.Suspense fallback={null}>
+                <ModelCenter />
+              </React.Suspense>
             </div>,
           )}
         </div>

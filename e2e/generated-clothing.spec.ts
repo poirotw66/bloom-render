@@ -52,12 +52,16 @@ test('all twelve generated garments load in the catalog with public original PNG
     const card = page.locator(`article[data-material-group="${id}"]`);
     const image = card.locator('img').first();
     await image.scrollIntoViewIfNeeded();
+    const size = process.env.PLAYWRIGHT_DEV === 'true' ? 1024 : 320;
     await expect
       .poll(() => image.evaluate((img: HTMLImageElement) => [img.naturalWidth, img.naturalHeight]))
-      .toEqual([1024, 1024]);
+      .toEqual([size, size]);
     const response = await page.request.get(`/images/tryon-materials/${id}.png`);
     expect(response.ok()).toBe(true);
-    expect(await response.body()).toEqual(
+    const bytes = await response.body();
+    // Original PNG IHDR still carries the full 1024x1024 dimensions.
+    expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([1024, 1024]);
+    expect(bytes).toEqual(
       readFileSync(new URL(`../public/images/tryon-materials/${id}.png`, import.meta.url)),
     );
     await expect(card.getByTestId(`basket-add-${id}`)).toBeEnabled();

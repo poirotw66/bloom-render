@@ -88,6 +88,29 @@ describe('multi-person parsed JavaScript boundary', () => {
     const result = checkMultiPersonBundle(pairedManifest(), () => new Uint8Array(10));
     expect(result.parsedBytesByLanguage).toEqual({ en: 30, 'zh-TW': 30 });
   });
+  it('requires a unique dynamic page and counts its transitive dependencies for hashed route keys', () => {
+    const build = pairedManifest();
+    delete build['features/multi-person/MultiPersonPage.tsx'];
+    const route = '_MultiPersonPage-abc.js';
+    build[route] = {
+      file: 'paired.js',
+      name: 'MultiPersonPage',
+      isDynamicEntry: true,
+      imports: ['extra'],
+    };
+    build.extra = { file: 'extra.js' };
+    expect(() => checkMultiPersonBundle(build, () => new Uint8Array(10))).toThrow(
+      'Missing multi-person',
+    );
+    build['index.html'].dynamicImports = [route];
+    expect(checkMultiPersonBundle(build, () => new Uint8Array(10)).parsedBytesByLanguage.en).toBe(
+      40,
+    );
+    build.extra.name = 'catalog-2';
+    expect(() => checkMultiPersonBundle(build, () => new Uint8Array(10))).toThrow(
+      'full material catalog',
+    );
+  });
   it('rejects a full-catalog dependency even if compressed bytes would fit', () => {
     const build = pairedManifest();
     build.vendor.name = 'tryOnMaterials';

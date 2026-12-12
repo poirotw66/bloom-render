@@ -30,6 +30,7 @@ export const TOOL_NAVIGATION: readonly ToolNavigationGroup[] = [
       { path: ROUTES.COUPLE_GROUP, labelKey: 'start.tab_couple_group' },
       { path: ROUTES.MULTI_PERSON, labelKey: 'viral.open_multi_person' },
       { path: ROUTES.STYLE_COLLAGE, labelKey: 'viral.open_collage' },
+      { path: ROUTES.WORKSHOP, labelKey: 'history.type.workshop' },
       { path: ROUTES.ENHANCE, labelKey: 'start.tab_enhance' },
       { path: ROUTES.RESTORE, labelKey: 'start.tab_restore' },
     ],
@@ -41,6 +42,7 @@ export const TOOL_NAVIGATION: readonly ToolNavigationGroup[] = [
       { path: ROUTES.MATERIALS, labelKey: 'materials.title' },
       { path: ROUTES.PROMPT_GALLERY, labelKey: 'prompt_gallery.title' },
       { path: ROUTES.HISTORY, labelKey: 'history.title' },
+      { path: ROUTES.DRAFTS, labelKey: 'studio.drafts' },
     ],
   },
 ];

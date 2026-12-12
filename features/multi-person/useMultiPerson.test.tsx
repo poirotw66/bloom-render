@@ -25,6 +25,8 @@ vi.mock('../../constants/twoPersonMaterials', async (importOriginal) => {
     ],
   };
 });
+// The draft hook owns a separate autosave interval unrelated to generation timers.
+vi.mock('../../hooks/useStudioDraft', () => ({ useStudioDraft: vi.fn() }));
 vi.mock('../../utils/materialFile', () => ({ materialFile: vi.fn() }));
 
 vi.mock('../../services/gemini/runImageGeneration', () => ({ runImageGeneration: vi.fn() }));
@@ -68,6 +70,15 @@ function mount(path = '/multi-person') {
   return hook;
 }
 
+// The public API starts a cancellable run and returns immediately. Wait only
+// for deferred code, never for the provider response controlled by each test.
+async function startGeneration(result: ReturnType<typeof mount>['result']) {
+  await act(async () => {
+    result.current.generate();
+    await vi.dynamicImportSettled();
+  });
+}
+
 beforeEach(() => {
   providerSettings.apiKey = 'mock-key-not-used';
   vi.useFakeTimers();
@@ -90,7 +101,7 @@ describe('multi-person generation lifecycle', () => {
     const { result } = mount();
     expect(result.current.hasApiKey).toBe(false);
     expect(result.current.canGenerate).toBe(false);
-    await act(async () => result.current.generate());
+    await startGeneration(result);
     expect(runImageGeneration).not.toHaveBeenCalled();
     expect(result.current.error).toBe('multi_person.error_need_key');
   });
@@ -100,7 +111,7 @@ describe('multi-person generation lifecycle', () => {
     async (edit) => {
       vi.mocked(runImageGeneration).mockResolvedValueOnce('old-output');
       const { result } = mount();
-      await act(async () => result.current.generate());
+      await startGeneration(result);
       expect(result.current.versions).toEqual(['old-output']);
       const first = result.current.files[0];
       const replacement = new File(['replacement'], 'replacement.png', { type: 'image/png' });
@@ -123,7 +134,7 @@ describe('multi-person generation lifecycle', () => {
   it('keeps results for no-op changes and rejects non-image replacements without changing portraits', async () => {
     vi.mocked(runImageGeneration).mockResolvedValueOnce('kept');
     const { result } = mount();
-    await act(async () => result.current.generate());
+    await startGeneration(result);
     const files = result.current.files;
     act(() => {
       result.current.setTemplateId(result.current.templateId);
@@ -141,7 +152,7 @@ describe('multi-person generation lifecycle', () => {
     act(() => result.current.setPoseId('fixture-two-person-pose'));
     expect(result.current.files).toHaveLength(3);
     expect(result.current.canGenerate).toBe(false);
-    await act(async () => result.current.generate());
+    await startGeneration(result);
     expect(runImageGeneration).not.toHaveBeenCalled();
     expect(materialFile).not.toHaveBeenCalled();
     act(() => result.current.removeAt(2));
@@ -157,7 +168,7 @@ describe('multi-person generation lifecycle', () => {
     expect(result.current.selectedPose?.subjectCount).toBe(2);
     expect(result.current.max).toBe(2);
     act(() => result.current.move(1, -1));
-    await act(async () => result.current.generate());
+    await startGeneration(result);
     const call = vi.mocked(runImageGeneration).mock.calls[0][0];
     expect(call.images).toEqual([result.current.files[0], result.current.files[1], poseFile]);
     expect(result.current.files[0].name).toBe('second.png');
@@ -169,12 +180,12 @@ describe('multi-person generation lifecycle', () => {
   it('blocks invalid pose links and requires exactly two portraits before any provider request', async () => {
     const { result } = mount('/multi-person?pose=missing-pose');
     expect(result.current.canGenerate).toBe(false);
-    await act(async () => result.current.generate());
+    await startGeneration(result);
     expect(runImageGeneration).not.toHaveBeenCalled();
     act(() => result.current.setPoseId('fixture-two-person-pose'));
     act(() => result.current.removeAt(0));
     expect(result.current.canGenerate).toBe(false);
-    await act(async () => result.current.generate());
+    await startGeneration(result);
     expect(runImageGeneration).not.toHaveBeenCalled();
     expect(result.current.files).toHaveLength(1);
   });
@@ -182,7 +193,7 @@ describe('multi-person generation lifecycle', () => {
     const pending = deferred<ViralTemplate | undefined>();
     vi.mocked(viralTemplateHelpers.loadViralTemplate).mockReturnValueOnce(pending.promise);
     const { result } = mount();
-    act(() => result.current.generate());
+    await startGeneration(result);
     expect(result.current.loading).toBe(true);
     act(() => result.current.cancel());
     await act(async () => pending.resolve(getViralTemplateById('couple-portrait')));
@@ -197,7 +208,7 @@ describe('multi-person generation lifecycle', () => {
     const pending = deferred();
     vi.mocked(runImageGeneration).mockReturnValue(pending.promise);
     const { result } = mount();
-    await act(async () => result.current.generate());
+    await startGeneration(result);
     const signal = vi.mocked(runImageGeneration).mock.calls[0][0].settings?.abortSignal;
     expect(signal?.aborted).toBe(false);
     expect(result.current.loading).toBe(true);
@@ -221,7 +232,7 @@ describe('multi-person generation lifecycle', () => {
     const pending = deferred();
     vi.mocked(runImageGeneration).mockReturnValue(pending.promise);
     const { result, unmount } = mount();
-    await act(async () => result.current.generate());
+    await startGeneration(result);
     const signal = vi.mocked(runImageGeneration).mock.calls[0][0].settings?.abortSignal;
     unmount();
     expect(signal?.aborted).toBe(true);
@@ -244,7 +255,7 @@ describe('multi-person generation lifecycle', () => {
     });
     expect(runImageGeneration).toHaveBeenCalledTimes(1);
     act(() => result.current.cancel());
-    await act(async () => result.current.generate());
+    await startGeneration(result);
     expect(runImageGeneration).toHaveBeenCalledTimes(2);
     expect(result.current.cancelled).toBe(false);
 
@@ -267,7 +278,7 @@ describe('multi-person generation lifecycle', () => {
       .mockResolvedValueOnce('completed')
       .mockReturnValueOnce(pending.promise);
     const { result } = mount();
-    await act(async () => result.current.generate());
+    await startGeneration(result);
     expect(result.current.resultUrl).toBe('completed');
     act(() => result.current.regenerate());
     expect(result.current.progress).toBe(0);
@@ -286,7 +297,7 @@ describe('multi-person generation lifecycle', () => {
       .mockResolvedValueOnce('version-two')
       .mockReturnValueOnce(pending.promise);
     const { result } = mount();
-    await act(async () => result.current.generate());
+    await startGeneration(result);
     await act(async () => result.current.regenerate());
     const files = result.current.files;
     const templateId = result.current.templateId;
@@ -311,12 +322,12 @@ describe('multi-person generation lifecycle', () => {
       .mockRejectedValueOnce(new Error('error.quota_exceeded'))
       .mockResolvedValueOnce('retry-success');
     const { result } = mount();
-    await act(async () => result.current.generate());
+    await startGeneration(result);
     expect(result.current.error).toBe('error.quota_exceeded');
     expect(result.current.progress).toBe(0);
     expect(result.current.loading).toBe(false);
     expect(vi.getTimerCount()).toBe(0);
-    await act(async () => result.current.generate());
+    await startGeneration(result);
     expect(result.current.resultUrl).toBe('retry-success');
     expect(result.current.error).toBeNull();
   });

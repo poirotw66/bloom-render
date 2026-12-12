@@ -13,8 +13,7 @@ import { Link } from 'react-router-dom';
 import ApiKeyNotice from '../../components/ApiKeyNotice';
 import CostEstimateBadge from '../../components/CostEstimateBadge';
 import DemoModeBanner from '../../components/DemoModeBanner';
-import ProgressIndicator from '../../components/ProgressIndicator';
-import VersionSwitcher from '../../components/VersionSwitcher';
+
 import { ROUTES } from '../../constants/routes';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useSettings } from '../../contexts/SettingsContext';
@@ -35,6 +34,8 @@ import { useMultiPerson } from './useMultiPerson';
 import '../../styles/tool-controls.css';
 import './multi-person-workflow.css';
 
+const ProgressIndicator = lazy(() => import('../../components/ProgressIndicator'));
+const VersionSwitcher = lazy(() => import('../../components/VersionSwitcher'));
 const ResultActions = lazy(() => import('../../components/ResultActions'));
 
 const MultiPersonPage: React.FC = () => {
@@ -43,6 +44,11 @@ const MultiPersonPage: React.FC = () => {
   const { theme } = useTheme();
   const { isDemoMode } = useSettings();
   const mp = useMultiPerson();
+  const cancelFallback = (
+    <button type="button" className={UI_BTN_SECONDARY} onClick={mp.cancel}>
+      {t('generation.cancel')}
+    </button>
+  );
   const [uploadError, setUploadError] = useState<string | null>(null);
   const { add, validating } = useImageBatchInput(setUploadError, isDemoMode);
   const [styleExpanded, setStyleExpanded] = useState(false);
@@ -422,11 +428,15 @@ const MultiPersonPage: React.FC = () => {
         )}
 
         {mp.loading && (
-          <ProgressIndicator
-            progress={mp.progress}
-            statusMessages={[t('multi_person.progress')]}
-            onCancel={mp.cancel}
-          />
+          <ErrorBoundary fallback={cancelFallback}>
+            <Suspense fallback={cancelFallback}>
+              <ProgressIndicator
+                progress={mp.progress}
+                statusMessages={[t('multi_person.progress')]}
+                onCancel={mp.cancel}
+              />
+            </Suspense>
+          </ErrorBoundary>
         )}
 
         {mp.cancelled && (
@@ -442,14 +452,18 @@ const MultiPersonPage: React.FC = () => {
           >
             <h2 className="text-base font-semibold theme-ink">{t('multi_person.result_title')}</h2>
             <fieldset disabled={mp.loading || validating} className="w-full border-0 p-0 m-0">
-              <VersionSwitcher
-                count={mp.versions.length}
-                activeIndex={mp.activeVersion}
-                onSelect={mp.selectVersion}
-                titleKey="multi_person.versions_title"
-                versionKey="multi_person.version_n"
-                testId="multi-person-versions"
-              />
+              <ErrorBoundary fallback={null}>
+                <Suspense fallback={null}>
+                  <VersionSwitcher
+                    count={mp.versions.length}
+                    activeIndex={mp.activeVersion}
+                    onSelect={mp.selectVersion}
+                    titleKey="multi_person.versions_title"
+                    versionKey="multi_person.version_n"
+                    testId="multi-person-versions"
+                  />
+                </Suspense>
+              </ErrorBoundary>
             </fieldset>
             <div className="relative w-full max-w-xl">
               <img

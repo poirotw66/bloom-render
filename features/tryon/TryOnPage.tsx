@@ -26,6 +26,7 @@ import '../../styles/tryon-workflow.css';
 import { TRYON_EVALUATION_REGISTRY } from '../../constants/tryOnEvaluationRegistry.mjs';
 const TryOnEvaluationShowcase = lazy(() => import('./TryOnEvaluationShowcase'));
 
+const CharacterProfiles = lazy(() => import('../../components/CharacterProfiles'));
 interface TryOnPageProps {
   onImageSelected: (file: File) => void;
 }
@@ -213,6 +214,14 @@ export default function TryOnPage({ onImageSelected }: TryOnPageProps) {
               <legend id="tryon-setup-title">{zh ? '準備試穿' : 'Prepare your try-on'}</legend>
               <div className="tryon-pane-scroll" role="region" aria-labelledby="tryon-setup-title">
                 <HistoryStorageNotice />
+                {!isDemoMode && (
+                  <Suspense fallback={null}>
+                    <CharacterProfiles
+                      disabled={formDisabled}
+                      onUse={(file) => tryOn.setPerson(file)}
+                    />
+                  </Suspense>
+                )}
                 <TryOnUploadSection
                   personPreviewUrl={tryOn.personPreviewUrl}
                   clothingPreviewUrls={tryOn.clothingPreviewUrls}

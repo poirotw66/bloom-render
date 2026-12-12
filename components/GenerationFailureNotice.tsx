@@ -42,6 +42,7 @@ const GenerationFailureNotice: React.FC<GenerationFailureNoticeProps> = ({
   return (
     <div
       role="status"
+      data-failed-slots={failures.map((f) => f.index).join(',')}
       className={`w-full rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-left ${className}`}
     >
       <div className="flex flex-wrap items-start justify-between gap-4">

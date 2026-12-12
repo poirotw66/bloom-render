@@ -1,3 +1,5 @@
+import { readHistoryReplayState } from '../../utils/historyReplay';
+import { useStudioDraft } from '../../hooks/useStudioDraft';
 /**
  * @license
  * SPDX-License-Identifier: MIT
@@ -46,6 +48,8 @@ export type EditorLocationState = {
     tab?: Tab;
     /** Viral template id — demo results use that template's thumbnail. */
     viralTemplateId?: string;
+    retouchMode?: RetouchSelectMode;
+    hotspot?: { x: number; y: number } | null;
   };
 };
 
@@ -53,9 +57,32 @@ const EditorPage: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const locationState = location.state as EditorLocationState | null;
-  const initialFile = locationState?.initialFile;
-  const initialGalleryPreset = locationState?.galleryPreset;
-  const [awaitUpload] = useState(() => Boolean(locationState?.awaitUpload));
+  const payload = readHistoryReplayState(location.state);
+  const replay = payload?.type === 'editor' ? payload : null;
+  const [initialFile] = useState(
+    () =>
+      locationState?.initialFile ??
+      (replay?.sourceBlob
+        ? new File([replay.sourceBlob], 'editor-source.png', { type: replay.sourceBlob.type })
+        : undefined),
+  );
+  const [initialGalleryPreset] = useState<EditorLocationState['galleryPreset']>(() => {
+    if (!replay) return locationState?.galleryPreset;
+    const { tab, prompt, retouchMode, hotspot } = replay.options ?? {};
+    const point = hotspot as { x?: unknown; y?: unknown } | undefined;
+    return {
+      tab: tab === 'filters' || tab === 'adjust' || tab === 'crop' ? tab : 'retouch',
+      prompt: typeof prompt === 'string' ? prompt : '',
+      retouchMode: retouchMode === 'brush' ? 'brush' : 'point',
+      hotspot:
+        typeof point?.x === 'number' && typeof point.y === 'number'
+          ? { x: point.x, y: point.y }
+          : null,
+    };
+  });
+  const [awaitUpload] = useState(() =>
+    Boolean(locationState?.awaitUpload || (replay && !initialFile)),
+  );
   const [viralTemplateId] = useState(() => initialGalleryPreset?.viralTemplateId);
   const uploadZoneRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -86,12 +113,22 @@ const EditorPage: React.FC = () => {
   const [historyIndex, setHistoryIndex] = useState<number>(() => (initialFile ? 0 : -1));
   const [prompt, setPrompt] = useState<string>(() => initialGalleryPreset?.prompt ?? '');
   const [error, setError] = useState<string | null>(null);
-  const [editHotspot, setEditHotspot] = useState<{ x: number; y: number } | null>(null);
-  const [displayHotspot, setDisplayHotspot] = useState<{ x: number; y: number } | null>(null);
+  const [editHotspot, setEditHotspot] = useState<{ x: number; y: number } | null>(
+    initialGalleryPreset?.hotspot ?? null,
+  );
   const [activeTab, setActiveTab] = useState<Tab>(() => initialGalleryPreset?.tab ?? 'retouch');
-  const [retouchMode, setRetouchMode] = useState<RetouchSelectMode>('point');
+  const [retouchMode, setRetouchMode] = useState<RetouchSelectMode>(
+    initialGalleryPreset?.retouchMode ?? 'point',
+  );
   const [naturalSize, setNaturalSize] = useState({ width: 0, height: 0 });
 
+  const displayHotspot =
+    editHotspot && naturalSize.width && naturalSize.height
+      ? {
+          x: (editHotspot.x * 100) / naturalSize.width,
+          y: (editHotspot.y * 100) / naturalSize.height,
+        }
+      : null;
   const [crop, setCrop] = useState<Crop>();
   const [completedCrop, setCompletedCrop] = useState<PixelCrop>();
   const [aspect, setAspect] = useState<number | undefined>();
@@ -99,6 +136,12 @@ const EditorPage: React.FC = () => {
   const imgRef = useRef<HTMLImageElement>(null);
 
   const currentImage = history[historyIndex] ?? null;
+  useStudioDraft(
+    'editor',
+    { prompt, tab: activeTab, retouchMode, hotspot: editHotspot, viralTemplateId },
+    currentImage ? [currentImage] : [],
+    !settings.isDemoMode,
+  );
   const originalImage = history[0] ?? null;
 
   const [currentImageUrl, setCurrentImageUrl] = useState<string | null>(null);
@@ -202,7 +245,6 @@ const EditorPage: React.FC = () => {
       onSuccess: () => {
         setPrompt('');
         setEditHotspot(null);
-        setDisplayHotspot(null);
         clearMask();
       },
     });
@@ -256,14 +298,12 @@ const EditorPage: React.FC = () => {
     if (!canUndo) return;
     setHistoryIndex((index) => index - 1);
     setEditHotspot(null);
-    setDisplayHotspot(null);
   }, [canUndo]);
 
   const handleRedo = useCallback(() => {
     if (!canRedo) return;
     setHistoryIndex((index) => index + 1);
     setEditHotspot(null);
-    setDisplayHotspot(null);
   }, [canRedo]);
 
   useEditorHistoryShortcuts({
@@ -278,7 +318,6 @@ const EditorPage: React.FC = () => {
     setHistoryIndex(0);
     setError(null);
     setEditHotspot(null);
-    setDisplayHotspot(null);
   }, [history.length]);
 
   const handleUploadNew = useCallback(() => {
@@ -295,8 +334,6 @@ const EditorPage: React.FC = () => {
 
       const offsetX = e.clientX - rect.left;
       const offsetY = e.clientY - rect.top;
-
-      setDisplayHotspot({ x: offsetX, y: offsetY });
 
       const { naturalWidth, naturalHeight, clientWidth, clientHeight } = img;
       const scaleX = naturalWidth / clientWidth;
@@ -323,7 +360,6 @@ const EditorPage: React.FC = () => {
       setRetouchMode(mode);
       if (mode === 'brush') {
         setEditHotspot(null);
-        setDisplayHotspot(null);
       } else {
         clearMask();
       }
@@ -458,7 +494,7 @@ const EditorPage: React.FC = () => {
             retouchMode === 'point' && (
               <div
                 className="absolute rounded-full w-6 h-6 brand-bg opacity-50 border-2 border-white pointer-events-none -translate-x-1/2 -translate-y-1/2 z-10"
-                style={{ left: `${displayHotspot.x}px`, top: `${displayHotspot.y}px` }}
+                style={{ left: `${displayHotspot.x}%`, top: `${displayHotspot.y}%` }}
               >
                 <div className="absolute inset-0 rounded-full w-6 h-6 brand-bg"></div>
               </div>

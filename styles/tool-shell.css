@@ -217,3 +217,64 @@
 .tryon-workspace > .wrap {
   height: 100%;
 }
+.studio-skeleton {
+  width: min(100%, 950px);
+  background: linear-gradient(
+      100deg,
+      transparent 20%,
+      color-mix(in srgb, var(--ink) 6%, transparent),
+      transparent 80%
+    )
+    0 0/220% 100%;
+  border-radius: 1rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studio-skeleton {
+    animation: studio-loading 1.4s infinite linear;
+  }
+}
+@keyframes studio-loading {
+  to {
+    background-position: 220% 0;
+  }
+}
+.studio-dock {
+  display: none;
+}
+@media (max-width: 640px) {
+  .studio-dock {
+    display: flex;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30;
+    justify-content: space-evenly;
+    align-items: center;
+    background: var(--bg-surface);
+    color: var(--ink);
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  }
+  .studio-dock a {
+    padding: 1rem 0.25rem;
+    font-weight: 600;
+    font-size: clamp(0.74rem, 3.5vw, 0.95rem);
+    color: inherit;
+  }
+  .studio-dock a[aria-current] {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+  body:has(input:focus, textarea:focus, [role='dialog']) .studio-dock {
+    display: none;
+  }
+  :is(.tool-shell, .home-app):has(.studio-dock) {
+    padding-bottom: calc(60px + env(safe-area-inset-bottom));
+  }
+  .studio-generate-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    background: var(--tool-surface);
+    padding-block: 0.5rem calc(0.5rem + env(safe-area-inset-bottom));
+  }
+}

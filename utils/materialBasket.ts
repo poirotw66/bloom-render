@@ -1,5 +1,5 @@
 import { TRYON_MATERIAL_IDENTITIES } from '../constants/tryOnMaterialIdentities';
-import { DEFAULT_TRYON_BACKGROUND, DEFAULT_TRYON_STYLE } from '../constants/tryOn';
+import { DEFAULT_TRYON_BACKGROUND, DEFAULT_TRYON_STYLE } from '../constants/tryOnDefaults';
 import type { TryOnRecipe } from '../types/tryOnRecipe';
 import { isTwoPersonPose } from '../constants/materialCompatibility.mjs';
 

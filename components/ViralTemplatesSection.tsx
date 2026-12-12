@@ -18,7 +18,6 @@ import { ROUTES } from '../constants/routes';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useSettings } from '../contexts/SettingsContext';
 import { publicAssetUrl } from '../utils/publicAsset';
-import { buildRemixUrl } from '../utils/remixLink';
 import {
   canStartStyleCollage,
   STYLE_COLLAGE_MAX,
@@ -341,6 +340,7 @@ const ViralTemplatesSection: React.FC<ViralTemplatesSectionProps> = ({
                       )}
                       title={t(copiedId === entry.id ? 'viral.remix_copied' : 'viral.copy_remix')}
                       onClick={async () => {
+                        const { buildRemixUrl } = await import('../utils/remixLink');
                         const url = buildRemixUrl({ v: 1, id: entry.id });
                         try {
                           await navigator.clipboard.writeText(url);
@@ -694,6 +694,7 @@ const ViralTemplatesSection: React.FC<ViralTemplatesSectionProps> = ({
                     type="button"
                     className={`${UI_BTN_SECONDARY} w-full text-sm`}
                     onClick={async () => {
+                      const { buildRemixUrl } = await import('../utils/remixLink');
                       const url = buildRemixUrl({ v: 1, id: entry.id });
                       try {
                         await navigator.clipboard.writeText(url);

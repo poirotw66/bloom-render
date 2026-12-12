@@ -11,6 +11,8 @@ const ROUTES = [
   '/materials',
   '/materials/seated-study-back-depth',
   '/history',
+  '/workshop',
+  '/drafts',
   '/idphoto',
   '/idphoto/batch',
   '/portrait',
@@ -217,7 +219,7 @@ test.describe('Keyboard file pickers and result controls', () => {
     page,
   }) => {
     await prepare(page);
-    await page.goto('/history');
+    await page.goto('/');
     await page.getByRole('heading', { level: 1 }).waitFor();
     await page.evaluate(async (base64) => {
       const blob = new Blob([Uint8Array.from(atob(base64), (char) => char.charCodeAt(0))], {
@@ -245,7 +247,7 @@ test.describe('Keyboard file pickers and result controls', () => {
         };
       });
     }, SAMPLE.toString('base64'));
-    await page.reload();
+    await page.goto('/history');
     const cards = page.locator('main article');
     await expect(cards).toHaveCount(2);
     for (const card of await cards.all()) {

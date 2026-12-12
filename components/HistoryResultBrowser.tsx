@@ -1,11 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import { flushSync } from 'react-dom';
-import type { HistoryItem } from '../utils/historyDb';
+import { useHistoryPage } from '../hooks/useHistoryPage';
+import type { HistoryEntry } from '../utils/historyDb';
 import { adjacentHistoryId } from '../utils/posewearHistorySelection';
 import HistoryResultViewer from './HistoryResultViewer';
 
 interface Props {
-  items: HistoryItem[];
+  items: HistoryEntry[];
   initialId: string;
   onClose: () => void;
   onAfterNavigate?: () => void;
@@ -19,10 +20,15 @@ export default function HistoryResultBrowser({
 }: Props) {
   const [currentId, setCurrentId] = useState(initialId);
   const index = items.findIndex((item) => item.id === currentId);
-  const item = items[index];
+  const current = useMemo(
+    () => (index < 0 ? [] : items.slice(Math.max(0, index - 1), index + 2)),
+    [items, index],
+  );
+  const { images, error } = useHistoryPage(current, 3);
+  const item = images.find((row) => row.id === currentId);
   useEffect(() => {
-    if (!item) onClose();
-  }, [item, onClose]);
+    if (index < 0 || error) onClose();
+  }, [index, error, onClose]);
   if (!item) return null;
   const move = (delta: -1 | 1) => {
     const next = adjacentHistoryId(

@@ -3,6 +3,13 @@
  * SPDX-License-Identifier: MIT
  */
 
+import { useHistoryPage } from '../hooks/useHistoryPage';
+import {
+  HISTORY_TYPES,
+  type HistoryFilterType,
+  matchesHistoryQuery,
+} from '../utils/historyFilters';
+import { loadHistoryImages } from '../utils/historyDb';
 import TaskActivity from './TaskActivity';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -10,7 +17,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { useDialog } from '../hooks/useDialog';
 import { useHistory, type HistoryItem } from '../hooks/useHistory';
-import { useHistoryLabels } from '../utils/historyLabels';
+import { useHistoryLabels, patchHistoryLabels } from '../utils/historyLabels';
 import { downloadBatchWithZipFallback } from '../utils/downloadHelpers';
 import HistoryResultCard from './HistoryResultCard';
 import HistoryResultBrowser from './HistoryResultBrowser';
@@ -32,33 +39,16 @@ interface HistoryPanelProps {
 }
 
 const PAGE_SIZE = 12;
-const HISTORY_TYPES = [
-  'all',
-  'generate',
-  'editor',
-  'idphoto',
-  'portrait',
-  'themed',
-  'travel',
-  'couple',
-  'group',
-  'tryon',
-  'restore',
-] as const;
-
-type HistoryFilterType = (typeof HISTORY_TYPES)[number];
-
-function buildHistorySearchText(item: HistoryItem, tags = ''): string {
-  return [item.type, tags, ...Object.values(item.options ?? {}).map(String)]
-    .join(' ')
-    .toLowerCase();
-}
-
 const HistoryPanel: React.FC<HistoryPanelProps> = ({ isOpen, onClose, onImageSelected }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const zh = language === 'zh-TW';
   const { theme } = useTheme();
-  const { history, removeFromHistory, clearHistory } = useHistory({ writeOnly: !isOpen });
+  const { history: allHistory } = useHistory({ writeOnly: !isOpen });
   const { labels } = useHistoryLabels();
+  const history = useMemo(
+    () => allHistory.filter((item) => !labels.get(item.id)?.trashedAt),
+    [allHistory, labels],
+  );
   const panelRef = useDialog<HTMLElement>(isOpen, onClose);
 
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -90,22 +80,19 @@ const HistoryPanel: React.FC<HistoryPanelProps> = ({ isOpen, onClose, onImageSel
 
     return history.filter((item) => {
       const matchesType = activeType === 'all' || item.type === activeType;
-      const matchesQuery =
-        normalizedQuery.length === 0 ||
-        buildHistorySearchText(item, labels.get(item.id)?.tags).includes(normalizedQuery);
-
-      return matchesType && matchesQuery;
+      return matchesType && matchesHistoryQuery(item, labels.get(item.id), normalizedQuery);
     });
   }, [activeType, history, searchQuery, labels]);
 
+  const { images, entries, error, retry } = useHistoryPage(filteredHistory, visibleCount);
   const handleRemove = (itemId: string) => {
-    if (!window.confirm(t('history.confirm_delete'))) return;
-    removeFromHistory(itemId);
+    if (!window.confirm(zh ? '移至垃圾桶？' : 'Move to trash?')) return;
+    patchHistoryLabels([[itemId, { trashedAt: Date.now() }]]);
   };
 
   const handleClearAll = () => {
-    if (!window.confirm(t('history.confirm_clear_all'))) return;
-    clearHistory();
+    if (!window.confirm(zh ? '將所有作品移至垃圾桶？' : 'Move all works to trash?')) return;
+    patchHistoryLabels(history.map((item) => [item.id, { trashedAt: Date.now() }]));
   };
 
   const handleEdit = (item: HistoryItem, index: number) => {
@@ -117,8 +104,11 @@ const HistoryPanel: React.FC<HistoryPanelProps> = ({ isOpen, onClose, onImageSel
   };
 
   const handleDownloadFiltered = async (): Promise<void> => {
+    const rows = filteredHistory.every((row) => row.blob)
+      ? (filteredHistory as HistoryItem[])
+      : await loadHistoryImages(filteredHistory);
     await downloadBatchWithZipFallback({
-      sources: filteredHistory.map((item) => item.blob),
+      sources: rows.map((item) => item.blob),
       itemFileName: (index) => `${filteredHistory[index].type}-${index + 1}.png`,
       zipFileName: `history-${Date.now()}.zip`,
     });
@@ -234,7 +224,12 @@ const HistoryPanel: React.FC<HistoryPanelProps> = ({ isOpen, onClose, onImageSel
             <div className="py-16 text-center text-gray-300">{t('history.no_results')}</div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {filteredHistory.slice(0, visibleCount).map((item, index) => (
+              {error && (
+                <button className={UI_BTN_SUCCESS} onClick={retry}>
+                  {zh ? '重試讀取' : 'Retry loading'}
+                </button>
+              )}
+              {images.map((item, index) => (
                 <HistoryResultCard
                   key={item.id}
                   item={item}
@@ -263,7 +258,7 @@ const HistoryPanel: React.FC<HistoryPanelProps> = ({ isOpen, onClose, onImageSel
       </aside>
       {viewerId && (
         <HistoryResultBrowser
-          items={filteredHistory}
+          items={entries}
           initialId={viewerId}
           onClose={() => setViewerId(null)}
           onAfterNavigate={onClose}

@@ -7,8 +7,8 @@
 
 import type { ViralTemplate } from '../constants/viralTemplates';
 
-export const MULTI_PERSON_MIN = 2;
-export const MULTI_PERSON_MAX = 4;
+import { MULTI_PERSON_MIN, MULTI_PERSON_MAX } from '../constants/multiPersonLimits';
+export { MULTI_PERSON_MIN, MULTI_PERSON_MAX };
 
 export function isValidMultiPersonCount(count: number): boolean {
   return Number.isInteger(count) && count >= MULTI_PERSON_MIN && count <= MULTI_PERSON_MAX;

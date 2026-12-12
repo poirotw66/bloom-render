@@ -6,17 +6,11 @@
  */
 
 import { trackControlledTask } from '../../hooks/useTaskActivity';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { TWO_PERSON_MATERIALS } from '../../constants/twoPersonMaterials';
-import { getMaterialPrompt } from '../../constants/poseMetadata.mjs';
-import { materialFile } from '../../utils/materialFile';
-import {
-  getMultiPersonViralTemplateCards,
-  getViralTemplateCardById,
-  type ViralTemplateCard,
-} from '../../constants/viralTemplateCards';
-import { loadViralTemplate } from '../../utils/applyViralTemplate';
+import { multiPersonCards } from '../../constants/multiPersonCards';
+import type { ViralTemplateCard } from '../../constants/viralTemplateCards';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useSettings } from '../../contexts/SettingsContext';
 import { useDemoSampleFiles } from '../../hooks/useDemoSampleInput';
@@ -25,12 +19,10 @@ import {
   multiReferenceLimit,
   providerSupportsMultiReference,
 } from '../../services/imageProviders/capabilities';
-import {
-  buildMultiPersonPromptFromTemplate,
-  MULTI_PERSON_MAX,
-  MULTI_PERSON_MIN,
-} from '../../utils/multiPersonPrompt';
+import { MULTI_PERSON_MAX, MULTI_PERSON_MIN } from '../../constants/multiPersonLimits';
 import { isAbortError, startRandomProgressTicker } from '../../utils/generationHelpers';
+import { useHistoryReplay } from '../../hooks/useHistoryReplay';
+import { useStudioDraft } from '../../hooks/useStudioDraft';
 import { logger } from '../../utils/logger';
 import { pushViralRecent } from '../../utils/viralFavorites';
 
@@ -62,7 +54,7 @@ export function useMultiPerson() {
     },
     [setSearchParams, poseId],
   );
-  const templates = useMemo(() => getMultiPersonViralTemplateCards(), []);
+  const templates = multiPersonCards;
   const locationState = location.state as MultiPersonLocationState | null;
   const initialFromNav = locationState?.templateId;
 
@@ -140,6 +132,23 @@ export function useMultiPerson() {
   }, []);
 
   useDemoSampleFiles('multi-person', setFiles, 2);
+  useStudioDraft('multi-person', { templateId, poseId }, files, !settings.isDemoMode);
+  useHistoryReplay(({ type, options, sourceBlob, draftFiles, references }) => {
+    if (type !== 'multi-person') return;
+    if (draftFiles) setFiles(draftFiles);
+    else if (sourceBlob)
+      setFiles(
+        [
+          sourceBlob,
+          ...(references ?? []).filter((r) => r.role === 'person').map((r) => r.blob),
+        ].map((b, i) => new File([b], 'person-' + i + '.png', { type: b.type })),
+      );
+    const id = options?.templateId;
+    if (typeof id === 'string' && templates.some((t) => t.id === id)) setTemplateIdState(id);
+    const pose = options?.poseId;
+    if (typeof pose === 'string' && poseOptions.some((item) => item.id === pose))
+      queueMicrotask(() => setPoseId(pose));
+  });
 
   useEffect(() => {
     const urls = files.map((f) => URL.createObjectURL(f));
@@ -147,7 +156,9 @@ export function useMultiPerson() {
     return () => urls.forEach((u) => URL.revokeObjectURL(u));
   }, [files]);
 
-  const selectedTemplate: ViralTemplateCard | undefined = getViralTemplateCardById(templateId);
+  const selectedTemplate: ViralTemplateCard | undefined = templates.find(
+    (card) => card.id === templateId,
+  );
 
   const providerOk = providerSupportsMultiReference(settings.imageProvider);
   const hasApiKey = settings.isDemoMode || Boolean(settings.effectiveApiKey.trim());
@@ -266,6 +277,11 @@ export function useMultiPerson() {
 
       try {
         pushViralRecent(selectedTemplate.id);
+        const [{ loadViralTemplate }, { buildMultiPersonPromptFromTemplate }] = await Promise.all([
+          import('../../utils/applyViralTemplate'),
+          import('../../utils/multiPersonPrompt'),
+        ]);
+        if (activeRun.current !== run || run.controller.signal.aborted) return;
         const full = await loadViralTemplate(selectedTemplate.id);
         if (activeRun.current !== run || run.controller.signal.aborted) return;
         if (!full) {
@@ -275,6 +291,11 @@ export function useMultiPerson() {
         let prompt = buildMultiPersonPromptFromTemplate(full, files.length);
         let images = files;
         if (selectedPose) {
+          const [{ materialFile }, { getMaterialPrompt }] = await Promise.all([
+            import('../../utils/materialFile'),
+            import('../../constants/poseMetadata.mjs'),
+          ]);
+          if (activeRun.current !== run || run.controller.signal.aborted) return;
           const poseFile = await materialFile(selectedPose, run.controller.signal);
           if (activeRun.current !== run || run.controller.signal.aborted) return;
           images = [...files, poseFile];
@@ -304,6 +325,28 @@ export function useMultiPerson() {
         if (activeRun.current !== run || run.controller.signal.aborted) return;
         done = 1;
         setResultUrl(url);
+        void import('../../hooks/useHistory')
+          .then(({ addToHistory }) =>
+            addToHistory(
+              'multi-person',
+              url,
+              {
+                provider: settings.imageProvider,
+                model: settings.effectiveModel,
+                templateId: full.id,
+                poseId: selectedPose?.id,
+                fileCount: files.length,
+                variationIndex: versionIndex,
+              },
+              files[0],
+              images.slice(1).map((file, i) => ({
+                blob: file,
+                name: file.name,
+                role: i + 1 < files.length ? 'person' : 'pose',
+              })),
+            ),
+          )
+          .catch((e) => logger.error('History unavailable', e));
         setVersions((prev) => {
           const next = versionIndex === 0 ? [url] : [...prev, url].slice(-MAX_VERSIONS);
           setActiveVersion(next.length - 1);

@@ -15,6 +15,12 @@ export const ASSET_CATALOGS = [
     required: false,
   },
   {
+    file: 'constants/multiPersonCards.ts',
+    field: 'thumbnail',
+    kind: 'typescript',
+    required: true,
+  },
+  {
     file: 'constants/viralTemplateCards.ts',
     field: 'thumbnail',
     kind: 'typescript',

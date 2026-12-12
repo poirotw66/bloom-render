@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
 // Includes the active locale and the immediately rendered viral picker, not only entry.js.
-export const INITIAL_JS_GZIP_BUDGET = 175 * 1024;
+export const INITIAL_JS_GZIP_BUDGET = 150 * 1024;
 
 /** @param {Record<string, {file: string, name?: string, imports?: string[], isDynamicEntry?: boolean}>} manifest
  * @param {(file: string) => Uint8Array} readAsset
@@ -48,6 +48,8 @@ export function checkBundleBudget(manifest, readAsset) {
   const home = graph('components/ViralTemplatesSection.tsx', new Set(entry));
   graph('components/StartScreen.tsx', home);
   graph('components/HomeFooter.tsx', home);
+  if ([...home].some((key) => isMaterialCatalog(manifest[key].name)))
+    throw new Error('The full material catalog must remain deferred from home.');
   const gzipBytes = (keys) =>
     [...keys].reduce((total, key) => total + gzipSync(readAsset(manifest[key].file)).length, 0);
   const locales = Object.fromEntries(
@@ -90,11 +92,11 @@ export function checkLocaleDataBudget(readAsset) {
 }
 
 /** Enforce the decoded JavaScript limit for the paired workflow, with locale dictionaries checked separately as data.
- * @param {Record<string, {file: string, name?: string, imports?: string[], css?: string[]}>} manifest
+ * @param {Record<string, {file: string, name?: string, imports?: string[], dynamicImports?: string[], isDynamicEntry?: boolean, css?: string[]}>} manifest
  * @param {(file: string) => Uint8Array} readAsset
  */
 export function checkMultiPersonBundle(manifest, readAsset) {
-  const budgetBytes = 450 * 1024;
+  const budgetBytes = 380 * 1024;
   const parsedBytesByLanguage = Object.fromEntries(
     ['en', 'zh-TW'].map((language) => {
       const seen = new Set();
@@ -105,14 +107,21 @@ export function checkMultiPersonBundle(manifest, readAsset) {
         seen.add(key);
         for (const imported of chunk.imports ?? []) visit(imported);
       }
-      for (const key of ['index.html', 'features/multi-person/MultiPersonPage.tsx']) visit(key);
+      visit('index.html');
+      // Rollup can key the page by its hashed filename when it also exports
+      // shared symbols. In that case require one exact dynamic route entry.
+      const source = 'features/multi-person/MultiPersonPage.tsx';
+      const routes = (manifest['index.html'].dynamicImports ?? []).filter(
+        (key) => manifest[key]?.isDynamicEntry && manifest[key].name === 'MultiPersonPage',
+      );
+      visit(manifest[source] || routes.length !== 1 ? source : routes[0]);
       // The service-worker client is dynamically imported on window load.
       for (const [key, chunk] of Object.entries(manifest))
         if (chunk.name?.startsWith('workbox-window')) visit(key);
       const css = new Set([...seen].flatMap((key) => manifest[key].css ?? []));
       const cssBytes = [...css].reduce((total, file) => total + readAsset(file).byteLength, 0);
       if (cssBytes > 120 * 1024) throw new Error('Multi-person CSS budget exceeded');
-      if ([...seen].some((key) => manifest[key].name === 'tryOnMaterials'))
+      if ([...seen].some((key) => isMaterialCatalog(manifest[key].name)))
         throw new Error(
           'The full material catalog must remain deferred from multi-person composition.',
         );
@@ -130,10 +139,28 @@ export function checkMultiPersonBundle(manifest, readAsset) {
   return { parsedBytesByLanguage, budgetBytes };
 }
 
+function isMaterialCatalog(name) {
+  return name === 'tryOnMaterials' || /^catalog-\d+$/.test(name ?? '');
+}
+
+export function checkCatalogBudget(manifest, readAsset) {
+  const shards = Object.values(manifest).filter((entry) => /^catalog-\d+$/.test(entry.name ?? ''));
+  if (shards.length < 2) throw Error('Missing material catalog shards');
+  const sizes = shards.map((entry) => readAsset(entry.file).byteLength);
+  const bytes = sizes.reduce((sum, size) => sum + size, 0);
+  const largest = Math.max(...sizes);
+  if (largest > 160 * 1024 || bytes > 400 * 1024) throw Error('Material catalog budget exceeded');
+  return { shards: shards.length, bytes, largest };
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const directory = resolve(process.argv[2] ?? 'dist');
     const manifest = JSON.parse(readFileSync(resolve(directory, '.vite/manifest.json'), 'utf8'));
+    console.log(
+      'Material catalog budget passed:',
+      checkCatalogBudget(manifest, (file) => readFileSync(resolve(directory, file))),
+    );
     console.log(
       `Locale data budget passed: ${JSON.stringify(checkLocaleDataBudget((file) => readFileSync(resolve(directory, file))))}`,
     );

@@ -1,0 +1,169 @@
+.workshop {
+  width: 100%;
+  max-width: 1140px;
+  margin: 1.75rem auto;
+  color: var(--tool-ink);
+  padding-bottom: 6rem;
+}
+.workshop header,
+.ws-run,
+.ws-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+.workshop header,
+.ws-run {
+  justify-content: space-between;
+  margin: 1.35rem 0;
+}
+.workshop h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+.workshop h2 {
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+.workshop p {
+  color: var(--tool-muted);
+  font-size: 0.94rem;
+}
+.workshop a {
+  display: block;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+  padding: 0.6rem 0;
+}
+.ws-grid,
+.ws-results {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(340px, 1fr);
+  gap: clamp(1.25rem, 3vw, 3rem);
+}
+.ws-results {
+  grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+  margin-top: 1rem;
+}
+.ws-panel,
+.ws-options {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.ws-stage {
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+  overflow: hidden;
+  background: var(--tool-raised);
+  border-radius: 1rem;
+  margin-bottom: 1rem;
+}
+.ws-example {
+  width: 100%;
+  height: clamp(320px, 48vh, 520px);
+  object-fit: cover;
+}
+.workshop fieldset {
+  min-width: 0;
+}
+.workshop :is(button, .ws-upload, select, textarea, input[type='text']) {
+  border: 1px solid var(--tool-line);
+  border-radius: 0.7rem;
+  padding: 0.55rem 0.85rem;
+  min-height: 44px;
+  background: var(--tool-surface);
+  color: var(--tool-ink);
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+.workshop :is(button, .ws-upload, summary) {
+  cursor: pointer;
+  font-weight: 550;
+}
+.workshop summary {
+  padding: 0.6rem 0;
+}
+.workshop
+  :is(button:hover, .ws-upload:hover, .ws-upload:focus-within, button[aria-pressed='true']) {
+  outline: 2px solid var(--tool-action);
+  outline-offset: 1px;
+}
+.workshop button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.ws-options label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.92rem;
+}
+.ws-options :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--tool-action);
+}
+.ws-options input[type='color'] {
+  height: 40px;
+}
+.ws-run {
+  position: sticky;
+  bottom: env(safe-area-inset-bottom);
+  z-index: 5;
+  padding: 1rem;
+  background: var(--tool-surface);
+  border-block: 1px solid var(--tool-line);
+  font-size: 0.9rem;
+}
+.workshop .ws-run .ws-primary,
+.workshop label.ws-upload {
+  background: var(--tool-action);
+  color: white;
+  border-color: transparent;
+  padding-inline: 1.4rem;
+}
+.ws-mobile {
+  display: none;
+}
+.workshop dialog {
+  margin: auto auto 0;
+  width: 100%;
+  max-width: 540px;
+  max-height: 82dvh;
+  border-radius: 1.25rem 1.25rem 0 0;
+  background: var(--tool-surface);
+  color: inherit;
+}
+.workshop dialog .ws-options {
+  padding: 1.5rem;
+}
+.workshop dialog::backdrop {
+  background: #13091688;
+}
+@media (max-width: 760px) {
+  .ws-grid {
+    grid-template-columns: 100%;
+  }
+  .ws-mobile {
+    display: block;
+  }
+  .ws-desktop {
+    display: none;
+  }
+  .ws-stage {
+    min-height: 180px;
+  }
+  .ws-example {
+    height: 28vh;
+  }
+  .ws-run {
+    padding: 0.6rem;
+  }
+  .workshop {
+    margin: 0;
+  }
+}

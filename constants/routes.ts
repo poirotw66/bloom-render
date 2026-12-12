@@ -7,6 +7,8 @@
 
 export const ROUTES = {
   HOME: '/',
+  WORKSHOP: '/workshop',
+  DRAFTS: '/drafts',
   GENERATE: '/generate',
   EDIT: '/edit',
   HISTORY: '/history',

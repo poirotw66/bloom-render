@@ -19,7 +19,7 @@ export interface HistoryReferenceTrace {
   catalogImage?: string;
   source: 'stored' | 'catalog' | 'missing';
 }
-const roles = new Set(['clothing', 'pose', 'expression', 'scene', 'lighting']);
+const roles = new Set(['person', 'clothing', 'pose', 'expression', 'scene', 'lighting']);
 function isImageBlob(value: unknown): value is Blob {
   return value instanceof Blob && value.size > 0 && value.type.startsWith('image/');
 }

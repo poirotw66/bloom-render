@@ -2,29 +2,28 @@ import encoded from './materialIdentityData.json';
 import type { TryOnMaterial } from './tryOnMaterials';
 
 type Identity = Pick<TryOnMaterial, 'id' | 'role' | 'subjectCount'>;
-/** Front-coded IDs remove repeated prefixes while preserving catalog order and roles. */
-let previous = '';
-export const TRYON_MATERIAL_IDENTITIES: Identity[] = (encoded ? encoded.split('\n') : []).map(
-  (line) => {
-    const separator = line.indexOf(':');
-    const prefix = parseInt(line.slice(0, separator), 36);
-    const code = Number(line[separator + 1]);
-    const suffix = line.slice(separator + 2);
-    if (
-      separator < 1 ||
-      !Number.isInteger(prefix) ||
-      prefix < 0 ||
-      prefix > previous.length ||
-      typeof suffix !== 'string' ||
-      ![0, 1, 2, 3].includes(code)
-    )
-      throw new Error('Invalid compact material identity data.');
-    const id = previous.slice(0, prefix) + suffix;
-    previous = id;
-    return {
-      id,
-      role: code === 0 ? 'clothing' : code === 2 ? 'lighting' : 'pose',
-      ...(code === 3 ? { subjectCount: 2 as const } : {}),
-    };
-  },
-);
+/** Decode the ordered series references produced by generate-material-identity-data. */
+function decodeIdentities(): Identity[] {
+  const result: Identity[] = [];
+  let literal = 0;
+  const previous: number[] = [];
+  for (let offset = 0; offset < encoded.sequence.length; offset++) {
+    const token = encoded.sequence[offset];
+    if (token === '-') {
+      result.push(encoded.literals[literal++] as Identity);
+      continue;
+    }
+    const jump = token === '~';
+    const index = parseInt(jump ? encoded.sequence[++offset] : token, 36);
+    const { prefix, width, ...metadata } = encoded.series[index];
+    const number = jump
+      ? parseInt(encoded.sequence.slice(offset + 1, offset + 3), 36)
+      : previous[index] + 1;
+    if (jump) offset += 2;
+    previous[index] = number;
+    result.push({ id: prefix + String(number).padStart(width, '0'), ...metadata } as Identity);
+  }
+  return result;
+}
+
+export const TRYON_MATERIAL_IDENTITIES = decodeIdentities();

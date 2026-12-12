@@ -18,12 +18,20 @@ import {
   migrateLegacyHistoryIfNeeded,
   putHistoryItem,
   sortHistoryItems,
-  splitOverflow,
+  type HistoryEntry,
+  insertHistoryItems,
+  historySummary,
   type HistoryItem,
   type HistoryStorageErrorKind,
   type StoredHistoryItem,
 } from '../utils/historyDb';
-import { pruneHistoryLabels } from '../utils/historyLabels';
+import { prepareHistoryImages } from '../utils/historyVersions';
+import {
+  pruneHistoryLabels,
+  getHistoryLabels,
+  patchHistoryLabels,
+  type HistoryLabel,
+} from '../utils/historyLabels';
 import { logger } from '../utils/logger';
 import { recordGenerationSuccess } from '../utils/generationSuccess';
 import type { HistoryReference } from '../types/tryOnRecipe';
@@ -36,7 +44,7 @@ export interface HistoryStorageStatus {
   isRetrying: boolean;
 }
 
-let history: HistoryItem[] = [];
+let history: HistoryEntry[] = [];
 let initialized = false;
 let snapshotRequested = false;
 let readerPromise: Promise<void> | null = null;
@@ -48,14 +56,20 @@ const pendingWrites = new Map<string, StoredHistoryItem>();
 const listeners = new Set<() => void>();
 
 // Filtering and counting rows must not allocate object URLs for offscreen images.
-const allocatedUrls = new WeakMap<HistoryItem, { result?: string; source?: string }>();
+const allocatedUrls = new WeakMap<
+  HistoryItem,
+  { result?: string; source?: string; thumbnail?: string }
+>();
 
-function withUrl(item: StoredHistoryItem): HistoryItem {
-  const urls: { result?: string; source?: string } = {};
+export function withUrl(item: StoredHistoryItem): HistoryItem {
+  const urls: { result?: string; source?: string; thumbnail?: string } = {};
   const row: HistoryItem = {
     ...item,
     get url() {
       return (urls.result ??= URL.createObjectURL(item.blob));
+    },
+    get thumbnailUrl() {
+      return item.thumbnail ? (urls.thumbnail ??= URL.createObjectURL(item.thumbnail)) : undefined;
     },
     get sourceUrl() {
       return item.sourceBlob ? (urls.source ??= URL.createObjectURL(item.sourceBlob)) : undefined;
@@ -65,9 +79,11 @@ function withUrl(item: StoredHistoryItem): HistoryItem {
   return row;
 }
 
-function revokeAll(items: HistoryItem[]): void {
+export function revokeAll(items: HistoryEntry[]): void {
   for (const item of items) {
+    if (!item.blob) continue;
     const urls = allocatedUrls.get(item);
+    if (urls?.thumbnail) URL.revokeObjectURL(urls.thumbnail);
     if (urls?.result) URL.revokeObjectURL(urls.result);
     if (urls?.source) URL.revokeObjectURL(urls.source);
     allocatedUrls.delete(item);
@@ -78,13 +94,15 @@ function notify(): void {
   for (const listener of listeners) listener();
 }
 
-function setHistory(next: HistoryItem[]): void {
+function setHistory(next: HistoryEntry[]): void {
   history = next;
   notify();
 }
 
 function updateStorageStatus(update: Partial<HistoryStorageStatus> = {}): void {
   storageStatus = { ...storageStatus, ...update, pendingCount: pendingWrites.size };
+  if ((storageStatus.pendingCount || storageStatus.issue) && typeof window !== 'undefined')
+    window.dispatchEvent(new Event('studio-history-issue'));
   notify();
 }
 
@@ -97,7 +115,7 @@ function reportFailure(operation: HistoryStorageOperation, error: unknown): void
 // sees the committed image and never replaces an optimistic update.
 async function loadSnapshot(): Promise<void> {
   await migrateLegacyHistoryIfNeeded();
-  const loaded = (await getAllHistoryItems()).map(withUrl);
+  const loaded = (await getAllHistoryItems(true)).map((item) => (item.blob ? withUrl(item) : item));
   const previous = history;
   initialized = true;
   setHistory(loaded);
@@ -120,7 +138,7 @@ function subscribe(listener: () => void): () => void {
   return () => listeners.delete(listener);
 }
 
-function getSnapshot(): HistoryItem[] {
+function getSnapshot(): HistoryEntry[] {
   return history;
 }
 
@@ -140,12 +158,20 @@ function enqueueMutation<T>(mutation: () => Promise<T>): Promise<T> {
 
 async function trimHistory(): Promise<void> {
   try {
-    // Legacy databases have no timestamp index. Only read rows on the first
-    // overflow, when retention actually needs their chronological order.
+    // The lightweight index is only needed once retention can actually evict work.
     if (!initialized && (await countHistoryItems()) > MAX_HISTORY_ITEMS) {
       await loadSnapshot();
     }
-    const { keep, overflow } = splitOverflow(history, MAX_HISTORY_ITEMS);
+    const labels = getHistoryLabels();
+    let regular = 0;
+    const keep: HistoryEntry[] = [];
+    const overflow: HistoryEntry[] = [];
+    for (const item of history) {
+      const label = labels.get(item.id);
+      // Trashed records are retained until explicit permanent deletion.
+      const retain = label?.favorite || label?.trashedAt || ++regular <= MAX_HISTORY_ITEMS;
+      (retain ? keep : overflow).push(item);
+    }
     if (overflow.length > 0) {
       const ids = overflow.map((item) => item.id);
       await deleteHistoryItems(ids);
@@ -191,7 +217,7 @@ async function saveItem(stored: StoredHistoryItem, applyRetention = true): Promi
   return true;
 }
 
-async function addToHistory(
+export async function addToHistory(
   type: string,
   result: string,
   options?: Record<string, unknown>,
@@ -223,22 +249,34 @@ async function addToHistory(
   };
   return enqueueMutation(async () => {
     if (snapshotRequested) await ensureInitialized();
+    await prepareHistoryImages(stored);
     await saveItem(stored);
     return stored.id;
   });
 }
 
-async function removeFromHistory(id: string): Promise<void> {
+export function importHistory(items: StoredHistoryItem[], labels: [string, HistoryLabel][]) {
+  return enqueueMutation(async () => {
+    await ensureInitialized();
+    if (!initialized) throw new Error('History unavailable');
+    await insertHistoryItems(items);
+    patchHistoryLabels(labels);
+    setHistory(sortHistoryItems([...items.map(historySummary), ...history]));
+  });
+}
+
+async function removeFromHistory(id: string | string[]): Promise<void> {
+  const ids = new Set(Array.isArray(id) ? id : [id]);
   return enqueueMutation(async () => {
     await ensureInitialized();
     if (!initialized) return;
     const previous = history;
-    const removed = previous.find((item) => item.id === id);
-    setHistory(previous.filter((item) => item.id !== id));
+    const removed = previous.filter((item) => ids.has(item.id));
+    setHistory(previous.filter((item) => !ids.has(item.id)));
     try {
-      await deleteHistoryItems([id]);
-      pruneHistoryLabels([id]);
-      if (removed) revokeAll([removed]);
+      await deleteHistoryItems([...ids]);
+      pruneHistoryLabels([...ids]);
+      revokeAll(removed);
       if (storageStatus.issue?.operation === 'delete') updateStorageStatus({ issue: null });
     } catch (error) {
       setHistory(previous);

@@ -16,7 +16,7 @@
  */
 
 import { logger } from './logger';
-import type { HistoryReference, TryOnReferenceRole } from '../types/tryOnRecipe';
+import type { HistoryReference } from '../types/tryOnRecipe';
 
 /** A row as it lives in IndexedDB. Object URLs are per-session, so none is stored. */
 export interface StoredHistoryItem {
@@ -28,12 +28,16 @@ export interface StoredHistoryItem {
   /** Optional input/before image for compare + generate-again (Wave B+). */
   sourceBlob?: Blob;
   references?: HistoryReference[];
+  sourceDigest?: string;
+  resultDigest?: string;
+  thumbnail?: Blob;
 }
 
 /** A row plus the object URL the UI renders it through. */
 export interface HistoryItem extends StoredHistoryItem {
   url: string;
   sourceUrl?: string;
+  thumbnailUrl?: string;
 }
 
 /** Shape of rows written before results were stored as Blobs. */
@@ -44,6 +48,9 @@ interface LegacyHistoryRow {
   blob?: Blob;
   sourceBlob?: Blob;
   references?: HistoryReference[];
+  sourceDigest?: string;
+  resultDigest?: string;
+  thumbnail?: Blob;
   timestamp: number;
   options?: Record<string, unknown>;
 }
@@ -51,7 +58,29 @@ interface LegacyHistoryRow {
 export const MAX_HISTORY_ITEMS = 150;
 
 const DB_NAME = 'bloomrender';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
+const INDEX_NAME = 'historyIndex';
+export type HistorySummary = Pick<
+  StoredHistoryItem,
+  'id' | 'type' | 'timestamp' | 'options' | 'sourceDigest' | 'resultDigest'
+> & {
+  bytes: number;
+  blob?: never;
+  sourceBlob?: never;
+  references?: never;
+  url?: never;
+  sourceUrl?: never;
+};
+export type HistoryEntry = HistoryItem | HistorySummary;
+export function historySummary(item: StoredHistoryItem): HistorySummary {
+  const { id, type, timestamp, options, sourceDigest, resultDigest } = item;
+  const bytes =
+    item.blob.size +
+    (item.sourceBlob?.size ?? 0) +
+    (item.thumbnail?.size ?? 0) +
+    (item.references?.reduce((sum, ref) => sum + ref.blob.size, 0) ?? 0);
+  return { id, type, timestamp, options, sourceDigest, resultDigest, bytes };
+}
 const STORE_NAME = 'history';
 const LEGACY_STORAGE_KEY = 'bloom_generation_history';
 /** Pre-Wave-T localStorage history blob (migrated via storageMigration + this reader). */
@@ -98,7 +127,8 @@ export function dataUrlToBlob(dataUrl: string): Blob {
   return new Blob([bytes], { type: mimeType });
 }
 
-const REFERENCE_ROLES: readonly TryOnReferenceRole[] = [
+const REFERENCE_ROLES: readonly HistoryReference['role'][] = [
+  'person',
   'clothing',
   'pose',
   'expression',
@@ -113,14 +143,14 @@ export function normalizeHistoryReferences(value: unknown): HistoryReference[] |
     if (!reference || typeof reference !== 'object') return [];
     const ref = reference as Partial<HistoryReference>;
     if (
-      !REFERENCE_ROLES.includes(ref.role as TryOnReferenceRole) ||
+      !REFERENCE_ROLES.includes(ref.role as HistoryReference['role']) ||
       !(ref.blob instanceof Blob) ||
       typeof ref.name !== 'string'
     )
       return [];
     return [
       {
-        role: ref.role as TryOnReferenceRole,
+        role: ref.role as HistoryReference['role'],
         blob: ref.blob,
         name: ref.name,
         ...(typeof ref.materialId === 'string' ? { materialId: ref.materialId } : {}),
@@ -150,6 +180,9 @@ export function normalizeStoredRow(row: LegacyHistoryRow): {
         timestamp,
         options,
         blob: row.blob,
+        ...(row.thumbnail instanceof Blob ? { thumbnail: row.thumbnail } : {}),
+        ...(typeof row.sourceDigest === 'string' ? { sourceDigest: row.sourceDigest } : {}),
+        ...(typeof row.resultDigest === 'string' ? { resultDigest: row.resultDigest } : {}),
         sourceBlob,
         ...(references ? { references } : {}),
       },
@@ -231,7 +264,21 @@ function openDb(): Promise<IDBDatabase> {
           return;
         }
         const db = request.result;
-        if (!db.objectStoreNames.contains(STORE_NAME)) {
+        const index = db.createObjectStore(INDEX_NAME, { keyPath: 'id' });
+        if (db.objectStoreNames.contains(STORE_NAME)) {
+          // Upgrade v1 in a single transaction, holding at most one legacy image at a time.
+          const rows = request.transaction!.objectStore(STORE_NAME).openCursor();
+          rows.onsuccess = () => {
+            const cursor = rows.result;
+            if (!cursor) return;
+            const row = normalizeStoredRow(cursor.value);
+            if (row) {
+              if (row.migrated) cursor.update(row.item);
+              index.put(historySummary(row.item));
+            }
+            cursor.continue();
+          };
+        } else {
           db.createObjectStore(STORE_NAME, { keyPath: 'id' });
         }
       };
@@ -273,13 +320,13 @@ function withTransaction<T>(
   return openDb().then((db) => {
     let tx: IDBTransaction;
     try {
-      tx = db.transaction(STORE_NAME, mode);
+      tx = db.transaction([STORE_NAME, INDEX_NAME], mode);
     } catch (error) {
       if (!(error instanceof DOMException) || error.name !== 'InvalidStateError') throw error;
       // No request has been issued, so reopening cannot replay a dispatched write.
       invalidateConnection(db);
       db.close();
-      return openDb().then((reopened) => run(reopened.transaction(STORE_NAME, mode)));
+      return openDb().then((reopened) => run(reopened.transaction([STORE_NAME, INDEX_NAME], mode)));
     }
     // Queue requests in the same turn as transaction creation so it stays active.
     return run(tx);
@@ -288,14 +335,21 @@ function withTransaction<T>(
 
 function runTransaction<T>(
   mode: IDBTransactionMode,
-  run: (store: IDBObjectStore) => IDBRequest<T>,
+  run: (store: IDBObjectStore, index: IDBObjectStore) => IDBRequest<T>,
 ): Promise<T> {
   return withTransaction(
     mode,
     (tx) =>
       new Promise<T>((resolve, reject) => {
         const store = tx.objectStore(STORE_NAME);
-        const request = run(store);
+        let request: IDBRequest<T>;
+        try {
+          request = run(store, tx.objectStore(INDEX_NAME));
+        } catch (error) {
+          tx.abort();
+          reject(error);
+          return;
+        }
         // Request success can precede a commit failure or explicit transaction abort.
         tx.oncomplete = () => resolve(request.result);
         tx.onabort = () => reject(tx.error ?? new Error('History transaction aborted'));
@@ -310,7 +364,20 @@ export function countHistoryItems(): Promise<number> {
   return runTransaction('readonly', (store) => store.count());
 }
 
-export async function getAllHistoryItems(): Promise<StoredHistoryItem[]> {
+export function getAllHistoryItems(): Promise<StoredHistoryItem[]>;
+export function getAllHistoryItems(
+  summaryOnly: true,
+): Promise<(StoredHistoryItem | HistorySummary)[]>;
+export async function getAllHistoryItems(
+  summaryOnly = false,
+): Promise<(StoredHistoryItem | HistorySummary)[]> {
+  if (summaryOnly) {
+    const summaries = await runTransaction(
+      'readonly',
+      (_, index) => index.getAll() as IDBRequest<HistorySummary[]>,
+    );
+    return sortHistoryItems(summaries);
+  }
   const rows = await runTransaction(
     'readonly',
     (store) => store.getAll() as IDBRequest<LegacyHistoryRow[]>,
@@ -345,7 +412,45 @@ export async function getAllHistoryItems(): Promise<StoredHistoryItem[]> {
 }
 
 export async function putHistoryItem(item: StoredHistoryItem): Promise<void> {
-  await runTransaction('readwrite', (store) => store.put(item));
+  await runTransaction('readwrite', (store, index) => {
+    const request = store.put(item);
+    index.put(historySummary(item));
+    return request;
+  });
+}
+
+export async function insertHistoryItems(items: StoredHistoryItem[]) {
+  if (!items.length) return;
+  await runTransaction('readwrite', (store, index) => {
+    let request: IDBRequest<IDBValidKey>;
+    for (const item of items) {
+      request = store.add(item);
+      index.add(historySummary(item));
+    }
+    return request!;
+  });
+}
+
+export async function loadHistoryImages(
+  rows: readonly HistoryEntry[],
+): Promise<StoredHistoryItem[]> {
+  if (rows.every((row) => row.blob)) return rows as HistoryItem[];
+  return withTransaction(
+    'readonly',
+    (tx) =>
+      new Promise((resolve, reject) => {
+        const store = tx.objectStore(STORE_NAME);
+        const requests = rows.map((row) => (row.blob ? undefined : store.get(row.id)));
+        tx.onabort = tx.onerror = () => reject(tx.error ?? new Error('Image read failed'));
+        tx.oncomplete = () => {
+          const items = rows.map((row, i) =>
+            row.blob ? row : normalizeStoredRow(requests[i]?.result ?? {})?.item,
+          );
+          if (items.some((item) => !item)) reject(new Error('Missing history image'));
+          else resolve(items as StoredHistoryItem[]);
+        };
+      }),
+  );
 }
 
 export async function deleteHistoryItems(ids: string[]): Promise<void> {
@@ -355,7 +460,11 @@ export async function deleteHistoryItems(ids: string[]): Promise<void> {
     (tx) =>
       new Promise<void>((resolve, reject) => {
         const store = tx.objectStore(STORE_NAME);
-        for (const id of ids) store.delete(id);
+        const index = tx.objectStore(INDEX_NAME);
+        for (const id of ids) {
+          store.delete(id);
+          index.delete(id);
+        }
         tx.oncomplete = () => resolve();
         tx.onabort = () => reject(tx.error ?? new Error('History transaction aborted'));
         tx.onerror = () => reject(tx.error);
@@ -364,7 +473,10 @@ export async function deleteHistoryItems(ids: string[]): Promise<void> {
 }
 
 export async function clearHistoryItems(): Promise<void> {
-  await runTransaction('readwrite', (store) => store.clear());
+  await runTransaction('readwrite', (store, index) => {
+    index.clear();
+    return store.clear();
+  });
 }
 
 /**

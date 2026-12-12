@@ -251,7 +251,7 @@ describe('history database connections', () => {
     expect(requests[0].result.close).toHaveBeenCalledOnce();
     expect(requests[1].result.transaction).toHaveBeenCalledOnce();
     const store = requests[1].result.transactions[0].objectStore.mock.results[0].value;
-    expect(store.put).toHaveBeenCalledOnce();
+    expect(store.put).toHaveBeenCalledTimes(2); // History and metadata share the same mock store.
   });
 
   it('retains legacy history after a failed migration and completes an explicit later retry', async () => {

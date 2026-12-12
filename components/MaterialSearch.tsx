@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { UI_BTN_SECONDARY, UI_INPUT } from '../utils/uiClasses';
 import {
@@ -27,7 +27,10 @@ export default function MaterialSearch({
   const [open, setOpen] = useState(false);
   const [recent, setRecent] = useState(readMaterialSearchHistory);
   const [storageError, setStorageError] = useState(false);
-  const suggestions = materialSearchSuggestions(value, role, language, clothingCategory);
+  const suggestions = useMemo(
+    () => (open ? materialSearchSuggestions(value, role, language, clothingCategory) : []),
+    [open, value, role, language, clothingCategory],
+  );
   const matchingRecent = recent.filter(
     (query) =>
       !value.trim() || query.toLocaleLowerCase().includes(value.trim().toLocaleLowerCase()),

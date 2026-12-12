@@ -1,3 +1,4 @@
+import { allowsDrafts } from '../../utils/studioDrafts';
 import { useTryOnUploads } from './useTryOnUploads';
 import { useTaskActivity } from '../../hooks/useTaskActivity';
 import { useToolImage } from '../../hooks/useToolImage';
@@ -126,7 +127,7 @@ function restoreInputs(
     };
     if (ref.role === 'clothing') {
       if (restored.clothing.length < MAX_CLOTHING_IMAGES) restored.clothing.push(value);
-    } else if (TRYON_OPTIONAL_REFERENCE_ROLES.includes(ref.role))
+    } else if (ref.role !== 'person' && TRYON_OPTIONAL_REFERENCE_ROLES.includes(ref.role))
       restored.references[ref.role] = value;
   }
   return restored;
@@ -586,7 +587,7 @@ export function useTryOn() {
   }, [settings.isDemoMode, attempts, cancelRun, resetRun]);
 
   useEffect(() => {
-    if (!draftReady || settings.isDemoMode || materialLoading) return;
+    if (!allowsDrafts() || !draftReady || settings.isDemoMode || materialLoading) return;
     if (persistedInputs.current === inputs) return;
     const currentRevision = revision.current;
     const hasInput = Boolean(
@@ -595,6 +596,7 @@ export function useTryOn() {
     if (!hasInput && currentRevision === 0) return;
     persistedInputs.current = inputs;
     const draft: TryOnDraft = {
+      updated: Date.now(),
       person: inputs.person ? { blob: inputs.person, name: inputs.person.name } : null,
       references: storedReferences(inputs),
       recipe: recipeFor(inputs),

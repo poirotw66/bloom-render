@@ -18,10 +18,7 @@ import {
 } from '../../utils/materialPreferences';
 import MaterialViewer from '../../components/MaterialViewer';
 import MaterialSearch from '../../components/MaterialSearch';
-import {
-  getClothingFacetSearchText,
-  matchesClothingFacets,
-} from '../../constants/clothingDiscovery.mjs';
+import { matchesClothingFacets } from '../../constants/clothingDiscovery.mjs';
 import { useMaterialPagination } from '../../hooks/useMaterialPagination';
 import MaterialPagination from '../../components/MaterialPagination';
 import {
@@ -31,11 +28,8 @@ import {
 } from '../../utils/materialBrowserState';
 
 import ClothingMaterialFilter from '../../components/ClothingMaterialFilter';
-import {
-  getClothingSearchText,
-  matchesClothingCategory,
-} from '../../constants/clothingMetadata.mjs';
-import { matchesMaterialSearch } from '../../constants/materialSearch.mjs';
+import { matchesClothingCategory } from '../../constants/clothingMetadata.mjs';
+import { useMaterialSearch } from '../../hooks/useMaterialSearch';
 import { downloadMaterialBatchZip, materialBatchBrief } from '../../utils/posewearMaterialBatch';
 import MaterialGroupCard from '../../components/MaterialGroupCard';
 import { groupMaterials } from '../../constants/materialGroups';
@@ -52,11 +46,7 @@ import {
   MaterialFavoriteButton,
   type MaterialCollection,
 } from '../../components/MaterialPreferenceControls';
-import {
-  getMaterialPrompt,
-  getPoseSearchText,
-  matchesPoseFilters,
-} from '../../constants/poseMetadata.mjs';
+import { getMaterialPrompt, matchesPoseFilters } from '../../constants/poseMetadata.mjs';
 import {
   PoseMaterialDetails,
   PoseMaterialFilters,
@@ -149,6 +139,7 @@ export default function MaterialsPage() {
   useEffect(() => {
     if (selected) recordMaterialUse(selected.id);
   }, [selected]);
+  const searchIds = useMaterialSearch(query);
   const pool =
     collection === 'recent'
       ? preferences.recentIds
@@ -163,15 +154,7 @@ export default function MaterialsPage() {
       (role !== 'clothing' ||
         (matchesClothingCategory(material, clothingCategory) &&
           matchesClothingFacets(material, clothingFacets))) &&
-      matchesMaterialSearch(query, [
-        material.title,
-        material.titleZh,
-        material.description,
-        material.descriptionZh,
-        getPoseSearchText(material),
-        getClothingSearchText(material),
-        getClothingFacetSearchText(material),
-      ]),
+      (!searchIds || searchIds.has(material.id)),
   );
   const groups = groupMaterials(items);
   const filterKey = JSON.stringify([

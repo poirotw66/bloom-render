@@ -8,8 +8,8 @@
 
 import { useEffect, useRef } from 'react';
 import { useSettings } from '../contexts/SettingsContext';
-import { demoAssetsForFeature, type DemoFeatureKey } from '../services/imageProviders/demoCatalog';
-import { fetchPublicImageAsFile } from '../services/imageProviders/demoProvider';
+import type { DemoFeatureKey } from '../services/imageProviders/demoCatalog';
+
 import { logger } from '../utils/logger';
 
 export type DemoSampleSetter = (file: File | null) => void;
@@ -35,13 +35,16 @@ export function useDemoSampleInput(
     }
     if (loadedKey.current === key) return;
 
-    const assets = demoAssetsForFeature(feature);
-    if (!assets.before) return;
-
     let cancelled = false;
 
     void (async () => {
       try {
+        const [{ demoAssetsForFeature }, { fetchPublicImageAsFile }] = await Promise.all([
+          import('../services/imageProviders/demoCatalog'),
+          import('../services/imageProviders/demoProvider'),
+        ]);
+        const assets = demoAssetsForFeature(feature);
+        if (cancelled || !assets.before) return;
         const file = await fetchPublicImageAsFile(assets.before!, fileName);
         if (cancelled) return;
         setFile(file);
@@ -76,13 +79,16 @@ export function useDemoSampleFiles(
     }
     if (loadedKey.current === key) return;
 
-    const assets = demoAssetsForFeature(feature);
-    if (!assets.before) return;
-
     let cancelled = false;
 
     void (async () => {
       try {
+        const [{ demoAssetsForFeature }, { fetchPublicImageAsFile }] = await Promise.all([
+          import('../services/imageProviders/demoCatalog'),
+          import('../services/imageProviders/demoProvider'),
+        ]);
+        const assets = demoAssetsForFeature(feature);
+        if (cancelled || !assets.before) return;
         const files: File[] = [];
         for (let i = 0; i < count; i++) {
           files.push(
@@ -121,13 +127,16 @@ export function useDemoTryOnSamples(
     }
     if (loadedForDemo.current) return;
 
-    const assets = demoAssetsForFeature('tryon');
-    if (!assets.before) return;
-
     let cancelled = false;
 
     void (async () => {
       try {
+        const [{ demoAssetsForFeature }, { fetchPublicImageAsFile }] = await Promise.all([
+          import('../services/imageProviders/demoCatalog'),
+          import('../services/imageProviders/demoProvider'),
+        ]);
+        const assets = demoAssetsForFeature('tryon');
+        if (cancelled || !assets.before) return;
         const person = await fetchPublicImageAsFile(assets.before!, 'demo-tryon-person.webp');
         // Garment slot also uses a bundled sample (no separate garment asset).
         const clothing = await fetchPublicImageAsFile(assets.before!, 'demo-tryon-clothing.webp');

@@ -60,18 +60,14 @@ export function materialSearchSuggestions(
   clothingCategory = '',
 ): string[] {
   const normalized = normalizeSearchQuery(query).toLocaleLowerCase();
-  return [
-    ...new Set(
-      TRYON_MATERIALS.filter(
-        (item) =>
-          (role === 'all' || item.role === role) &&
-          (role !== 'clothing' || matchesClothingCategory(item, clothingCategory)),
-      ).map((item) => (language === 'en' ? item.title : item.titleZh)),
-    ),
-  ]
-    .filter(
-      (title) =>
-        title.toLocaleLowerCase().includes(normalized) && title.toLocaleLowerCase() !== normalized,
-    )
-    .slice(0, 5);
+  const matches = new Set<string>();
+  for (const item of TRYON_MATERIALS) {
+    if (role !== 'all' && item.role !== role) continue;
+    if (role === 'clothing' && !matchesClothingCategory(item, clothingCategory)) continue;
+    const title = language === 'en' ? item.title : item.titleZh;
+    const lower = title.toLocaleLowerCase();
+    if (lower !== normalized && lower.includes(normalized)) matches.add(title);
+    if (matches.size === 5) break;
+  }
+  return [...matches];
 }

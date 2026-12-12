@@ -1,11 +1,15 @@
-/** Match every whitespace-separated term with the same Unicode rules in browser and MCP. */
+/** Same normalization for the browser, search worker and MCP. @param {string} value */
+export function normalizeMaterialText(value) {
+  return value.normalize('NFKC').toLocaleLowerCase('en');
+}
+
+/** @param {string} query */
+export function materialTerms(query) {
+  return normalizeMaterialText(query).split(/\s+/).filter(Boolean);
+}
+
 /** @param {string} query @param {string[]} values */
 export function matchesMaterialSearch(query, values) {
-  const normalize = (value) => value.normalize('NFKC').toLocaleLowerCase('en');
-  const searchable = normalize(values.join(' '));
-  return normalize(query)
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean)
-    .every((term) => searchable.includes(term));
+  const searchable = normalizeMaterialText(values.join(' '));
+  return materialTerms(query).every((term) => searchable.includes(term));
 }

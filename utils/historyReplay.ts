@@ -17,12 +17,23 @@ export type HistoryReplayState = {
     /** Object URL or data URL of the stored source image, when available. */
     sourceUrl?: string;
     sourceBlob?: Blob;
+    draftFiles?: File[];
     references?: HistoryReference[];
   };
 };
 
 export function routeForHistoryType(type: string): AppRoutePath {
   switch (type) {
+    case 'id-batch':
+      return ROUTES.ID_PHOTO_BATCH;
+    case 'workshop':
+      return ROUTES.WORKSHOP;
+    case 'multi-person':
+      return ROUTES.MULTI_PERSON;
+    case 'style-collage':
+      return ROUTES.STYLE_COLLAGE;
+    case 'enhance':
+      return ROUTES.ENHANCE;
     case 'generate':
       return ROUTES.GENERATE;
     case 'editor':

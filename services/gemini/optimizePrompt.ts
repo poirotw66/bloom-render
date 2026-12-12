@@ -19,6 +19,7 @@ export const generateOptimizedPrompt = async (
   userText: string,
   referenceImage?: File,
   settings?: ServiceSettings,
+  purpose: 'travel' | 'creative' = 'travel',
 ): Promise<string> => {
   if (settings?.provider && settings.provider !== 'gemini') {
     throw createI18nError('error.optimize_prompt_gemini_only');
@@ -35,7 +36,7 @@ ${referenceImage ? 'Reference Image: I have attached an image. Extract its key v
 Requirements:
 1. Expansion: Expand the short description into a full scene description.
 2. Lighting & Atmosphere: Add specific details about lighting (e.g., golden hour, cinematic lighting) and atmosphere.
-3. Photorealism: Ensure the prompt targets a realistic travel photo style.
+3. ${purpose === 'travel' ? 'Photorealism: Ensure the prompt targets a realistic travel photo style.' : 'Respect the original style, subject, language, lens and composition. Keep any exclusions and identity constraints.'}
 4. Output: Return ONLY the optimized prompt text. Do not add explanations.`;
 
   const parts: Array<{ inlineData?: { mimeType: string; data: string } } | { text: string }> = [];
